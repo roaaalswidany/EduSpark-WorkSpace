@@ -70,7 +70,7 @@ export default async function DashboardPage() {
   ]);
 
 const isAdmin = role === "ADMIN";
-const isCreator = role === "CREATOR" || isAdmin;
+const isCreator = role === "CREATOR";
 const isClient = role === "CLIENT";
 
 const roleKey = isAdmin
@@ -186,7 +186,7 @@ const subtitleKey = isAdmin
       )}
 
 {/* LEARNING — for STUDENT/CREATOR/ADMIN only */}
-{!isClient && (
+{!isClient && !isAdmin && (
   <div className="mb-10">
     <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
       {t("sections.learning")}
