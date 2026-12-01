@@ -35,12 +35,14 @@ interface ProfileHeaderProps {
 
 const ROLE_STYLES: Record<Role, string> = {
   STUDENT: "bg-accent/60 text-foreground border-border",
+  CLIENT: "bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20",
   CREATOR: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
   ADMIN: "bg-info/10 text-info border-info/20",
 };
 
-const ROLE_KEYS: Record<Role, "student" | "creator" | "admin"> = {
+const ROLE_KEYS: Record<Role, "student" | "creator" | "admin" | "client"> = {
   STUDENT: "student",
+  CLIENT: "client",
   CREATOR: "creator",
   ADMIN: "admin",
 };

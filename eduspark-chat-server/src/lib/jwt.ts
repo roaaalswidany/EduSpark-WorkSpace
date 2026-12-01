@@ -51,7 +51,7 @@ export function verifyNextAuthToken(rawToken: string): JWTVerificationResult {
       return { success: false, reason: "MISSING_CLAIMS" };
     }
 
-    if (!decoded.role || !["STUDENT", "CREATOR", "ADMIN"].includes(decoded.role)) {
+    if (!decoded.role || !["STUDENT", "CLIENT", "CREATOR", "ADMIN"].includes(decoded.role)) {
       logger.warn("JWT has invalid role claim", { role: decoded.role });
       return { success: false, reason: "MISSING_CLAIMS" };
     }

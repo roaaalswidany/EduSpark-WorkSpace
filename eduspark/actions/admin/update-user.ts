@@ -18,7 +18,7 @@ import {
 const UpdateUserSchema = z.object({
   userId: z.string().cuid(),
   action: z.enum(["TOGGLE_ACTIVE", "CHANGE_ROLE"]),
-  role: z.enum(["STUDENT", "CREATOR", "ADMIN"]).optional(),
+  role: z.enum(["STUDENT", "CLIENT", "CREATOR", "ADMIN"]).optional(),
   // Optional rationale recorded in the audit log; required for suspensions.
   reason: z.string().trim().max(500).optional(),
 });

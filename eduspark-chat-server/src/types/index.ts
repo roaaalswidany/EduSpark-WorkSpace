@@ -2,8 +2,7 @@ import type { Socket, Server } from "socket.io";
 
 // ─── Auth & User ──────────────────────────────────────────────────────────────
 
-export type UserRole = "STUDENT" | "CREATOR" | "ADMIN";
-
+export type UserRole = "STUDENT" | "CLIENT" | "CREATOR" | "ADMIN";
 export interface AuthenticatedUser {
   id: string;
   name: string;

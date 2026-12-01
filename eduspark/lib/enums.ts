@@ -10,6 +10,7 @@ import type {
 // ============ Role ============
 export const Role = {
   STUDENT: "STUDENT",
+  CLIENT: "CLIENT",
   CREATOR: "CREATOR",
   ADMIN: "ADMIN",
 } as const satisfies Record<PrismaRole, PrismaRole>;

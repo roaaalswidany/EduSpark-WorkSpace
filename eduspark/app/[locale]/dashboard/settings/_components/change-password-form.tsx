@@ -4,8 +4,10 @@ import { useState, useTransition } from "react";
 import { Eye, EyeOff, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 import { changePasswordAction } from "@/actions/auth/change-password";
+import { useTranslations } from "next-intl";
 
 export function ChangePasswordForm() {
+  const t = useTranslations("changePassword");
   const [isPending, startTransition] = useTransition();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -27,23 +29,22 @@ export function ChangePasswordForm() {
 
       if (!result.success) {
         const messages: Record<string, string> = {
-          UNAUTHORIZED: "You must be logged in.",
-          INVALID_INPUT: "Please check all fields.",
-          WRONG_PASSWORD: "Current password is incorrect.",
-          SAME_PASSWORD: "New password must differ from current one.",
-          SERVER_ERROR: "Something went wrong. Try again.",
+          UNAUTHORIZED: t("errors.unauthorized"),
+          INVALID_INPUT: t("errors.invalidInput"),
+          WRONG_PASSWORD: t("errors.wrongPassword"),
+          SAME_PASSWORD: t("errors.samePassword"),
+          SERVER_ERROR: t("errors.serverError"),
         };
 
-        // Handle the possible undefined error gracefully
         const errorCode = result.error || "SERVER_ERROR";
-        const msg = messages[errorCode] ?? "Action failed.";
+        const msg = messages[errorCode] ?? t("errors.serverError");
 
         setError(msg);
-        toast.error("Password not changed", { description: msg });
+        toast.error(t("errorTitle"), { description: msg });
         return;
       }
 
-      toast.success("Password updated successfully! 🔐");
+      toast.success(t("success"));
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
@@ -55,7 +56,7 @@ export function ChangePasswordForm() {
       {/* Current Password */}
       <div>
         <label className="block text-xs font-semibold text-muted-foreground mb-2">
-          Current Password
+          {t("currentPassword")}
         </label>
         <div className="relative">
           <input
@@ -64,13 +65,13 @@ export function ChangePasswordForm() {
             onChange={(e) => setCurrentPassword(e.target.value)}
             required
             className="w-full bg-background border border-border rounded-lg px-3 py-2 pr-10 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:ring-1 focus:ring-ring outline-none transition-colors"
-            placeholder="Enter your current password"
+            placeholder={t("currentPlaceholder")}
           />
           <button
             type="button"
             onClick={() => setShowCurrent(!showCurrent)}
             className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-            aria-label={showCurrent ? "Hide password" : "Show password"}
+            aria-label={showCurrent ? t("hidePassword") : t("showPassword")}
           >
             {showCurrent ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </button>
@@ -81,7 +82,7 @@ export function ChangePasswordForm() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-xs font-semibold text-muted-foreground mb-2">
-            New Password
+            {t("newPassword")}
           </label>
           <div className="relative">
             <input
@@ -91,13 +92,13 @@ export function ChangePasswordForm() {
               required
               minLength={8}
               className="w-full bg-background border border-border rounded-lg px-3 py-2 pr-10 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:ring-1 focus:ring-ring outline-none transition-colors"
-              placeholder="Min 8 chars, 1 uppercase, 1 number"
+              placeholder={t("newPlaceholder")}
             />
             <button
               type="button"
               onClick={() => setShowNew(!showNew)}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
-              aria-label={showNew ? "Hide password" : "Show password"}
+              aria-label={showNew ? t("hidePassword") : t("showPassword")}
             >
               {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             </button>
@@ -105,7 +106,7 @@ export function ChangePasswordForm() {
         </div>
         <div>
           <label className="block text-xs font-semibold text-muted-foreground mb-2">
-            Confirm New Password
+            {t("confirmPassword")}
           </label>
           <input
             type={showNew ? "text" : "password"}
@@ -113,7 +114,7 @@ export function ChangePasswordForm() {
             onChange={(e) => setConfirmPassword(e.target.value)}
             required
             className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-ring focus:ring-1 focus:ring-ring outline-none transition-colors"
-            placeholder="Re-enter new password"
+            placeholder={t("confirmPlaceholder")}
           />
         </div>
       </div>
@@ -133,12 +134,12 @@ export function ChangePasswordForm() {
         {isPending ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
-            Updating...
+            {t("submitting")}
           </>
         ) : (
           <>
             <CheckCircle2 className="w-4 h-4" />
-            Update Password
+            {t("submit")}
           </>
         )}
       </button>

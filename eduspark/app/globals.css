@@ -63,6 +63,8 @@
   --sidebar-accent-foreground: #18181B;
 }
 
+
+
 /* ─────────────────────────────────────────────────────────────────────────────
    Design Tokens — Dark Mode
    ───────────────────────────────────────────────────────────────────────────── */
@@ -309,4 +311,18 @@ video {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-cairo), 'Cairo Variable', 'Cairo', sans-serif;
+  letter-spacing: 0 !important; 
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3 {
+  line-height: 1.4; 
+}
+html[dir="rtl"] p,
+html[dir="rtl"] span {
+  line-height: 1.7; 
 }

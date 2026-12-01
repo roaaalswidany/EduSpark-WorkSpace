@@ -16,8 +16,8 @@ const ROUTE_ROLES: Array<{ prefix: string; allowed: Role[] }> = [
   { prefix: "/dashboard/admin", allowed: ["ADMIN"] },
   { prefix: "/dashboard/creator", allowed: ["CREATOR"] },
   { prefix: "/dashboard/student", allowed: ["STUDENT", "CREATOR"] },
-  { prefix: "/dashboard/orders", allowed: ["STUDENT", "CREATOR"] },
-  { prefix: "/dashboard/projects", allowed: ["STUDENT", "CREATOR"] },
+  { prefix: "/dashboard/orders", allowed: ["STUDENT", "CREATOR", "CLIENT"] }, 
+  { prefix: "/dashboard/projects", allowed: ["STUDENT", "CREATOR", "CLIENT"] }, 
   { prefix: "/dashboard/career-path", allowed: ["STUDENT", "CREATOR"] },
   { prefix: "/dashboard/achievements", allowed: ["STUDENT", "CREATOR"] },
 ];

@@ -61,12 +61,14 @@ const ROLE_BADGE: Record<Role, string> = {
   CREATOR:
     "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
   STUDENT: "bg-accent/50 text-muted-foreground border-border",
+  CLIENT: "border-sky-500/30 bg-sky-500/10 text-sky-400",
 };
 
-const ROLE_KEYS: Record<Role, "student" | "creator" | "admin"> = {
-  ADMIN: "admin",
-  CREATOR: "creator",
+const ROLE_KEYS: Record<Role, "student" | "creator" | "admin" | "client"> = {
   STUDENT: "student",
+  CLIENT: "client",
+  CREATOR: "creator",
+  ADMIN: "admin",
 };
 
 const FILTER_KEYS: Record<string, string> = {

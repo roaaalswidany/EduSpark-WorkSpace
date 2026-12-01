@@ -3,6 +3,7 @@ erDiagram
 
         Role {
             STUDENT STUDENT
+CLIENT CLIENT
 CREATOR CREATOR
 ADMIN ADMIN
         }

@@ -21,6 +21,7 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
 import { cn } from "@/lib/utils";
 import type { Role } from "@prisma/client";
+import { upgradeRoleAction } from "../../../actions/auth/upgrade-role";
 
 export async function generateMetadata({
   params,
@@ -68,15 +69,25 @@ export default async function DashboardPage() {
     role === "ADMIN" ? db.project.count() : Promise.resolve(0),
   ]);
 
-  const isAdmin = role === "ADMIN";
-  const isCreator = role === "CREATOR" || isAdmin;
+const isAdmin = role === "ADMIN";
+const isCreator = role === "CREATOR" || isAdmin;
+const isClient = role === "CLIENT";
 
-  const roleKey = isAdmin ? "admin" : isCreator ? "creator" : "student";
-  const subtitleKey = isAdmin
-    ? "subtitles.admin"
-    : isCreator
-    ? "subtitles.creator"
-    : "subtitles.student";
+const roleKey = isAdmin
+  ? "admin"
+  : isCreator
+  ? "creator"
+  : isClient
+  ? "client"
+  : "student";
+
+const subtitleKey = isAdmin
+  ? "subtitles.admin"
+  : isCreator
+  ? "subtitles.creator"
+  : isClient
+  ? "subtitles.client"
+  : "subtitles.student";
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
@@ -174,46 +185,67 @@ export default async function DashboardPage() {
         </div>
       )}
 
-      {/* LEARNING */}
-      <div className="mb-10">
-        <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
-          {t("sections.learning")}
-        </h2>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <StatCard
-            label={t("stats.myCourses")}
-            value={enrollmentsCount}
-            icon={BookOpen}
-            color="text-primary"
-            bg="bg-primary/10 border-primary/20"
-            href="/dashboard/student/courses"
-          />
-          <StatCard
-            label={t("stats.certificates")}
-            value={certificatesCount}
-            icon={Award}
-            color="text-amber-600 dark:text-amber-400"
-            bg="bg-amber-500/10 border-amber-500/20"
-            href="/dashboard/student/certificates"
-          />
-          <StatCard
-            label={t("stats.orders")}
-            value={ordersAsBuyer}
-            icon={Package}
-            color="text-emerald-600 dark:text-emerald-400"
-            bg="bg-emerald-500/10 border-emerald-500/20"
-            href="/marketplace"
-          />
-          <StatCard
-            label={t("stats.projects")}
-            value={projectsCount}
-            icon={Briefcase}
-            color="text-info"
-            bg="bg-info/10 border-info/20"
-            href="/dashboard/projects"
-          />
-        </div>
-      </div>
+{/* LEARNING — for STUDENT/CREATOR/ADMIN only */}
+{!isClient && (
+  <div className="mb-10">
+    <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
+      {t("sections.learning")}
+    </h2>
+    <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 sm:gap-4">
+      <StatCard
+        label={t("stats.myCourses")}
+        value={enrollmentsCount}
+        icon={BookOpen}
+        color="text-primary"
+        bg="bg-primary/10 border-primary/20"
+        href="/dashboard/student/courses"
+      />
+      <StatCard
+        label={t("stats.certificates")}
+        value={certificatesCount}
+        icon={Award}
+        color="text-amber-600 dark:text-amber-400"
+        bg="bg-amber-500/10 border-amber-500/20"
+        href="/dashboard/student/certificates"
+      />
+      <StatCard
+        label={t("stats.orders")}
+        value={ordersAsBuyer}
+        icon={Package}
+        color="text-emerald-600 dark:text-emerald-400"
+        bg="bg-emerald-500/10 border-emerald-500/20"
+        href="/marketplace"
+      />
+    </div>
+  </div>
+)}
+
+{/* ACTIVITY — for CLIENT only */}
+{isClient && (
+  <div className="mb-10">
+    <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-4">
+      {t("sections.activity")}
+    </h2>
+    <div className="grid grid-cols-2 gap-3 sm:gap-4">
+      <StatCard
+        label={t("stats.orders")}
+        value={ordersAsBuyer}
+        icon={Package}
+        color="text-emerald-600 dark:text-emerald-400"
+        bg="bg-emerald-500/10 border-emerald-500/20"
+        href="/dashboard/orders"
+      />
+      <StatCard
+        label={t("stats.projects")}
+        value={projectsCount}
+        icon={Briefcase}
+        color="text-info"
+        bg="bg-info/10 border-info/20"
+        href="/dashboard/projects"
+      />
+    </div>
+  </div>
+)}
 
       {/* CREATOR SECTION */}
       {isCreator && (
@@ -272,6 +304,26 @@ export default async function DashboardPage() {
               </div>
               <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />
             </Link>
+          </div>
+        </div>
+      )}
+
+            
+      {isClient && (
+        <div className="mb-10 p-6 rounded-2xl bg-linear-to-br from-primary/10 to-emerald-500/10 border border-primary/20 text-center">
+          <h3 className="text-lg font-bold text-foreground mb-2">
+            {t("upgrade.title")}
+          </h3>
+          <p className="text-sm text-muted-foreground mb-4">
+            {t("upgrade.desc")}
+          </p>
+          <div className="flex justify-center gap-3">
+            <form action={async () => { "use server"; await upgradeRoleAction("STUDENT"); }}>
+              <button type="submit" className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors">
+                {t("upgrade.toStudent")}
+              </button>
+            </form>
+            
           </div>
         </div>
       )}
@@ -369,3 +421,4 @@ function StatCard({
 
   return content;
 }
+

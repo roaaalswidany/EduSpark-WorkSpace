@@ -8,6 +8,7 @@ import { orderServiceAction } from "@/actions/projects/order-service";
 import { resetDatabase, createUser, createCategory } from "./helpers/factories";
 import { actAs, resetSession } from "./helpers/session";
 import { outbox, clearOutbox, lastToken } from "./helpers/mail";
+import { email } from "zod";
 
 const PW = "Str0ng!Pass";
 const NEW_PW = "N3w!Passw0rd";
@@ -17,7 +18,7 @@ beforeEach(async () => { await resetDatabase(); clearOutbox(); resetSession(); }
 describe("email verification", () => {
   it("sign-up emails a link; confirming sets emailVerified; the token is single-use", async () => {
     const email = "ver@test.local";
-    expect((await registerAction({ name: "Ver User", email, password: PW, confirmPassword: PW })).success).toBe(true);
+    expect((await registerAction({ name: "Ver User", email, password: PW, confirmPassword: PW, role: "STUDENT" })).success).toBe(true);
     await new Promise((r) => setTimeout(r, 300)); // mail is fire-and-forget
     expect(outbox().filter((m) => m.to === email)).toHaveLength(1);
     const token = lastToken(email);
@@ -34,8 +35,8 @@ describe("email verification", () => {
   });
 
   it("a token cannot verify a DIFFERENT address", async () => {
-    await registerAction({ name: "Aaa Aaa", email: "a@test.local", password: PW, confirmPassword: PW });
-    await registerAction({ name: "Bbb Bbb", email: "b@test.local", password: PW, confirmPassword: PW });
+    await registerAction({ name: "Aaa Aaa", email: "a@test.local", password: PW, confirmPassword: PW, role: "STUDENT" });
+    await registerAction({ name: "Bbb Bbb", email: "b@test.local", password: PW, confirmPassword: PW, role: "STUDENT" });
     await new Promise((r) => setTimeout(r, 300));
     const tokenA = lastToken("a@test.local");
     expect((await verifyEmailAction({ email: "b@test.local", token: tokenA })).success).toBe(false);
