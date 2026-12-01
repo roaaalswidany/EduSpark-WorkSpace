@@ -238,7 +238,7 @@ export function DashboardSidebar({
       {/* User footer */}
       <div className="shrink-0 border-t border-sidebar-border p-3 space-y-1">
         {/* XP Badge — only for STUDENT / CREATOR */}
-        {!isAdmin && (
+        {!isAdmin && role !== "CLIENT" && (
           <SidebarXpBadge
             xp={gamification.xp}
             levelLabel={gamification.levelLabel}

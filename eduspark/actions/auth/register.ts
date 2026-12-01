@@ -33,6 +33,8 @@ const RegisterSchema = z
 
     confirmPassword: z.string(),
 
+    
+role: z.string().optional().transform((r) => (r === "CLIENT" ? Role.CLIENT : Role.STUDENT)),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match.",
@@ -98,12 +100,12 @@ export async function registerAction(
   // only by passing a course certification quiz (see submitQuizAction) or
   // granted by an ADMIN. Never accept a role from the client here.
   try {
-    const user = await db.user.create({
+ const user = await db.user.create({
       data: {
         name: name.trim(),
         email,
         password: hashedPassword,
-        role: Role.STUDENT,
+        role: parsed.data.role,
       },
       select: { id: true },
     });

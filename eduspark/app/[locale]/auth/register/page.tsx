@@ -11,10 +11,20 @@ import {
   Check,
   Eye,
   EyeOff,
+  GraduationCap,
+  ShoppingCart,
+  Palette,
 } from "lucide-react";
-import { registerAction, type RegisterInput } from "@/actions/auth/register";
+import { registerAction } from "@/actions/auth/register";
 
-type FieldErrors = Partial<Record<keyof RegisterInput, string[]>>;
+type FieldErrors = Partial<Record<string, string[]>>;
+type RoleOption = "STUDENT" | "CLIENT" | "CREATOR";
+
+const ROLE_OPTIONS = [
+  { value: "STUDENT" as const, icon: GraduationCap, labelKey: "student", descKey: "studentDesc" },
+  { value: "CLIENT" as const, icon: ShoppingCart, labelKey: "client", descKey: "clientDesc" },
+  { value: "CREATOR" as const, icon: Palette, labelKey: "creator", descKey: "creatorDesc" }, 
+] as const;
 
 export default function RegisterPage() {
   const t = useTranslations("auth.register");
@@ -25,6 +35,7 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [role, setRole] = useState<RoleOption>("STUDENT");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -32,7 +43,6 @@ export default function RegisterPage() {
   const [generalError, setGeneralError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
-  // Password rules — defined inside component so they can use t()
   const PASSWORD_RULES = [
     { regex: /.{8,}/, label: t("rulesMinLength") },
     { regex: /[A-Z]/, label: t("rulesUppercase") },
@@ -48,11 +58,9 @@ export default function RegisterPage() {
     setIsPending(true);
 
     const result = await registerAction({
-      name,
-      email,
-      password,
-      confirmPassword,
-    });
+  name, email, password, confirmPassword,
+  role: role === "CREATOR" ? "STUDENT" : role,
+    } as never);
 
     setIsPending(false);
 
@@ -70,7 +78,7 @@ export default function RegisterPage() {
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-4 py-10">
-      <div className="w-full max-w-md">
+      <div className="w-full max-w-lg">
         {/* Logo + Heading */}
         <div className="flex flex-col items-center mb-8">
           <Link href="/" className="flex items-center gap-2.5 mb-7 group">
@@ -89,12 +97,49 @@ export default function RegisterPage() {
 
         <div className="rounded-2xl bg-card border border-border p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
+            {/* 🎯 Role Selection */}
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-3">
+                {t("roleSelection.title")}
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {ROLE_OPTIONS.map((opt) => {
+                  const Icon = opt.icon;
+                  const isActive = role === opt.value;
+                  return (
+                    <button
+                      key={opt.value}
+                      type="button"
+                      onClick={() => setRole(opt.value)}
+                      disabled={isPending}
+                      className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border text-center transition-all disabled:opacity-50 ${
+                        isActive
+                          ? "bg-primary/10 border-primary text-primary"
+                          : "bg-background border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" />
+                      <span className="text-sm font-semibold">
+                        {t(`roleSelection.${opt.labelKey}`)}
+                      </span>
+                      <span className="text-[10px] leading-tight opacity-80">
+                        {t(`roleSelection.${opt.descKey}`)}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              {role === "CREATOR" && (
+                <p className="text-xs text-amber-600 dark:text-amber-400 mt-2 flex items-start gap-1.5">
+                  <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
+                  {t("roleSelection.creatorNote")}
+                </p>
+              )}
+            </div>
+
             {/* Name */}
             <div>
-              <label
-                htmlFor="name"
-                className="block text-sm font-medium text-foreground mb-1.5"
-              >
+              <label htmlFor="name" className="block text-sm font-medium text-foreground mb-1.5">
                 {t("nameLabel")}
               </label>
               <input
@@ -109,18 +154,13 @@ export default function RegisterPage() {
                 className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
               />
               {fieldErrors.name?.[0] && (
-                <p className="text-xs text-destructive mt-1.5">
-                  {fieldErrors.name[0]}
-                </p>
+                <p className="text-xs text-destructive mt-1.5">{fieldErrors.name[0]}</p>
               )}
             </div>
 
             {/* Email */}
             <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-medium text-foreground mb-1.5"
-              >
+              <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1.5">
                 {t("emailLabel")}
               </label>
               <input
@@ -135,18 +175,13 @@ export default function RegisterPage() {
                 className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
               />
               {fieldErrors.email?.[0] && (
-                <p className="text-xs text-destructive mt-1.5">
-                  {fieldErrors.email[0]}
-                </p>
+                <p className="text-xs text-destructive mt-1.5">{fieldErrors.email[0]}</p>
               )}
             </div>
 
             {/* Password */}
             <div>
-              <label
-                htmlFor="password"
-                className="block text-sm font-medium text-foreground mb-1.5"
-              >
+              <label htmlFor="password" className="block text-sm font-medium text-foreground mb-1.5">
                 {t("passwordLabel")}
               </label>
               <div className="relative">
@@ -168,15 +203,9 @@ export default function RegisterPage() {
                   aria-label={showPassword ? t("hidePassword") : t("showPassword")}
                   className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors disabled:opacity-50"
                 >
-                  {showPassword ? (
-                    <EyeOff className="w-4 h-4" />
-                  ) : (
-                    <Eye className="w-4 h-4" />
-                  )}
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
-
-              {/* Password rules */}
               {password.length > 0 && (
                 <ul className="mt-2 space-y-1">
                   {PASSWORD_RULES.map((rule, i) => {
@@ -190,31 +219,21 @@ export default function RegisterPage() {
                             : "text-muted-foreground/70"
                         }`}
                       >
-                        <Check
-                          className={`w-3 h-3 ${
-                            passed ? "opacity-100" : "opacity-30"
-                          }`}
-                        />
+                        <Check className={`w-3 h-3 ${passed ? "opacity-100" : "opacity-30"}`} />
                         {rule.label}
                       </li>
                     );
                   })}
                 </ul>
               )}
-
               {fieldErrors.password?.[0] && (
-                <p className="text-xs text-destructive mt-1.5">
-                  {fieldErrors.password[0]}
-                </p>
+                <p className="text-xs text-destructive mt-1.5">{fieldErrors.password[0]}</p>
               )}
             </div>
 
             {/* Confirm Password */}
             <div>
-              <label
-                htmlFor="confirmPassword"
-                className="block text-sm font-medium text-foreground mb-1.5"
-              >
+              <label htmlFor="confirmPassword" className="block text-sm font-medium text-foreground mb-1.5">
                 {t("confirmPasswordLabel")}
               </label>
               <div className="relative">
@@ -233,16 +252,10 @@ export default function RegisterPage() {
                   type="button"
                   onClick={() => setShowConfirmPassword((v) => !v)}
                   disabled={isPending}
-                  aria-label={
-                    showConfirmPassword ? t("hidePassword") : t("showPassword")
-                  }
+                  aria-label={showConfirmPassword ? t("hidePassword") : t("showPassword")}
                   className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors disabled:opacity-50"
                 >
-                  {showConfirmPassword ? (
-                    <EyeOff className="w-4 h-4" />
-                  ) : (
-                    <Eye className="w-4 h-4" />
-                  )}
+                  {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {confirmPassword.length > 0 && !passwordsMatch && (
@@ -251,17 +264,12 @@ export default function RegisterPage() {
                 </p>
               )}
               {fieldErrors.confirmPassword?.[0] && (
-                <p className="text-xs text-destructive mt-1.5">
-                  {fieldErrors.confirmPassword[0]}
-                </p>
+                <p className="text-xs text-destructive mt-1.5">{fieldErrors.confirmPassword[0]}</p>
               )}
             </div>
 
-            <p className="text-xs text-muted-foreground">
-              {t("termsNote")}
-            </p>
+            <p className="text-xs text-muted-foreground">{t("termsNote")}</p>
 
-            {/* General error */}
             {generalError && (
               <div className="flex items-start gap-2.5 p-3 rounded-lg bg-destructive/5 border border-destructive/20">
                 <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
@@ -269,16 +277,10 @@ export default function RegisterPage() {
               </div>
             )}
 
-            {/* Submit */}
             <button
               type="submit"
               disabled={
-                isPending ||
-                !name ||
-                !email ||
-                !password ||
-                !confirmPassword ||
-                !passwordsMatch
+                isPending || !name || !email || !password || !confirmPassword || !passwordsMatch
               }
               className="w-full h-11 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
@@ -295,10 +297,7 @@ export default function RegisterPage() {
 
           <p className="text-center text-sm text-muted-foreground mt-6">
             {t("hasAccount")}{" "}
-            <Link
-              href="/auth/login"
-              className="text-primary hover:text-primary/80 font-medium"
-            >
+            <Link href="/auth/login" className="text-primary hover:text-primary/80 font-medium">
               {t("signInLink")}
             </Link>
           </p>

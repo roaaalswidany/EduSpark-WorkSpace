@@ -37,7 +37,7 @@ export default async function LocaleLayout({
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning>
+    <html lang={locale} dir={dir} suppressHydrationWarning data-scroll-behavior="smooth">
       <body>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider

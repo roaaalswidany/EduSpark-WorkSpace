@@ -6,6 +6,9 @@ import { updateUserAction } from "@/actions/admin/update-user";
 import { resetDatabase, createUser } from "./helpers/factories";
 import { actAs, resetSession } from "./helpers/session";
 
+const PW = "Str0ng!Pass";
+const NEW_PW = "N3w!Passw0rd";
+
 beforeAll(resetDatabase);
 beforeEach(resetSession);
 
@@ -48,7 +51,7 @@ describe("F9 — registration can never self-assign a privileged role", () => {
   });
 
   it("rejects a duplicate email cleanly", async () => {
-    const input = { name: "Dup User", email: "dup@test.local", password: "Str0ng!Pass", confirmPassword: "Str0ng!Pass" };
+    const input = { name: "Test", email: "t@test.local", password: PW, confirmPassword: PW, role: "STUDENT" as const };
     expect((await registerAction(input)).success).toBe(true);
     const second = await registerAction(input);
     expect(second.success).toBe(false);
@@ -58,10 +61,11 @@ describe("F9 — registration can never self-assign a privileged role", () => {
     const results = [];
     for (let i = 0; i < 5; i++) {
       results.push(
-        await registerAction({
-          name: "Rate User", email: `rate${i}@test.local`,
-          password: "Str0ng!Pass", confirmPassword: "Str0ng!Pass",
-        })
+  await registerAction({
+  name: "Rate User", email: `rate${i}@test.local`,
+  password: "Str0ng!Pass", confirmPassword: "Str0ng!Pass",
+  role: "STUDENT", 
+})
       );
     }
     expect(results.filter((r) => r.success).length).toBe(3);
