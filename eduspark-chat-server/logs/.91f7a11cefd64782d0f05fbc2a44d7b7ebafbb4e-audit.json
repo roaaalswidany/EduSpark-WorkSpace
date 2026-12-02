@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 90
+    },
+    "auditLog": "C:\\Users\\roaa\\Desktop\\eduspark-workspace\\eduspark-chat-server\\logs\\.91f7a11cefd64782d0f05fbc2a44d7b7ebafbb4e-audit.json",
+    "files": [
+        {
+            "date": 1791069033732,
+            "name": "C:\\Users\\roaa\\Desktop\\eduspark-workspace\\eduspark-chat-server\\logs\\audit-2026-10-04.log",
+            "hash": "adabdd32f3a0c711e7bd800ba6ee394f936c414b6e7f68e2214f81f25c7ab8f7"
+        },
+        {
+            "date": 1791153720087,
+            "name": "C:\\Users\\roaa\\Desktop\\eduspark-workspace\\eduspark-chat-server\\logs\\audit-2026-10-05.log",
+            "hash": "554c240ad05cc60252d1a8225059eba26ab7edbea4aac3153cb0dd475fb46836"
+        }
+    ],
+    "hashType": "sha256"
+}

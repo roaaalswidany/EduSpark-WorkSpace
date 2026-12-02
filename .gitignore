@@ -1,75 +1,68 @@
-# ─── Dependencies ─────────────────────────────────────────────────────────────
+﻿# ============================================
+# EduSpark — .gitignore
+# ============================================
+
+# ── Node / Next.js ──────────────────────────
 node_modules/
-.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-node_modules/
-**/node_modules/
-
-
-# ─── Testing ──────────────────────────────────────────────────────────────────
-coverage/
-
-# ─── Next.js ──────────────────────────────────────────────────────────────────
 .next/
 out/
-.turbo/
-
-# ─── Production ───────────────────────────────────────────────────────────────
 build/
 dist/
-
-# ─── Logs ─────────────────────────────────────────────────────────────────────
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# ─── Misc ─────────────────────────────────────────────────────────────────────
-.DS_Store
-*.pem
-
-# ─── Env files ────────────────────────────────────────────────────────────────
-.env
-.env.local
-.env.*.local
-.env.backup
-
-# ─── Vercel ───────────────────────────────────────────────────────────────────
-.vercel
-
-# ─── TypeScript ───────────────────────────────────────────────────────────────
+.turbo/
 *.tsbuildinfo
 next-env.d.ts
 
-# ─── Prisma ───────────────────────────────────────────────────────────────────
-/app/generated/prisma
-*.db
-*.db-journal
+# ── Environment & Secrets ───────────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
 
-# editor/manual backups
-*.backup
-*.bak
+# ── Testing & Coverage ──────────────────────
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
 
-# Test environment (contains secrets)
-.env.test
-
-# Backup files
-backup*.sql
-fix-*.sql
-dump*.sql
-eduspark/app-backup-before-i18n/
-
-# Temp/backup files
-*-backup-*/
-*.backup
+# ── Logs & Temp ─────────────────────────────
+*.log
 *.tmp
-fix-*.js
-landing-page.txt
+*.temp
+*.patch
+*.backup
+*-backup-*/
+temp/
+tmp/
+restore-check.log
 
+# ── Backups ─────────────────────────────────
+backup-*.sql
+*.dump
+*.sql.gz
+
+# ── AI Tools (personal) ─────────────────────
+.agents/
+.claude/
+.cursor/
+.devin/
+.windsurf/
+AGENTS.md
+CLAUDE.md
+skills-lock.json
+
+# ── OS ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ─────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+
+# ── Misc ────────────────────────────────────
+load-results.json
+*.local
