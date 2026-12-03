@@ -75,6 +75,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
+    "jimp": "^0.22.12",
     "prisma": "^7.10.0",
     "prisma-erd-generator": "^3.2.1",
     "tailwindcss": "^4",
