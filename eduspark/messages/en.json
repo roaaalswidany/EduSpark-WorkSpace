@@ -5,11 +5,11 @@
     "marketplace": "Marketplace",
     "toggleMenu": "Toggle menu"
   },
-    "breadcrumbs": {
+  "breadcrumbs": {
     "aria": "Breadcrumb",
     "home": "Home"
   },
-    "themeToggle": {
+  "themeToggle": {
     "group": "Color theme",
     "light": "Light",
     "dark": "Dark",
@@ -100,15 +100,15 @@
       "hidePassword": "Hide password",
       "showPassword": "Show password",
       "roleSelection": {
-  "title": "I want to join as...",
-  "student": "Student",
-  "studentDesc": "Learn and earn certificates",
-  "client": "Client",
-  "clientDesc": "Hire creators and buy services",
-  "creator": "Creator",
-  "creatorDesc": "Offer services and courses",
-  "creatorNote": "You will start as a Student. Complete a course and pass its certification quiz to become a verified creator."
-}
+        "title": "I want to join as...",
+        "student": "Student",
+        "studentDesc": "Learn and earn certificates",
+        "client": "Client",
+        "clientDesc": "Hire creators and buy services",
+        "creator": "Creator",
+        "creatorDesc": "Offer services and courses",
+        "creatorNote": "You will start as a Student. Complete a course and pass its certification quiz to become a verified creator."
+      }
     },
     "forgotPassword": {
       "title": "Forgot your password?",
@@ -177,7 +177,7 @@
       "loading": "Loading..."
     }
   },
-    "dashboard": {
+  "dashboard": {
     "title": "Dashboard",
     "roles": {
       "admin": "Administrator",
@@ -230,29 +230,29 @@
       "browseServicesDesc": "Hire certified experts"
     },
     "upgrade": {
-  "title": "Want to learn or offer services?",
-  "desc": "Upgrade your account to a Student to start learning, or to a Creator to offer your services.",
-  "toStudent": "Upgrade to Student",
-  "toCreator": "Upgrade to Creator"
-}
+      "title": "Want to learn or offer services?",
+      "desc": "Upgrade your account to a Student to start learning, or to a Creator to offer your services.",
+      "toStudent": "Upgrade to Student",
+      "toCreator": "Upgrade to Creator"
+    }
   },
   "settingsPage": {
-  "badge": "Settings",
-  "title": "Account Settings",
-  "subtitle": "Manage your account information and security.",
-  "accountInfo": "Account Information",
-  "name": "Name",
-  "email": "Email",
-  "role": "Role",
-  "memberSince": "Member Since",
-  "verified": "Verified",
-  "unverified": "Unverified",
-  "appearance": "Appearance",
-  "theme": "Theme",
-  "themeDesc": "Customize how EduSpark looks on your device.",
-  "systemNote": "Choose \"System\" to automatically match your device settings.",
-  "security": "Security"
-},
+    "badge": "Settings",
+    "title": "Account Settings",
+    "subtitle": "Manage your account information and security.",
+    "accountInfo": "Account Information",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "memberSince": "Member Since",
+    "verified": "Verified",
+    "unverified": "Unverified",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "themeDesc": "Customize how EduSpark looks on your device.",
+    "systemNote": "Choose \"System\" to automatically match your device settings.",
+    "security": "Security"
+  },
   "courses": {
     "hero": {
       "availableBadge": "{count, plural, =0 {No courses available} =1 {1 course available} other {# courses available}}",
@@ -358,7 +358,7 @@
       "progress": "Progress"
     }
   },
-    "marketplace": {
+  "marketplace": {
     "meta": {
       "title": "Marketplace",
       "description": "Hire certified experts who have proven their skills through EduSpark's rigorous course program."
@@ -460,7 +460,7 @@
       }
     }
   },
-    "profile": {
+  "profile": {
     "view": {
       "editProfile": "Edit Profile",
       "about": "About",
@@ -501,7 +501,7 @@
       "title": "Profile"
     }
   },
-    "notifications": {
+  "notifications": {
     "page": {
       "title": "Notifications",
       "inbox": "Inbox",
@@ -523,13 +523,13 @@
       "closeButton": "Close",
       "goToPage": "Go to page"
     },
-      "bell": {
+    "bell": {
       "aria": "Notifications",
       "connected": "Real-time enabled",
       "connecting": "Connecting..."
     }
   },
-    "chat": {
+  "chat": {
     "page": {
       "title": "Messages",
       "inbox": "Inbox",
@@ -563,7 +563,7 @@
       "secure": "Secure",
       "you": "(you)"
     },
-        "box": {
+    "box": {
       "types": {
         "project": "Project Chat",
         "educational": "Course Room",
@@ -614,7 +614,7 @@
       "sendAria": "Send message"
     }
   },
-    "orders": {
+  "orders": {
     "page": {
       "title": "My Orders",
       "buying": "Buying",
@@ -651,7 +651,7 @@
       }
     }
   },
-    "projects": {
+  "projects": {
     "page": {
       "title": "My Projects",
       "workspace": "Workspace",
@@ -763,7 +763,7 @@
       "noCreator": "Creator not assigned"
     }
   },
-    "achievements": {
+  "achievements": {
     "page": {
       "eyebrow": "Achievements",
       "title": "Your Journey",
@@ -795,7 +795,7 @@
       "you": "(you)"
     }
   },
-    "studentCourses": {
+  "studentCourses": {
     "page": {
       "eyebrow": "My Learning",
       "title": "My Courses",
@@ -833,7 +833,7 @@
       "durationHoursMinutes": "{hours}h {minutes}m"
     }
   },
-    "learning": {
+  "learning": {
     "header": {
       "backToCourses": "Back to My Courses",
       "toggleMenu": "Toggle course menu",
@@ -869,7 +869,7 @@
       "rateLimited": "Too many downloads. Please wait a few minutes."
     }
   },
-    "quiz": {
+  "quiz": {
     "intro": {
       "eyebrow": "Certification Quiz",
       "questions": "Questions",
@@ -942,7 +942,7 @@
       "submissionFailed": "Submission failed"
     }
   },
-    "creatorServices": {
+  "creatorServices": {
     "page": {
       "eyebrow": "Creator Studio",
       "title": "My Services",
@@ -1032,7 +1032,7 @@
       }
     }
   },
-    "serviceForm": {
+  "serviceForm": {
     "editPage": {
       "back": "Back to My Services",
       "eyebrow": "Creator Studio",
@@ -1144,7 +1144,7 @@
       }
     }
   },
-    "creatorOrders": {
+  "creatorOrders": {
     "page": {
       "eyebrow": "Creator Studio",
       "title": "Incoming Orders",
@@ -1162,7 +1162,7 @@
       "cta": "View My Services"
     }
   },
-    "admin": {
+  "admin": {
     "broadcast": {
       "titlePlaceholder": "Notification Title",
       "bodyPlaceholder": "Message body...",
@@ -1317,7 +1317,7 @@
         }
       }
     },
-        "services": {
+    "services": {
       "page": {
         "eyebrow": "Admin",
         "title": "Services",
@@ -1521,9 +1521,15 @@
           "next": "Next"
         }
       }
+    },
+    "upgrade": {
+      "title": "Want to learn or offer services?",
+      "desc": "Upgrade your account to a Student to start learning, or to a Creator to offer your services.",
+      "toStudent": "Upgrade to Student",
+      "toCreator": "Upgrade to Creator"
     }
   },
-    "reviews": {
+  "reviews": {
     "starRating": {
       "aria": "{value} out of 5 stars"
     },
@@ -1580,7 +1586,7 @@
       "projectsCount": "{count, plural, =0 {No completed projects} =1 {1 completed project} other {# completed projects}}"
     }
   },
-    "userMenu": {
+  "userMenu": {
     "dashboard": "Dashboard",
     "profile": "Profile",
     "signOut": "Sign out"
@@ -1616,124 +1622,233 @@
       "pass": "Pass"
     },
     "courses": {
-  "card": {
-    "levels": {
-      "beginner": "Beginner",
-      "intermediate": "Intermediate",
-      "advanced": "Advanced"
+      "card": {
+        "levels": {
+          "beginner": "Beginner",
+          "intermediate": "Intermediate",
+          "advanced": "Advanced"
+        }
+      }
     }
-  }
-}
   },
   "verifyEmailBanner": {
-  "message": "Please confirm your email address to unlock ordering, certification and publishing.",
-  "resendBtn": "Resend email",
-  "sending": "Sending…",
-  "successMsg": "Email sent — check your inbox.",
-  "fallbackError": "Failed to send email. Please try again."
-},
-"studentCertificates": {
-  "achievements": "Achievements",
-  "title": "My Certificates",
-  "descEmpty": "Complete courses and pass the certification quizzes to earn certificates.",
-  "earned": "{count, plural, =0 {No certificates yet} =1 {You've earned 1 certificate} other {You've earned # certificates}}",
-  "noCertsTitle": "No certificates yet",
-  "noCertsDesc": "Finish a course and pass its certification quiz to unlock your first certificate.",
-  "browseCourses": "Browse Courses"
-},
-"landing": {
-  "badge": "Powered by AI . Certified Marketplace",
-  "titleLine1": "Learn .. Certify",
-  "titleLine2": "Build your career",
-  "subtitle": "EduSpark combines expert led courses, verified certificates, and a certified marketplace where proven learners become trusted creators.",
-  "getStarted": "Get Started Free",
-  "goToDashboard": "Go to Dashboard",
-  "browseCourses": "Browse Courses",
-  "freeToStart": "Free to start",
-  "noCreditCard": "No credit card needed",
-  "lifetimeAccess": "Lifetime access",
-  "stats": {
-    "courses": "Published Courses",
-    "learners": "Active Learners",
-    "certificates": "Certificates Issued",
-    "services": "Active Services"
+    "message": "Please confirm your email address to unlock ordering, certification and publishing.",
+    "resendBtn": "Resend email",
+    "sending": "Sending…",
+    "successMsg": "Email sent — check your inbox.",
+    "fallbackError": "Failed to send email. Please try again."
   },
-  "features": {
-    "title": "Everything you need to grow",
-    "subtitle": "Four pillars working together to turn learners into certified professionals.",
-    "learnTitle": "Learn from the best",
-    "learnDesc": "A curated catalog of expert-led courses across web development, data science, design, and more. Complete courses and earn verifiable certificates.",
-    "certTitle": "Get certified",
-    "certDesc": "Pass a {score}%+ certification quiz to unlock a unique credential ID. Your certificate upgrades you to a certified creator on the platform.",
-    "sellTitle": "Sell your expertise",
-    "sellDesc": "Only certified creators can publish services. Offer your skills to clients through a marketplace built on proven credentials.",
-    "aiTitle": "AI-powered guidance",
-    "aiDesc": "Our AI assistant answers questions, recommends courses, and builds personalized career paths tailored to your goals.",
-    "howItWorks": "How it works",
-    "exploreMarketplace": "Explore Marketplace",
-    "tryAi": "Try AI Assistant",
-    "topRated": "Top rated",
-    "featuredCourses": "Featured courses",
-    "viewAll": "View all courses",
-    "journeyTitle": "From learner to creator",
-    "journeySubtitle": "Three steps from curiosity to a thriving creator business.",
-    "step1Title": "Enroll & learn",
-    "step1Desc": "Pick a course from our curated catalog. Watch lessons at your own pace, on any device.",
-    "step2Title": "Pass & get certified",
-    "step2Desc": "Complete all lessons, pass the {score}% quiz, and receive a verifiable certificate with a unique credential ID.",
-    "step3Title": "Offer your services",
-    "step3Desc": "Your certification unlocks creator mode. Publish services, receive orders, and grow your reputation.",
-    "readyTitle": "Ready to start?",
-    "readySubtitle": "Join {count}+ learners who are building their careers on EduSpark",
-    "smallFeatures": {
-      "careerTitle": "AI Career Paths",
-      "careerDesc": "Personalized learning plans built by AI based on your goals.",
-      "gamificationTitle": "Gamification",
-      "gamificationDesc": "Earn XP, unlock badges, and climb the leaderboard.",
-      "chatTitle": "Real-time Chat",
-      "chatDesc": "Direct messaging between clients and creators.",
-      "verifiedTitle": "Verified Creators",
-      "verifiedDesc": "Every seller holds a verified certificate.",
-      "fastTitle": "Fast & Modern",
-      "fastDesc": "Built with Next.js 16, Redis cache, and Prisma 7.",
-      "milestoneTitle": "Milestone Tracking",
-      "milestoneDesc": "Track progress on every project, step by step."
+  "studentCertificates": {
+    "achievements": "Achievements",
+    "title": "My Certificates",
+    "descEmpty": "Complete courses and pass the certification quizzes to earn certificates.",
+    "earned": "{count, plural, =0 {No certificates yet} =1 {You've earned 1 certificate} other {You've earned # certificates}}",
+    "noCertsTitle": "No certificates yet",
+    "noCertsDesc": "Finish a course and pass its certification quiz to unlock your first certificate.",
+    "browseCourses": "Browse Courses"
+  },
+  "landing": {
+    "badge": "Powered by AI . Certified Marketplace",
+    "titleLine1": "Learn .. Certify",
+    "titleLine2": "Build your career",
+    "subtitle": "EduSpark combines expert led courses, verified certificates, and a certified marketplace where proven learners become trusted creators.",
+    "getStarted": "Get Started Free",
+    "goToDashboard": "Go to Dashboard",
+    "browseCourses": "Browse Courses",
+    "freeToStart": "Free to start",
+    "noCreditCard": "No credit card needed",
+    "lifetimeAccess": "Lifetime access",
+    "stats": {
+      "courses": "Published Courses",
+      "learners": "Active Learners",
+      "certificates": "Certificates Issued",
+      "services": "Active Services"
+    },
+    "features": {
+      "title": "Everything you need to grow",
+      "subtitle": "Four pillars working together to turn learners into certified professionals.",
+      "learnTitle": "Learn from the best",
+      "learnDesc": "A curated catalog of expert-led courses across web development, data science, design, and more. Complete courses and earn verifiable certificates.",
+      "certTitle": "Get certified",
+      "certDesc": "Pass a {score}%+ certification quiz to unlock a unique credential ID. Your certificate upgrades you to a certified creator on the platform.",
+      "sellTitle": "Sell your expertise",
+      "sellDesc": "Only certified creators can publish services. Offer your skills to clients through a marketplace built on proven credentials.",
+      "aiTitle": "AI-powered guidance",
+      "aiDesc": "Our AI assistant answers questions, recommends courses, and builds personalized career paths tailored to your goals.",
+      "howItWorks": "How it works",
+      "exploreMarketplace": "Explore Marketplace",
+      "tryAi": "Try AI Assistant",
+      "topRated": "Top rated",
+      "featuredCourses": "Featured courses",
+      "viewAll": "View all courses",
+      "journeyTitle": "From learner to creator",
+      "journeySubtitle": "Three steps from curiosity to a thriving creator business.",
+      "step1Title": "Enroll & learn",
+      "step1Desc": "Pick a course from our curated catalog. Watch lessons at your own pace, on any device.",
+      "step2Title": "Pass & get certified",
+      "step2Desc": "Complete all lessons, pass the {score}% quiz, and receive a verifiable certificate with a unique credential ID.",
+      "step3Title": "Offer your services",
+      "step3Desc": "Your certification unlocks creator mode. Publish services, receive orders, and grow your reputation.",
+      "readyTitle": "Ready to start?",
+      "readySubtitle": "Join {count}+ learners who are building their careers on EduSpark",
+      "smallFeatures": {
+        "careerTitle": "AI Career Paths",
+        "careerDesc": "Personalized learning plans built by AI based on your goals.",
+        "gamificationTitle": "Gamification",
+        "gamificationDesc": "Earn XP, unlock badges, and climb the leaderboard.",
+        "chatTitle": "Real-time Chat",
+        "chatDesc": "Direct messaging between clients and creators.",
+        "verifiedTitle": "Verified Creators",
+        "verifiedDesc": "Every seller holds a verified certificate.",
+        "fastTitle": "Fast & Modern",
+        "fastDesc": "Built with Next.js 16, Redis cache, and Prisma 7.",
+        "milestoneTitle": "Milestone Tracking",
+        "milestoneDesc": "Track progress on every project, step by step."
+      }
+    }
+  },
+  "footer": {
+    "brandDesc": "Bridging the gap between education and the job market. Learn verified skills, earn certificates, and sell your services globally.",
+    "platform": "Platform",
+    "courses": "Browse Courses",
+    "marketplace": "Marketplace",
+    "verify": "Verify Certificate",
+    "company": "Company",
+    "about": "About Us",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "copyright": "© {year} EduSpark. All rights reserved.",
+    "madeWith": "Made with hard work for Graduation Project"
+  },
+  "changePassword": {
+    "currentPassword": "Current Password",
+    "currentPlaceholder": "Enter your current password",
+    "newPassword": "New Password",
+    "newPlaceholder": "Min 8 chars, 1 uppercase, 1 number",
+    "confirmPassword": "Confirm New Password",
+    "confirmPlaceholder": "Re-enter new password",
+    "submit": "Update Password",
+    "submitting": "Updating...",
+    "success": "Password updated successfully! 🔐",
+    "errorTitle": "Password not changed",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "errors": {
+      "unauthorized": "You must be logged in.",
+      "invalidInput": "Please check all fields.",
+      "wrongPassword": "Current password is incorrect.",
+      "samePassword": "New password must differ from current one.",
+      "serverError": "Something went wrong. Try again."
+    }
+  },
+  "legal": {
+    "terms": {
+      "title": "Terms of Service",
+      "lastUpdated": "Last updated: {date}",
+      "intro": "Welcome to EduSpark. By using our platform, you agree to these terms.",
+      "sections": {
+        "acceptance": {
+          "title": "1. Acceptance of Terms",
+          "body": "By accessing or using EduSpark, you agree to be bound by these Terms of Service. If you do not agree, please do not use the platform."
+        },
+        "account": {
+          "title": "2. Account Registration",
+          "body": "You must provide accurate information when creating an account. You are responsible for maintaining the confidentiality of your password and for all activities that occur under your account."
+        },
+        "content": {
+          "title": "3. User Content",
+          "body": "You retain ownership of content you upload (courses, services, portfolio). By publishing, you grant EduSpark a license to display and distribute it on the platform. You must not upload content that infringes on third-party rights."
+        },
+        "payments": {
+          "title": "4. Payments and Refunds",
+          "body": "All payments are processed securely through our payment partners. Refunds are subject to the specific terms of each course or service."
+        },
+        "prohibited": {
+          "title": "5. Prohibited Conduct",
+          "body": "You may not: (a) violate any laws; (b) infringe on intellectual property; (c) upload malicious code; (d) attempt to gain unauthorized access to the platform; (e) engage in fraudulent activity."
+        },
+        "termination": {
+          "title": "6. Termination",
+          "body": "We may suspend or terminate your account if you violate these terms. You may delete your account at any time from your settings page."
+        },
+        "liability": {
+          "title": "7. Limitation of Liability",
+          "body": "EduSpark is provided as is. We are not liable for any indirect, incidental, or consequential damages arising from your use of the platform."
+        },
+        "changes": {
+          "title": "8. Changes to Terms",
+          "body": "We may update these terms from time to time. Continued use of the platform after changes constitutes acceptance of the updated terms."
+        }
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "lastUpdated": "Last updated: {date}",
+      "intro": "At EduSpark, we take your privacy seriously. This policy explains what data we collect and how we use it.",
+      "sections": {
+        "collect": {
+          "title": "1. Information We Collect",
+          "body": "We collect information you provide directly (name, email, password) and information generated by your use of the platform (courses taken, services ordered, chat messages). We also collect technical data (IP address, browser, device type) for security and analytics."
+        },
+        "use": {
+          "title": "2. How We Use Your Information",
+          "body": "We use your data to: provide and improve the platform; process payments; send notifications about your activity; prevent fraud and abuse; comply with legal obligations."
+        },
+        "share": {
+          "title": "3. Information Sharing",
+          "body": "We do not sell your personal information. We share data only with: payment processors, email providers, analytics services, and law enforcement (when required by law)."
+        },
+        "security": {
+          "title": "4. Data Security",
+          "body": "We use industry-standard security measures including encryption, hashed passwords, and secure HTTPS connections. However, no system is 100% secure, and we cannot guarantee absolute security."
+        },
+        "cookies": {
+          "title": "5. Cookies",
+          "body": "We use cookies for authentication, language preference, and theme selection. You can disable cookies in your browser, but this may affect platform functionality."
+        },
+        "rights": {
+          "title": "6. Your Rights",
+          "body": "You have the right to: access your data; correct inaccurate data; delete your account and data; export your data; opt out of marketing communications."
+        },
+        "retention": {
+          "title": "7. Data Retention",
+          "body": "We retain your data as long as your account is active. After deletion, some data may be retained for legal compliance or fraud prevention purposes."
+        },
+        "contact": {
+          "title": "8. Contact",
+          "body": "For privacy questions, contact us at roaaalswidany@gmail.com."
+        }
+      }
+    },
+    "about": {
+      "badge": "About EduSpark",
+      "title": "Where learners become creators",
+      "intro": "EduSpark is a gated marketplace where every creator earned their status through certification. We combine expert-led courses, verifiable certificates, and a trusted marketplace to build careers.",
+      "mission": {
+        "title": "Our Mission",
+        "body": "The freelance market has a trust problem: anyone can claim any skill. EduSpark solves this by requiring every creator to complete our curriculum and pass a proctored certification quiz. When you hire on EduSpark, you are hiring someone we have verified ourselves."
+      },
+      "pillars": {
+        "title": "The Three Pillars",
+        "learn": {
+          "title": "Learn",
+          "body": "Expert-led courses across web development, data science, design, and more. Complete at your own pace."
+        },
+        "certify": {
+          "title": "Certify",
+          "body": "Pass a proctored quiz (70%+) to earn a verifiable certificate with a unique credential ID."
+        },
+        "sell": {
+          "title": "Sell",
+          "body": "Certified learners become verified creators, offering services on our marketplace with confidence."
+        }
+      },
+      "cta": {
+        "title": "Ready to start?",
+        "body": "Join thousands of learners building their careers on EduSpark.",
+        "button": "Get Started Free"
+      }
     }
   }
-},
-"footer": {
-  "brandDesc": "Bridging the gap between education and the job market. Learn verified skills, earn certificates, and sell your services globally.",
-  "platform": "Platform",
-  "courses": "Browse Courses",
-  "marketplace": "Marketplace",
-  "verify": "Verify Certificate",
-  "company": "Company",
-  "about": "About Us",
-  "contact": "Contact",
-  "privacy": "Privacy Policy",
-  "terms": "Terms of Service",
-  "copyright": "© {year} EduSpark. All rights reserved.",
-  "madeWith": "Made with hard work for Graduation Project"
-},
-"changePassword": {
-  "currentPassword": "Current Password",
-  "currentPlaceholder": "Enter your current password",
-  "newPassword": "New Password",
-  "newPlaceholder": "Min 8 chars, 1 uppercase, 1 number",
-  "confirmPassword": "Confirm New Password",
-  "confirmPlaceholder": "Re-enter new password",
-  "submit": "Update Password",
-  "submitting": "Updating...",
-  "success": "Password updated successfully! 🔐",
-  "errorTitle": "Password not changed",
-  "showPassword": "Show password",
-  "hidePassword": "Hide password",
-  "errors": {
-    "unauthorized": "You must be logged in.",
-    "invalidInput": "Please check all fields.",
-    "wrongPassword": "Current password is incorrect.",
-    "samePassword": "New password must differ from current one.",
-    "serverError": "Something went wrong. Try again."
-  }
-}
 }
