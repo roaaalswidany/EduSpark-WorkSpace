@@ -140,7 +140,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       <div className="flex items-center gap-1 text-xs">
                         <Star className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 fill-amber-400" />
                         <span className="font-bold text-foreground">{course.totalRating.toFixed(1)}</span>
-                        <span className="text-muted-foreground/70">({course.ratingCount})</span>
+                        <span className="text-muted-foreground">({course.ratingCount})</span>
                       </div>
                       <span className="text-sm font-black text-foreground tabular-nums">${Number(course.price).toFixed(0)}</span>
                     </div>
@@ -204,7 +204,7 @@ function FeatureCard({ icon: Icon, title, description, gradient, href, ctaLabel 
   return content;
 }
 function Step({ number, icon: Icon, title, description, color, bg, border }: { number: number; icon: React.ComponentType<{ className?: string }>; title: string; description: string; color: string; bg: string; border: string; }) {
-  return (<div className="relative"><div className="hidden md:block absolute top-8 left-[calc(50%+60px)] right-[calc(-50%+60px)] h-px bg-linear-to-r from-border to-transparent dark:from-zinc-800" /><div className={`relative rounded-3xl ${bg} ${border} border p-7`}><div className="flex items-center gap-4 mb-5"><div className={`w-12 h-12 rounded-2xl ${bg} ${border} border flex items-center justify-center shrink-0`}><Icon className={`w-5 h-5 ${color}`} /></div><span className={`text-5xl font-black ${color} opacity-30 leading-none`}>{number.toString().padStart(2, "0")}</span></div><h3 className="text-lg font-bold text-foreground mb-2">{title}</h3><p className="text-sm text-muted-foreground leading-relaxed">{description}</p></div></div>);
+  return (<div className="relative"><div className="hidden md:block absolute top-8 left-[calc(50%+60px)] right-[calc(-50%+60px)] h-px bg-linear-to-r from-border to-transparent dark:from-zinc-800" /><div className={`relative rounded-3xl ${bg} ${border} border p-7`}><div className="flex items-center gap-4 mb-5"><div className={`w-12 h-12 rounded-2xl ${bg} ${border} border flex items-center justify-center shrink-0`}><Icon className={`w-5 h-5 ${color}`} /></div><span aria-hidden="true" className={`text-5xl font-black ${color} opacity-60 leading-none`}>{number.toString().padStart(2, "0")}</span></div><h3 className="text-lg font-bold text-foreground mb-2">{title}</h3><p className="text-sm text-muted-foreground leading-relaxed">{description}</p></div></div>);
 }
 function SmallFeature({ icon: Icon, title, description }: { icon: React.ComponentType<{ className?: string }>; title: string; description: string; }) {
   return (<div className="flex items-start gap-4 rounded-2xl bg-card border border-border p-5 hover:border-border transition-colors"><div className="w-10 h-10 rounded-xl bg-accent border border-border flex items-center justify-center shrink-0"><Icon className="w-4 h-4 text-primary" /></div><div className="min-w-0"><h4 className="text-sm font-bold text-foreground mb-1">{title}</h4><p className="text-xs text-muted-foreground leading-relaxed">{description}</p></div></div>);

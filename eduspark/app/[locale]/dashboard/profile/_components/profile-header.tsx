@@ -115,7 +115,7 @@ export function ProfileHeader({ user, stats }: ProfileHeaderProps) {
       label: t("stats.certificates"),
       value: stats.certificates,
       icon: Award,
-      color: "text-amber-600 dark:text-amber-400",
+      color: "text-amber-700 dark:text-amber-400",
     },
     {
       label: t("stats.services"),
@@ -210,7 +210,7 @@ export function ProfileHeader({ user, stats }: ProfileHeaderProps) {
                   <p className="text-lg font-black text-foreground tabular-nums leading-none">
                     {s.value}
                   </p>
-                  <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/70 mt-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-1">
                     {s.label}
                   </p>
                 </div>

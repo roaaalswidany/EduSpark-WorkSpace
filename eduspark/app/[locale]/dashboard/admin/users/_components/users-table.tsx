@@ -327,7 +327,7 @@ export function UsersTable({
             className={cn(
               "w-full h-11 pl-10 pr-10 rounded-xl",
               "bg-card border border-border text-foreground",
-              "placeholder:text-muted-foreground/70",
+              "placeholder:text-muted-foreground",
               "focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             )}
           />
@@ -375,7 +375,7 @@ export function UsersTable({
             total,
           })}
           {totalPages > 1 && (
-            <span className="text-muted-foreground/70 ml-2">
+            <span className="text-muted-foreground ml-2">
               · {t("pageOf", { page: currentPage, total: totalPages })}
             </span>
           )}
@@ -392,7 +392,7 @@ export function UsersTable({
       {users.length === 0 ? (
         <div className="rounded-2xl bg-card border border-border p-12 text-center">
           <div className="w-16 h-16 rounded-2xl bg-accent border border-border flex items-center justify-center mx-auto mb-5">
-            <Search className="w-7 h-7 text-muted-foreground/70" />
+            <Search className="w-7 h-7 text-muted-foreground" />
           </div>
           <h2 className="text-lg font-bold text-foreground mb-1.5">
             {t("noUsers")}
@@ -448,7 +448,7 @@ export function UsersTable({
                   </div>
 
                   <div className="flex lg:block min-w-0">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 mr-2 self-center">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
                       {t("mobileLabels.role")}
                     </span>
                     <span
@@ -463,7 +463,7 @@ export function UsersTable({
                   </div>
 
                   <div className="flex lg:block gap-3 text-xs text-muted-foreground min-w-0">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 mr-2 self-center shrink-0">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center shrink-0">
                       {t("mobileLabels.activity")}
                     </span>
                     <span className="truncate">
@@ -473,7 +473,7 @@ export function UsersTable({
                   </div>
 
                   <div className="flex lg:block min-w-0">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 mr-2 self-center shrink-0">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center shrink-0">
                       {t("mobileLabels.status")}
                     </span>
                     {u.isActive ? (
@@ -522,7 +522,7 @@ export function UsersTable({
                           )}
                         >
                           <div className="px-3 py-2 border-b border-border">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                               {t("menu.changeRole")}
                             </p>
                           </div>
@@ -611,7 +611,7 @@ export function UsersTable({
             }
             if (p === currentPage - 2 || p === currentPage + 2) {
               return (
-                <span key={p} className="text-muted-foreground/70 text-xs">
+                <span key={p} className="text-muted-foreground text-xs">
                   ...
                 </span>
               );
@@ -686,7 +686,7 @@ export function UsersTable({
                     {reasonError}
                   </p>
                 )}
-                <p className="text-xs text-muted-foreground/70 mt-1.5">
+                <p className="text-xs text-muted-foreground mt-1.5">
                   {t("suspendDialog.reasonCounter", {
                     count: reasonInput.trim().length,
                   })}

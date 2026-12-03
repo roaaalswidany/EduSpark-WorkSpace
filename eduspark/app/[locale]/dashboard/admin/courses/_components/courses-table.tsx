@@ -395,7 +395,7 @@ export function CoursesTable({
             className={cn(
               "w-full h-11 pl-10 pr-10 rounded-xl",
               "bg-card border border-border text-foreground",
-              "placeholder:text-muted-foreground/70",
+              "placeholder:text-muted-foreground",
               "focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             )}
           />
@@ -442,7 +442,7 @@ export function CoursesTable({
             total,
           })}
           {totalPages > 1 && (
-            <span className="text-muted-foreground/70 ml-2">
+            <span className="text-muted-foreground ml-2">
               · {t("pageOf", { page: currentPage, total: totalPages })}
             </span>
           )}
@@ -459,7 +459,7 @@ export function CoursesTable({
       {courses.length === 0 ? (
         <div className="rounded-2xl bg-card border border-border p-12 text-center">
           <div className="w-16 h-16 rounded-2xl bg-accent border border-border flex items-center justify-center mx-auto mb-5">
-            <GraduationCap className="w-7 h-7 text-muted-foreground/70" />
+            <GraduationCap className="w-7 h-7 text-muted-foreground" />
           </div>
           <h2 className="text-lg font-bold text-foreground mb-1.5">
             {t("noCourses")}
@@ -508,7 +508,7 @@ export function CoursesTable({
                     </div>
                   </div>
                   <div className="flex lg:block">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 mr-2 self-center">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
                       {t("mobileLabels.creator")}
                     </span>
                     <Link
@@ -519,7 +519,7 @@ export function CoursesTable({
                     </Link>
                   </div>
                   <div className="flex lg:block gap-3 text-xs text-muted-foreground">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 mr-2 self-center">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
                       {t("mobileLabels.stats")}
                     </span>
                     <span className="inline-flex items-center gap-1">
@@ -532,7 +532,7 @@ export function CoursesTable({
                     </span>
                   </div>
                   <div className="flex lg:block">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 mr-2 self-center">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
                       {t("mobileLabels.status")}
                     </span>
                     <span
@@ -577,7 +577,7 @@ export function CoursesTable({
                           {c.status === "PENDING_REVIEW" && (
                             <>
                               <div className="px-3 py-2 border-b border-border">
-                                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
+                                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                                   {t("menu.reviewHeader")}
                                 </p>
                               </div>
@@ -613,7 +613,7 @@ export function CoursesTable({
                           </a>
                           <div className="h-px bg-accent" />
                           <div className="px-3 py-2 border-b border-border">
-                            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                               {t("menu.actionsHeader")}
                             </p>
                           </div>
@@ -712,7 +712,7 @@ export function CoursesTable({
             }
             if (p === currentPage - 2 || p === currentPage + 2) {
               return (
-                <span key={p} className="text-muted-foreground/70 text-xs">
+                <span key={p} className="text-muted-foreground text-xs">
                   ...
                 </span>
               );
@@ -791,7 +791,7 @@ export function CoursesTable({
                     {reasonError}
                   </p>
                 )}
-                <p className="text-xs text-muted-foreground/70 mt-1.5">
+                <p className="text-xs text-muted-foreground mt-1.5">
                   {t("archiveDialog.reasonCounter", {
                     count: reasonInput.trim().length,
                   })}

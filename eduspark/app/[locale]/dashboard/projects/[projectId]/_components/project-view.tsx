@@ -203,12 +203,12 @@ function getDueDateMeta(
   if (days === 1)
     return {
       text: t("dueTomorrow"),
-      className: "text-amber-600 dark:text-amber-400",
+      className: "text-amber-700 dark:text-amber-400",
     };
   if (days <= 3)
     return {
       text: t("dueIn", { days }),
-      className: "text-amber-600 dark:text-amber-400",
+      className: "text-amber-700 dark:text-amber-400",
     };
 
   return {
@@ -270,7 +270,7 @@ function SubmissionForm({
         placeholder={t("notePlaceholder")}
         rows={3}
         maxLength={500}
-        className="w-full bg-card border border-border rounded-lg px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 resize-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+        className="w-full bg-card border border-border rounded-lg px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
       />
       <div>
         <input
@@ -279,7 +279,7 @@ function SubmissionForm({
           onChange={(e) => setUrl(e.target.value)}
           placeholder={t("urlPlaceholder")}
           maxLength={500}
-          className="w-full bg-card border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground/60 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+          className="w-full bg-card border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
         />
         {!urlOk && (
           <p className="mt-1 text-[10px] text-destructive">{t("httpsOnly")}</p>
@@ -340,7 +340,7 @@ function RevisionForm({
         placeholder={t("notePlaceholder")}
         rows={3}
         maxLength={500}
-        className="w-full bg-card border border-border rounded-lg px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 resize-none focus:outline-none focus:border-destructive focus:ring-1 focus:ring-destructive transition-all"
+        className="w-full bg-card border border-border rounded-lg px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:border-destructive focus:ring-1 focus:ring-destructive transition-all"
       />
       <div className="flex items-center justify-between">
         <span className="text-[10px] text-muted-foreground">
@@ -606,7 +606,7 @@ function MilestoneCard({
                   )}
 
                 {milestone.status === MilestoneStatus.REVIEW_REQUESTED && (
-                  <p className="text-xs text-amber-600 dark:text-amber-400 flex items-center gap-1.5">
+                  <p className="text-xs text-amber-700 dark:text-amber-400 flex items-center gap-1.5">
                     <Eye className="w-3.5 h-3.5" />
                     {t("actions.awaitingReview")}
                   </p>

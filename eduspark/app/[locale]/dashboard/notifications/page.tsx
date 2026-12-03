@@ -81,7 +81,7 @@ export default async function NotificationsPage({ searchParams }: PageProps) {
               </span>
             )}
             {totalPages > 1 && (
-              <span className="text-xs text-muted-foreground/70 ml-2">
+              <span className="text-xs text-muted-foreground ml-2">
                 · {t("pageOf", { page, total: totalPages })}
               </span>
             )}
@@ -146,7 +146,7 @@ export default async function NotificationsPage({ searchParams }: PageProps) {
                 }
                 if (p === page - 2 || p === page + 2) {
                   return (
-                    <span key={p} className="text-muted-foreground/70 text-xs">
+                    <span key={p} className="text-muted-foreground text-xs">
                       ...
                     </span>
                   );

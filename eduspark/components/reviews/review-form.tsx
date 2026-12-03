@@ -72,8 +72,8 @@ export function ReviewForm({
             <Star
               className={`h-7 w-7 transition-colors ${
                 i <= (hover || rating)
-                  ? "fill-amber-400 text-amber-600 dark:text-amber-400"
-                  : "text-muted-foreground/70"
+                  ? "fill-amber-400 text-amber-700 dark:text-amber-400"
+                  : "text-muted-foreground"
               }`}
             />
           </button>
@@ -87,9 +87,9 @@ export function ReviewForm({
         maxLength={1000}
         rows={4}
         placeholder={t("commentPlaceholder")}
-        className="mt-4 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
+        className="mt-4 w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50"
       />
-      <div className="mt-1 text-right text-xs text-muted-foreground/70">
+      <div className="mt-1 text-right text-xs text-muted-foreground">
         {comment.length}/1000
       </div>
 

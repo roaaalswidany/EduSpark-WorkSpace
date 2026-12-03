@@ -98,7 +98,7 @@ export async function LevelCard({
         <div className="mb-6">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-1.5">
-              <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <Sparkles className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <span className="text-sm font-bold text-foreground tabular-nums">
                 {xpFormatted} {t("xpSuffix")}
               </span>
@@ -119,7 +119,7 @@ export async function LevelCard({
             />
           </div>
           {next && (
-            <p className="text-[10px] text-muted-foreground/70 mt-1.5">
+            <p className="text-[10px] text-muted-foreground mt-1.5">
               {t("inLevel", {
                 xp: xpInLevelFormatted,
                 span: levelSpanFormatted,
@@ -133,7 +133,7 @@ export async function LevelCard({
             icon={Trophy}
             label={t("badges")}
             value={`${badgesEarned}/${badgesTotal}`}
-            color="text-amber-600 dark:text-amber-400"
+            color="text-amber-700 dark:text-amber-400"
           />
           <StatBox
             icon={Target}
@@ -170,7 +170,7 @@ function StatBox({
       <p className="text-lg font-black text-foreground tabular-nums leading-none">
         {value}
       </p>
-      <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/70 mt-1">
+      <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-1">
         {label}
       </p>
     </div>

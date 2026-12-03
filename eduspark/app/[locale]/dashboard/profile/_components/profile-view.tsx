@@ -178,7 +178,7 @@ export function ProfileView({ user, stats }: ProfileViewProps) {
                 {user.bio}
               </p>
             ) : (
-              <p className="text-sm text-muted-foreground/70 italic">
+              <p className="text-sm text-muted-foreground italic">
                 {t("noBio")}
               </p>
             )}
@@ -195,7 +195,7 @@ export function ProfileView({ user, stats }: ProfileViewProps) {
                 {user.website}
               </a>
             ) : (
-              <p className="text-sm text-muted-foreground/70 italic">
+              <p className="text-sm text-muted-foreground italic">
                 {t("noWebsite")}
               </p>
             )}
@@ -218,7 +218,7 @@ export function ProfileView({ user, stats }: ProfileViewProps) {
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               disabled={isPending}
               maxLength={60}
-              className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
+              className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
             />
           </Field>
 
@@ -234,7 +234,7 @@ export function ProfileView({ user, stats }: ProfileViewProps) {
               disabled={isPending}
               maxLength={100}
               placeholder={t("headlinePlaceholder")}
-              className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
+              className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
             />
           </Field>
 
@@ -250,7 +250,7 @@ export function ProfileView({ user, stats }: ProfileViewProps) {
               maxLength={500}
               rows={5}
               placeholder={t("bioPlaceholder")}
-              className="w-full px-3 py-2.5 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none disabled:opacity-50 transition-all"
+              className="w-full px-3 py-2.5 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none disabled:opacity-50 transition-all"
             />
           </Field>
 
@@ -261,7 +261,7 @@ export function ProfileView({ user, stats }: ProfileViewProps) {
               onChange={(e) => setForm({ ...form, website: e.target.value })}
               disabled={isPending}
               placeholder={t("websitePlaceholder")}
-              className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
+              className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
             />
           </Field>
 
@@ -321,7 +321,7 @@ function Field({
           {required && <span className="text-destructive">*</span>}
         </label>
         {hint && (
-          <span className="text-[10px] text-muted-foreground/70 tabular-nums">
+          <span className="text-[10px] text-muted-foreground tabular-nums">
             {hint}
           </span>
         )}

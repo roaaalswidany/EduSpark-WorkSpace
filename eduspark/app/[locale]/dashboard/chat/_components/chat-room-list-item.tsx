@@ -155,7 +155,7 @@ function RoomRow({
     SUPPORT: {
       label: t("types.support"),
       className:
-        "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+        "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
       icon: MessageSquare,
     },
   };
@@ -178,7 +178,7 @@ function RoomRow({
           <Avatar name={room.participants[0]!.name} size={44} badge />
         ) : (
           <div className="w-11 h-11 rounded-full bg-accent flex items-center justify-center">
-            <MessageSquare className="w-5 h-5 text-muted-foreground/70" />
+            <MessageSquare className="w-5 h-5 text-muted-foreground" />
           </div>
         )}
 
@@ -209,7 +209,7 @@ function RoomRow({
           className={cn(
             "text-xs truncate",
             lastMessage?.isSystem
-              ? "text-muted-foreground/70 italic"
+              ? "text-muted-foreground italic"
               : "text-muted-foreground"
           )}
         >
@@ -218,10 +218,10 @@ function RoomRow({
       </div>
 
       <div className="shrink-0 flex flex-col items-end gap-1">
-        <span className="text-[10px] text-muted-foreground/70 tabular-nums">
+        <span className="text-[10px] text-muted-foreground tabular-nums">
           {formatRelative(room.updatedAt)}
         </span>
-        <ChevronRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-primary group-hover:translate-x-0.5 transition-all rtl:group-hover:-translate-x-0.5 rtl:rotate-180" />
+        <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all rtl:group-hover:-translate-x-0.5 rtl:rotate-180" />
       </div>
     </Link>
   );

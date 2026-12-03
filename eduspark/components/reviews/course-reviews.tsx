@@ -46,8 +46,8 @@ function StarPicker({
             className={cn(
               "w-6 h-6 transition-colors",
               n <= value
-                ? "text-amber-600 dark:text-amber-400 fill-amber-400"
-                : "text-muted-foreground/70 hover:text-amber-600 dark:hover:text-amber-400"
+                ? "text-amber-700 dark:text-amber-400 fill-amber-400"
+                : "text-muted-foreground hover:text-amber-700 dark:hover:text-amber-400"
             )}
           />
         </button>
@@ -166,7 +166,7 @@ export function CourseReviews({
         </h2>
         {ratingCount > 0 && (
           <div className="flex items-center gap-2">
-            <Star className="w-4 h-4 text-amber-600 dark:text-amber-400 fill-amber-400" />
+            <Star className="w-4 h-4 text-amber-700 dark:text-amber-400 fill-amber-400" />
             <span className="text-sm font-bold text-foreground">
               {averageRating.toFixed(1)}
             </span>
@@ -221,8 +221,8 @@ export function CourseReviews({
                       className={cn(
                         "w-3.5 h-3.5",
                         n <= r.rating
-                          ? "text-amber-600 dark:text-amber-400 fill-amber-400"
-                          : "text-muted-foreground/70"
+                          ? "text-amber-700 dark:text-amber-400 fill-amber-400"
+                          : "text-muted-foreground"
                       )}
                     />
                   ))}
@@ -233,7 +233,7 @@ export function CourseReviews({
                   {r.comment}
                 </p>
               )}
-              <p className="text-[10px] text-muted-foreground/70 mt-2">
+              <p className="text-[10px] text-muted-foreground mt-2">
                 {new Date(r.createdAt).toLocaleDateString(
                   locale === "ar" ? "ar" : "en-US",
                   { month: "short", day: "numeric", year: "numeric" }

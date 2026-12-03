@@ -34,7 +34,7 @@ export async function CreatorServicesHeader({ stats }: CreatorServicesHeaderProp
       label: t("stats.orders"),
       value: stats.totalOrders,
       icon: TrendingUp,
-      color: "text-amber-600 dark:text-amber-400",
+      color: "text-amber-700 dark:text-amber-400",
       bg: "bg-amber-500/10 border-amber-500/20",
     },
     {
@@ -96,7 +96,7 @@ export async function CreatorServicesHeader({ stats }: CreatorServicesHeaderProp
               <p className="text-2xl font-black text-foreground tabular-nums leading-none">
                 {c.value}
               </p>
-              <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/70 mt-2">
+              <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-2">
                 {c.label}
               </p>
             </div>

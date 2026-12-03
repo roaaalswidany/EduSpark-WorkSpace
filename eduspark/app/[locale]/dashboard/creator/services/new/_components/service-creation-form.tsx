@@ -160,11 +160,11 @@ function TagInput({
             onKeyDown={handleKeyDown}
             onBlur={() => input && addTag(input)}
             placeholder={value.length === 0 ? placeholder : ""}
-            className="flex-1 min-w-30 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 outline-none"
+            className="flex-1 min-w-30 bg-transparent text-sm text-foreground placeholder:text-muted-foreground outline-none"
           />
         )}
       </div>
-      <p className="text-[11px] text-muted-foreground/70">{hint}</p>
+      <p className="text-[11px] text-muted-foreground">{hint}</p>
       {error && <p className="text-xs text-destructive">{error}</p>}
     </div>
   );
@@ -199,7 +199,7 @@ function PortfolioLinksInput({
       {value.map((link, i) => (
         <div key={i} className="flex items-center gap-2">
           <div className="relative flex-1">
-            <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground/70" />
+            <Link2 className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
             <input
               type="url"
               value={link}
@@ -208,7 +208,7 @@ function PortfolioLinksInput({
               className={cn(
                 "w-full pl-9 pr-4 py-2.5 rounded-lg text-sm",
                 "bg-background border border-border text-foreground",
-                "placeholder:text-muted-foreground/70",
+                "placeholder:text-muted-foreground",
                 "focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary",
                 "transition-all"
               )}
@@ -217,7 +217,7 @@ function PortfolioLinksInput({
           <button
             type="button"
             onClick={() => removeLink(i)}
-            className="flex items-center justify-center w-9 h-9 rounded-lg hover:bg-destructive/10 text-muted-foreground/70 hover:text-destructive transition-colors border border-border hover:border-destructive/30"
+            className="flex items-center justify-center w-9 h-9 rounded-lg hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-colors border border-border hover:border-destructive/30"
           >
             <Trash2 className="w-3.5 h-3.5" />
           </button>
@@ -323,7 +323,7 @@ function NumberInput({
         className={cn(
           "w-full py-2.5 rounded-lg text-sm",
           "bg-background border border-border text-foreground",
-          "placeholder:text-muted-foreground/70",
+          "placeholder:text-muted-foreground",
           "focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary",
           "transition-all",
           prefix ? "pl-7" : "pl-3",
@@ -509,7 +509,7 @@ export function ServiceCreationForm({
                     emptyMessage={t("fields.certifiedCourseEmpty")}
                   />
                 </FormControl>
-                <FormDescription className="text-muted-foreground/70 text-xs">
+                <FormDescription className="text-muted-foreground text-xs">
                   {t("fields.certifiedCourseDesc")}
                 </FormDescription>
                 <FormMessage className="text-destructive text-xs" />
@@ -520,7 +520,7 @@ export function ServiceCreationForm({
           {selectedCourse && (
             <div className="flex items-start gap-3 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
               <div className="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center shrink-0">
-                <CheckCircle2 className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                <CheckCircle2 className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-semibold text-amber-800 dark:text-amber-300 truncate">
@@ -532,7 +532,7 @@ export function ServiceCreationForm({
                     {selectedCourse.credentialId}
                   </span>{" "}
                   · {t("fields.score")}{" "}
-                  <span className="text-amber-600 dark:text-amber-400 font-semibold">
+                  <span className="text-amber-700 dark:text-amber-400 font-semibold">
                     {selectedCourse.score}%
                   </span>
                 </p>
@@ -566,12 +566,12 @@ export function ServiceCreationForm({
                   <Input
                     {...field}
                     placeholder={t("fields.titlePlaceholder")}
-                    className="bg-background border-border text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-primary h-10"
+                    className="bg-background border-border text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary h-10"
                   />
                 </FormControl>
                 <div className="flex justify-between items-center">
                   <FormMessage className="text-destructive text-xs" />
-                  <span className="text-[10px] text-muted-foreground/70 ml-auto">
+                  <span className="text-[10px] text-muted-foreground ml-auto">
                     {field.value?.length ?? 0}/100
                   </span>
                 </div>
@@ -593,12 +593,12 @@ export function ServiceCreationForm({
                     {...field}
                     rows={6}
                     placeholder={t("fields.descriptionPlaceholder")}
-                    className="bg-background border-border text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-primary resize-none"
+                    className="bg-background border-border text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary resize-none"
                   />
                 </FormControl>
                 <div className="flex justify-between items-center">
                   <FormMessage className="text-destructive text-xs" />
-                  <span className="text-[10px] text-muted-foreground/70 ml-auto">
+                  <span className="text-[10px] text-muted-foreground ml-auto">
                     {field.value?.length ?? 0}/3000
                   </span>
                 </div>
@@ -635,7 +635,7 @@ export function ServiceCreationForm({
                       placeholder={t("fields.pricePlaceholder")}
                     />
                   </FormControl>
-                  <FormDescription className="text-muted-foreground/70 text-xs">
+                  <FormDescription className="text-muted-foreground text-xs">
                     {t("fields.priceHint")}
                   </FormDescription>
                   <FormMessage className="text-destructive text-xs" />
@@ -665,7 +665,7 @@ export function ServiceCreationForm({
                       placeholder={t("fields.deliveryTimePlaceholder")}
                     />
                   </FormControl>
-                  <FormDescription className="text-muted-foreground/70 text-xs">
+                  <FormDescription className="text-muted-foreground text-xs">
                     {t("fields.deliveryTimeHint")}
                   </FormDescription>
                   <FormMessage className="text-destructive text-xs" />
@@ -693,7 +693,7 @@ export function ServiceCreationForm({
                       placeholder={t("fields.revisionsPlaceholder")}
                     />
                   </FormControl>
-                  <FormDescription className="text-muted-foreground/70 text-xs">
+                  <FormDescription className="text-muted-foreground text-xs">
                     {t("fields.revisionsHint")}
                   </FormDescription>
                   <FormMessage className="text-destructive text-xs" />
@@ -761,7 +761,7 @@ export function ServiceCreationForm({
               <FormItem>
                 <FormLabel className="text-foreground">
                   {t("fields.portfolioLinks")}{" "}
-                  <span className="text-muted-foreground/70 font-normal text-xs">
+                  <span className="text-muted-foreground font-normal text-xs">
                     {t("fields.portfolioLinksOptional")}
                   </span>
                 </FormLabel>
@@ -777,7 +777,7 @@ export function ServiceCreationForm({
                     addLabel={t("fields.addPortfolioLink")}
                   />
                 </FormControl>
-                <FormDescription className="text-muted-foreground/70 text-xs">
+                <FormDescription className="text-muted-foreground text-xs">
                   {t("fields.portfolioLinksHint")}
                 </FormDescription>
                 <FormMessage className="text-destructive text-xs" />

@@ -43,7 +43,7 @@ export function Breadcrumbs({
           >
             <Home className="w-3 h-3" />
           </Link>
-          <ChevronRight className="w-3 h-3 shrink-0 text-muted-foreground/50 rtl:rotate-180" />
+          <ChevronRight className="w-3 h-3 shrink-0 text-muted-foreground rtl:rotate-180" />
         </>
       )}
 
@@ -76,7 +76,7 @@ export function Breadcrumbs({
             )}
 
             {!isLast && (
-              <ChevronRight className="w-3 h-3 shrink-0 text-muted-foreground/50 rtl:rotate-180" />
+              <ChevronRight className="w-3 h-3 shrink-0 text-muted-foreground rtl:rotate-180" />
             )}
           </div>
         );

@@ -447,7 +447,7 @@ export function CreatorServiceCard({ service }: { service: ServiceCardData }) {
               <span>{service.deliveryDays}d</span>
             </div>
             <div className="text-right">
-              <p className="text-[9px] font-medium text-muted-foreground/70 uppercase tracking-wider">
+              <p className="text-[9px] font-medium text-muted-foreground uppercase tracking-wider">
                 {t("card.from")}
               </p>
               <p className="text-base font-black text-foreground leading-none tabular-nums">

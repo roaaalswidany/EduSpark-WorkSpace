@@ -130,7 +130,7 @@ export default async function AdminDashboardPage() {
       label: t("stats.revenue"),
       value: `$${revenue.toFixed(0)}`,
       icon: DollarSign,
-      color: "text-amber-600 dark:text-amber-400",
+      color: "text-amber-700 dark:text-amber-400",
       bg: "bg-amber-500/10",
       trend: null,
     },
@@ -149,7 +149,7 @@ export default async function AdminDashboardPage() {
       {/* Pending Alert */}
       {pendingTotal > 0 && (
         <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-          <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
           <div className="flex-1">
             <p className="text-sm font-semibold text-amber-800 dark:text-amber-300">
               {t("pendingAlert.title", { count: pendingTotal })}
@@ -202,7 +202,7 @@ export default async function AdminDashboardPage() {
         <div className="rounded-2xl bg-card border border-border overflow-hidden">
           <div className="px-5 py-4 border-b border-border flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <Clock className="w-4 h-4 text-amber-700 dark:text-amber-400" />
               <h2 className="text-sm font-bold text-foreground">
                 {t("sections.pendingReviews")}
               </h2>
@@ -308,7 +308,7 @@ export default async function AdminDashboardPage() {
                       </span>{" "}
                       {log.action.replace(/\./g, " ")}
                     </p>
-                    <p className="text-[10px] text-muted-foreground/70 mt-0.5">
+                    <p className="text-[10px] text-muted-foreground mt-0.5">
                       {new Date(log.createdAt).toLocaleString(dateLocale, {
                         month: "short",
                         day: "numeric",
@@ -370,7 +370,7 @@ export default async function AdminDashboardPage() {
                   {t("actions.manageUsers")}
                 </span>
               </div>
-              <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-muted-foreground group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition-all" />
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-muted-foreground group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition-all" />
             </Link>
             <Link
               href="/dashboard/admin/courses"
@@ -382,7 +382,7 @@ export default async function AdminDashboardPage() {
                   {t("actions.manageCourses")}
                 </span>
               </div>
-              <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-muted-foreground group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition-all" />
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-muted-foreground group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition-all" />
             </Link>
             <Link
               href="/dashboard/admin/services"
@@ -394,7 +394,7 @@ export default async function AdminDashboardPage() {
                   {t("actions.manageServices")}
                 </span>
               </div>
-              <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-muted-foreground group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition-all" />
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-muted-foreground group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5 transition-all" />
             </Link>
           </div>
         </div>

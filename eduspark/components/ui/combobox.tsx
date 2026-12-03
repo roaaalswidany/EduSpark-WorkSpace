@@ -164,7 +164,7 @@ export function Combobox({
         <span
           className={cn(
             "flex items-center gap-2 min-w-0 flex-1",
-            selected ? "text-foreground" : "text-muted-foreground/70"
+            selected ? "text-foreground" : "text-muted-foreground"
           )}
         >
           {selected?.icon}
@@ -209,7 +209,7 @@ export function Combobox({
               }}
               onKeyDown={handleKeyDown}
               placeholder={searchText}
-              className="w-full h-10 pl-9 pr-3 bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
+              className="w-full h-10 pl-9 pr-3 bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
             />
           </div>
 

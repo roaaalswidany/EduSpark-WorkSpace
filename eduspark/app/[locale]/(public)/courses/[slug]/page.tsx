@@ -30,7 +30,7 @@ interface PageProps {
 
 const LEVEL_STYLES = {
   BEGINNER: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-  INTERMEDIATE: "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+  INTERMEDIATE: "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
   ADVANCED: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
 } as const;
 
@@ -241,7 +241,7 @@ export default async function CourseDetailPage({ params }: PageProps) {
                 {course.ratingCount > 0 && (
                   <div className="flex items-center gap-1.5">
                     <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                    <span className="text-amber-600 dark:text-amber-400 font-bold">
+                    <span className="text-amber-700 dark:text-amber-400 font-bold">
                       {course.totalRating.toFixed(1)}
                     </span>
                     <span>

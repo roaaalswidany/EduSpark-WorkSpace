@@ -157,7 +157,7 @@ export function CurriculumEditor({ course, sections }: Props) {
                 course.status === "PUBLISHED"
                   ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
                   : course.status === "DRAFT"
-                  ? "bg-amber-600 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-600 dark:border-amber-500/20"
+                  ? "bg-amber-600 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-600 dark:border-amber-500/20"
                   : course.status === "PENDING_REVIEW"
                   ? "bg-sky-500/10 text-sky-400 border-sky-500/20"
                   : "bg-muted-foreground/70/50 text-muted-foreground border-border"
@@ -230,7 +230,7 @@ export function CurriculumEditor({ course, sections }: Props) {
       )}
       {course.status === "DRAFT" && course.reviewNote && (
         <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-600 dark:bg-amber-500/10 border border-amber-600 dark:border-amber-500/20">
-          <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
           <p className="text-sm text-amber-200">
             <strong>Changes requested:</strong> {course.reviewNote}
           </p>
@@ -633,7 +633,7 @@ function LessonRow({
               </span>
             )}
             {!lesson.videoUrl && (
-              <span className="text-amber-600 dark:text-amber-500/60">No video</span>
+              <span className="text-amber-700 dark:text-amber-500/60">No video</span>
             )}
           </div>
         </div>

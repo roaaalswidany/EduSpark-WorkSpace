@@ -103,7 +103,7 @@ const subtitleKey = isAdmin
           {t("welcome", {
             name: session.user.name?.split(" ")[0] ?? "there",
           })}{" "}
-          <Hand className="inline-block w-8 h-8 text-amber-600 dark:text-amber-400 ml-2" />
+          <Hand className="inline-block w-8 h-8 text-amber-700 dark:text-amber-400 ml-2" />
         </h1>
         <p className="text-sm text-muted-foreground mt-2">{t(subtitleKey)}</p>
       </div>
@@ -126,7 +126,7 @@ const subtitleKey = isAdmin
               label={t("stats.courses")}
               value={totalCourses}
               icon={GraduationCap}
-              color="text-amber-600 dark:text-amber-400"
+              color="text-amber-700 dark:text-amber-400"
               bg="bg-amber-500/10 border-amber-500/20"
             />
             <StatCard
@@ -161,7 +161,7 @@ const subtitleKey = isAdmin
                   {t("adminPanel.description")}
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-primary transition-colors" />
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
             </Link>
 
             <Link
@@ -179,7 +179,7 @@ const subtitleKey = isAdmin
                   {t("conversations.description")}
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-info transition-colors" />
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-info transition-colors" />
             </Link>
           </div>
         </div>
@@ -204,7 +204,7 @@ const subtitleKey = isAdmin
         label={t("stats.certificates")}
         value={certificatesCount}
         icon={Award}
-        color="text-amber-600 dark:text-amber-400"
+        color="text-amber-700 dark:text-amber-400"
         bg="bg-amber-500/10 border-amber-500/20"
         href="/dashboard/student/certificates"
       />
@@ -284,7 +284,7 @@ const subtitleKey = isAdmin
                   {t("creatorSection.publishedCount", { count: servicesCount })}
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-primary transition-colors" />
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
             </Link>
 
             <Link
@@ -302,7 +302,7 @@ const subtitleKey = isAdmin
                   {t("creatorSection.marketplaceDesc")}
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />
+              <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors" />
             </Link>
           </div>
         </div>
@@ -339,7 +339,7 @@ const subtitleKey = isAdmin
             className="group flex items-center gap-4 p-5 rounded-2xl bg-card border border-border hover:border-amber-500/40 transition-all"
           >
             <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0">
-              <GraduationCap className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+              <GraduationCap className="w-5 h-5 text-amber-700 dark:text-amber-400" />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-foreground">
@@ -349,7 +349,7 @@ const subtitleKey = isAdmin
                 {t("explore.browseCoursesDesc")}
               </p>
             </div>
-            <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors" />
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-amber-700 dark:group-hover:text-amber-400 transition-colors" />
           </Link>
 
           <Link
@@ -367,7 +367,7 @@ const subtitleKey = isAdmin
                 {t("explore.browseServicesDesc")}
               </p>
             </div>
-            <ArrowRight className="w-4 h-4 text-muted-foreground/70 group-hover:text-primary transition-colors" />
+            <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
           </Link>
         </div>
       </div>
@@ -405,7 +405,7 @@ function StatCard({
       <p className="text-2xl font-black text-foreground tabular-nums leading-none">
         {value}
       </p>
-      <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/70 mt-2">
+      <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-2">
         {label}
       </p>
     </div>

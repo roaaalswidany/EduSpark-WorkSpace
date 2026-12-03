@@ -46,7 +46,7 @@ export function QuizLockBanner({ courseId, courseStatus }: Props) {
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
           <div className="flex items-start gap-3 flex-1 min-w-0">
             <div className="w-9 h-9 rounded-lg bg-amber-600 dark:bg-amber-500/20 flex items-center justify-center shrink-0">
-              <Lock className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+              <Lock className="w-4 h-4 text-amber-700 dark:text-amber-400" />
             </div>
             <div className="min-w-0">
               <h3 className="text-sm font-bold text-amber-300">Quiz is locked</h3>
@@ -83,7 +83,7 @@ export function QuizLockBanner({ courseId, courseStatus }: Props) {
             <div className="w-full max-w-md rounded-2xl bg-card border border-border shadow-2xl p-5 space-y-4 pointer-events-auto">
               <div className="flex items-start gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-600 dark:bg-amber-500/10 border border-amber-600 dark:border-amber-500/20 flex items-center justify-center shrink-0">
-                  <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                  <AlertTriangle className="w-5 h-5 text-amber-700 dark:text-amber-400" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="text-base font-bold text-foreground">

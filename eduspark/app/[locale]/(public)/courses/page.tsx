@@ -277,7 +277,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
                 })}
           </p>
           {totalPages > 1 && (
-            <p className="text-xs text-muted-foreground/70">
+            <p className="text-xs text-muted-foreground">
               {t("results.pageOf", { page, total: totalPages })}
             </p>
           )}
@@ -286,12 +286,12 @@ export default async function CoursesPage({ searchParams }: PageProps) {
         {courses.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 text-center">
             <div className="w-16 h-16 rounded-2xl bg-card border border-border flex items-center justify-center mb-4">
-              <Search className="w-7 h-7 text-muted-foreground/70" />
+              <Search className="w-7 h-7 text-muted-foreground" />
             </div>
             <h3 className="text-base font-bold text-foreground mb-1">
               {t("results.noCourses")}
             </h3>
-            <p className="text-sm text-muted-foreground/70 max-w-sm mb-5">
+            <p className="text-sm text-muted-foreground max-w-sm mb-5">
               {hasFilters ? t("results.tryAdjusting") : t("results.noPublished")}
             </p>
             {hasFilters && (
@@ -345,7 +345,7 @@ export default async function CoursesPage({ searchParams }: PageProps) {
               }
               if (p === page - 2 || p === page + 2) {
                 return (
-                  <span key={p} className="text-muted-foreground/70 text-xs">
+                  <span key={p} className="text-muted-foreground text-xs">
                     ...
                   </span>
                 );
