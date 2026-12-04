@@ -13,6 +13,7 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
+import { SearchTrigger } from "@/components/search/search-trigger";
 import { cn } from "@/lib/utils";
 
 interface PublicNavbarProps {
@@ -79,6 +80,7 @@ export function PublicNavbar({ user }: PublicNavbarProps) {
 
           {/* Right: Auth buttons */}
           <div className="flex justify-end items-center gap-3">
+            <SearchTrigger />
             <div className="hidden md:flex items-center gap-3">
               {user ? (
                 <Link
