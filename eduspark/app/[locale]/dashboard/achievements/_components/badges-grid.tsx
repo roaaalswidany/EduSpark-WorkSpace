@@ -146,7 +146,7 @@ function BadgeCard({ badge }: { badge: BadgeData }) {
         {badge.earned ? (
           <Icon className="w-6 h-6 text-white drop-shadow-md" />
         ) : (
-          <Lock className="w-5 h-5 text-muted-foreground/70" />
+          <Lock className="w-5 h-5 text-muted-foreground" />
         )}
       </div>
 
@@ -167,12 +167,12 @@ function BadgeCard({ badge }: { badge: BadgeData }) {
         <span
           className={cn(
             "text-[9px] font-bold uppercase tracking-wider",
-            badge.earned ? "text-foreground/70" : "text-muted-foreground/70"
+            badge.earned ? "text-foreground/70" : "text-muted-foreground"
           )}
         >
           {badge.tier}
         </span>
-        <span className="text-[9px] font-bold text-amber-600 dark:text-amber-400 tabular-nums">
+        <span className="text-[9px] font-bold text-amber-700 dark:text-amber-400 tabular-nums">
           +{badge.xpReward} XP
         </span>
       </div>

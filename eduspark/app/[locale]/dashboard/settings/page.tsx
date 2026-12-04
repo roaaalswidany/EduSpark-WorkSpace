@@ -74,7 +74,7 @@ export default async function SettingsPage() {
                     {t("verified")}
                   </span>
                 ) : (
-                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-bold">
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 font-bold">
                     {t("unverified")}
                   </span>
                 )}
@@ -115,7 +115,7 @@ export default async function SettingsPage() {
             <p className="text-xs text-muted-foreground mt-0.5">{t("themeDesc")}</p>
           </div>
           <ThemeToggle />
-          <p className="text-[11px] text-muted-foreground/70">{t("systemNote")}</p>
+          <p className="text-[11px] text-muted-foreground">{t("systemNote")}</p>
         </div>
       </div>
 

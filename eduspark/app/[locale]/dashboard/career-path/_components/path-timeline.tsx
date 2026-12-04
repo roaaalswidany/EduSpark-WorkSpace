@@ -170,7 +170,7 @@ export function PathTimeline({ steps }: PathTimelineProps) {
                     <span className="text-xs text-foreground truncate group-hover:text-foreground transition-colors">
                       {step.course.title}
                     </span>
-                    <span className="ml-auto text-[10px] text-muted-foreground/70 shrink-0">
+                    <span className="ml-auto text-[10px] text-muted-foreground shrink-0">
                       {step.course.level.toLowerCase()}
                     </span>
                   </Link>

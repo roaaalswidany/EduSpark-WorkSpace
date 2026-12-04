@@ -42,7 +42,7 @@ export async function ServiceReviews({ serviceId }: { serviceId: string }) {
                 <span className="text-sm text-foreground">
                   {r.reviewer.name}
                 </span>
-                <span className="text-xs text-muted-foreground/70">
+                <span className="text-xs text-muted-foreground">
                   {r.createdAt.toLocaleDateString(
                     locale === "ar" ? "ar" : "en-GB",
                     { timeZone: "UTC" }

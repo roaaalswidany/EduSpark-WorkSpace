@@ -151,7 +151,7 @@ function ServiceCard({ service }: { service: ServiceCardData }) {
               </Link>
             </div>
             {service._count.orders > 0 && (
-              <div className="flex items-center gap-0.5 text-[10px] text-muted-foreground/70">
+              <div className="flex items-center gap-0.5 text-[10px] text-muted-foreground">
                 <Star className="w-2.5 h-2.5 text-amber-500 fill-amber-500" />
                 <span className="text-muted-foreground font-medium">
                   {service._count.orders}
@@ -175,7 +175,7 @@ function ServiceCard({ service }: { service: ServiceCardData }) {
                 </span>
               ))}
               {service.tags.length > 3 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-accent text-muted-foreground/70 text-[10px]">
+                <span className="px-1.5 py-0.5 rounded-md bg-accent text-muted-foreground text-[10px]">
                   +{service.tags.length - 3}
                 </span>
               )}
@@ -188,7 +188,7 @@ function ServiceCard({ service }: { service: ServiceCardData }) {
               <span>{t("delivery", { days: service.deliveryDays })}</span>
             </div>
             <div className="text-right">
-              <p className="text-[9px] font-medium text-muted-foreground/70 uppercase tracking-wider">
+              <p className="text-[9px] font-medium text-muted-foreground uppercase tracking-wider">
                 {t("from")}
               </p>
               <p className="text-lg font-black text-foreground leading-none">
@@ -285,7 +285,7 @@ function EmptyState({
   return (
     <div className="flex flex-col items-center justify-center py-24 text-center col-span-full">
       <div className="w-20 h-20 rounded-2xl bg-accent border border-border flex items-center justify-center mb-5">
-        <Search className="w-8 h-8 text-muted-foreground/70" />
+        <Search className="w-8 h-8 text-muted-foreground" />
       </div>
       <h3 className="text-lg font-bold text-foreground mb-2">
         {query ? t("noResultsFor", { query }) : t("noServicesAvailable")}
@@ -482,7 +482,7 @@ export function CatalogClient({
             <p className="text-sm text-muted-foreground">
               {t("results.count", { count: filtered.length })}
               {debouncedQuery && (
-                <span className="text-muted-foreground/70">
+                <span className="text-muted-foreground">
                   {" "}{t("results.for")} &ldquo;
                   <span className="text-muted-foreground">{debouncedQuery}</span>&rdquo;
                 </span>

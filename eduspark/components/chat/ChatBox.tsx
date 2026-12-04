@@ -70,7 +70,7 @@ const CHAT_TYPE_CONFIG = {
   EDUCATIONAL: {
     labelKey: "educational",
     Icon: GraduationCap,
-    accent: "text-amber-600 dark:text-amber-400",
+    accent: "text-amber-700 dark:text-amber-400",
     badge:
       "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/20",
     bubbleOwn:
@@ -1091,11 +1091,11 @@ export default function ChatBox({
 
           <div className="flex items-center gap-2 shrink-0">
             {isReconnecting ? (
-              <Loader2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 animate-spin" />
+              <Loader2 className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 animate-spin" />
             ) : isConnected ? (
               <Wifi className="w-3.5 h-3.5 text-emerald-500" />
             ) : (
-              <WifiOff className="w-3.5 h-3.5 text-muted-foreground/70" />
+              <WifiOff className="w-3.5 h-3.5 text-muted-foreground" />
             )}
           </div>
 
@@ -1138,7 +1138,7 @@ export default function ChatBox({
                 </div>
               ))}
               {onlineUsers.length === 0 && (
-                <span className="text-xs text-muted-foreground/70 italic">
+                <span className="text-xs text-muted-foreground italic">
                   {t("online.noUsers")}
                 </span>
               )}
@@ -1155,7 +1155,7 @@ export default function ChatBox({
 
       {showLegalDisclaimer && config.legal && (
         <div className="shrink-0 flex items-start gap-2.5 px-4 py-3 bg-amber-500/10 dark:bg-amber-500/5 border-b border-amber-500/20">
-          <Scale className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <Scale className="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
           <p className="text-[11px] text-amber-800/80 dark:text-amber-300/80 leading-relaxed">
             <span className="font-semibold text-amber-800 dark:text-amber-300">
               {t("legal.label")}{" "}
@@ -1190,8 +1190,8 @@ export default function ChatBox({
         {isJoining && (
           <div className="flex justify-center py-12">
             <div className="flex flex-col items-center gap-3">
-              <Loader2 className="w-6 h-6 text-muted-foreground/70 animate-spin" />
-              <p className="text-sm text-muted-foreground/70">
+              <Loader2 className="w-6 h-6 text-muted-foreground animate-spin" />
+              <p className="text-sm text-muted-foreground">
                 {t("loading")}
               </p>
             </div>
@@ -1211,7 +1211,7 @@ export default function ChatBox({
             <h3 className="text-sm font-semibold text-muted-foreground mb-1">
               {t("empty.title")}
             </h3>
-            <p className="text-xs text-muted-foreground/70 max-w-xs">
+            <p className="text-xs text-muted-foreground max-w-xs">
               {t("empty.desc")}
             </p>
           </div>
@@ -1353,7 +1353,7 @@ export default function ChatBox({
               maxLength={MAX_INPUT_CHARS}
               className={cn(
                 "w-full bg-accent border border-border rounded-xl",
-                "px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70",
+                "px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground",
                 "resize-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary",
                 "disabled:opacity-40 disabled:cursor-not-allowed",
                 "transition-all duration-150 leading-relaxed",
@@ -1376,7 +1376,7 @@ export default function ChatBox({
                   "absolute bottom-2 right-3 text-[10px] font-semibold",
                   inputValue.length >= MAX_INPUT_CHARS
                     ? "text-destructive"
-                    : "text-amber-600 dark:text-amber-400"
+                    : "text-amber-700 dark:text-amber-400"
                 )}
               >
                 {inputValue.length}/{MAX_INPUT_CHARS}
@@ -1392,7 +1392,7 @@ export default function ChatBox({
               "transition-all duration-150 active:scale-95",
               canSend
                 ? "bg-primary hover:bg-primary/90 text-primary-foreground shadow-lg shadow-emerald-500/20"
-                : "bg-accent text-muted-foreground/70 cursor-not-allowed"
+                : "bg-accent text-muted-foreground cursor-not-allowed"
             )}
             aria-label={t("sendAria")}
           >
@@ -1400,12 +1400,12 @@ export default function ChatBox({
           </button>
         </div>
 
-        <p className="text-[10px] text-muted-foreground/70 mt-1.5 pl-1">
-          <kbd className="px-1 py-0.5 rounded bg-accent text-muted-foreground/70 font-mono text-[9px]">
+        <p className="text-[10px] text-muted-foreground mt-1.5 pl-1">
+          <kbd className="px-1 py-0.5 rounded bg-accent text-muted-foreground font-mono text-[9px]">
             {t("input.enter")}
           </kbd>{" "}
           {t("input.toSend")} ·{" "}
-          <kbd className="px-1 py-0.5 rounded bg-accent text-muted-foreground/70 font-mono text-[9px]">
+          <kbd className="px-1 py-0.5 rounded bg-accent text-muted-foreground font-mono text-[9px]">
             {t("input.shiftEnter")}
           </kbd>{" "}
           {t("input.forNewLine")}

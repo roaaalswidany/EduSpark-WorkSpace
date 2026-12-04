@@ -103,7 +103,7 @@ async function PodiumCard({
     },
     3: {
       icon: Medal,
-      color: "text-amber-600",
+      color: "text-amber-700",
       bg: "bg-amber-600/10",
       border: "border-amber-600/30",
       size: "w-12 h-12",
@@ -229,7 +229,7 @@ function LeaderboardRow({
         <p className="text-sm font-black text-foreground tabular-nums">
           {xpFormatted}
         </p>
-        <p className="text-[9px] text-muted-foreground/70 uppercase tracking-widest">
+        <p className="text-[9px] text-muted-foreground uppercase tracking-widest">
           XP
         </p>
       </div>

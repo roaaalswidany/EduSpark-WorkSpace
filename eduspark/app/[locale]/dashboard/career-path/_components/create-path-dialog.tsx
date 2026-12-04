@@ -126,16 +126,16 @@ export function CreatePathDialog({ onClose }: CreatePathDialogProps) {
               rows={3}
               maxLength={200}
               disabled={isPending}
-              className="w-full bg-background border border-border rounded-lg px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 resize-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring disabled:opacity-50"
+              className="w-full bg-background border border-border rounded-lg px-3 py-2.5 text-sm text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring disabled:opacity-50"
             />
-            <p className="text-[10px] text-muted-foreground/70 mt-1.5">
+            <p className="text-[10px] text-muted-foreground mt-1.5">
               {goal.length}/200
             </p>
           </div>
 
           {/* Examples */}
           <div className="space-y-2">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
               {t("examples")}
             </p>
             <div className="flex flex-wrap gap-2">
@@ -183,7 +183,7 @@ export function CreatePathDialog({ onClose }: CreatePathDialogProps) {
               "flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold transition-all",
               isValid && !isPending
                 ? "bg-primary hover:bg-primary/90 text-primary-foreground active:scale-95 shadow-lg shadow-primary/20"
-                : "bg-accent text-muted-foreground/70 cursor-not-allowed"
+                : "bg-accent text-muted-foreground cursor-not-allowed"
             )}
           >
             {isPending ? (

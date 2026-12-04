@@ -114,7 +114,7 @@ export function EnrolledCourseCard({ course }: { course: EnrolledCourse }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-emerald-500/10 via-muted to-emerald-500/10">
-            <BookOpen className="w-12 h-12 text-muted-foreground/70" />
+            <BookOpen className="w-12 h-12 text-muted-foreground" />
           </div>
         )}
 
@@ -196,7 +196,7 @@ export function EnrolledCourseCard({ course }: { course: EnrolledCourse }) {
         </div>
 
         {/* Stats */}
-        <div className="flex items-center gap-3 text-[11px] text-muted-foreground/70">
+        <div className="flex items-center gap-3 text-[11px] text-muted-foreground">
           <span className="flex items-center gap-1">
             <BookOpen className="w-3 h-3" />
             {t("lessonsCount", { count: course.totalLessons })}

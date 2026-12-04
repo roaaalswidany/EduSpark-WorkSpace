@@ -32,7 +32,7 @@ export default function GlobalError({
         </p>
 
         {error.digest && (
-          <p className="text-[10px] text-muted-foreground/70 mb-4 font-mono">
+          <p className="text-[10px] text-muted-foreground mb-4 font-mono">
             Error ID: {error.digest}
           </p>
         )}

@@ -259,7 +259,7 @@ export function ServiceDetailView({
           <div className="space-y-6 min-w-0">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-3">
-                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-[10px] font-bold uppercase tracking-wider">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-[10px] font-bold uppercase tracking-wider">
                   <ShieldCheck className="w-3 h-3" />
                   {t("certifiedCreator")}
                 </div>
@@ -416,7 +416,7 @@ export function ServiceDetailView({
                 </div>
 
                 {isAdmin ? (
-                  <div className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-medium text-center">
+                  <div className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-700 dark:text-amber-400 text-xs font-medium text-center">
                     <ShieldCheck className="w-4 h-4 shrink-0" />
                     {t("adminCannotOrder")}
                   </div>

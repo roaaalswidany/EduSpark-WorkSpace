@@ -116,7 +116,7 @@ export default async function CreatorOrdersPage() {
             <p className="text-2xl font-black text-foreground tabular-nums leading-none">
               {newCount}
             </p>
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/70 mt-2">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-2">
               {t("stats.new")}
             </p>
           </div>
@@ -124,7 +124,7 @@ export default async function CreatorOrdersPage() {
             <p className="text-2xl font-black text-foreground tabular-nums leading-none">
               {activeCount}
             </p>
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/70 mt-2">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-2">
               {t("stats.active")}
             </p>
           </div>
@@ -132,7 +132,7 @@ export default async function CreatorOrdersPage() {
             <p className="text-2xl font-black text-foreground tabular-nums leading-none">
               {completedCount}
             </p>
-            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/70 mt-2">
+            <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-2">
               {t("stats.completed")}
             </p>
           </div>

@@ -157,7 +157,7 @@ export function NotificationsClient({
                   <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
                     {n.body}
                   </p>
-                  <p className="text-[10px] text-muted-foreground/70 mt-2">
+                  <p className="text-[10px] text-muted-foreground mt-2">
                     {new Date(n.createdAt).toLocaleString(dateLocale, {
                       month: "short",
                       day: "numeric",

@@ -117,7 +117,7 @@ export default async function EditServicePage({ params }: PageProps) {
         />
 
         <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-          <GraduationCap className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+          <GraduationCap className="w-4 h-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
           <p className="text-amber-800/80 dark:text-amber-300/80 text-xs leading-relaxed">
             <span className="font-semibold text-amber-800 dark:text-amber-300">
               {t("note")}{" "}

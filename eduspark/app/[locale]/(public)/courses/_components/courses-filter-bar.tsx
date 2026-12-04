@@ -107,7 +107,7 @@ export function CoursesFilterBar({
             className={cn(
               "w-full h-11 pl-10 pr-10 rounded-xl",
               "bg-card border border-border text-foreground",
-              "placeholder:text-muted-foreground/70",
+              "placeholder:text-muted-foreground",
               "focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary",
               "transition-all"
             )}
@@ -201,7 +201,7 @@ export function CoursesFilterBar({
           showMobileFilters ? "flex" : "hidden sm:flex"
         )}
       >
-        <span className="text-xs text-muted-foreground/70 font-medium">
+        <span className="text-xs text-muted-foreground font-medium">
           {t("levelLabel")}
         </span>
         {LEVEL_OPTIONS.map((opt) => {

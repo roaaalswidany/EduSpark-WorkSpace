@@ -19,8 +19,8 @@ export function StarRating({ value, size = 16 }: { value: number; size?: number 
           height={size}
           className={
             i <= Math.round(value)
-              ? "fill-amber-400 text-amber-600 dark:text-amber-400"
-              : "text-muted-foreground/70"
+              ? "fill-amber-400 text-amber-700 dark:text-amber-400"
+              : "text-muted-foreground"
           }
         />
       ))}

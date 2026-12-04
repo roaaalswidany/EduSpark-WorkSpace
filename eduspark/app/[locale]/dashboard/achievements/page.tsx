@@ -64,7 +64,7 @@ export default async function AchievementsPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
       {/* Header */}
       <div>
-        <div className="flex items-center gap-2 text-xs font-bold text-amber-600 dark:text-amber-400 mb-2">
+        <div className="flex items-center gap-2 text-xs font-bold text-amber-700 dark:text-amber-400 mb-2">
           <Award className="w-3.5 h-3.5" />
           <span className="uppercase tracking-widest">{t("eyebrow")}</span>
         </div>

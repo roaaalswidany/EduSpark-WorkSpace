@@ -39,17 +39,35 @@ export async function Footer() {
             <p className="text-sm text-muted-foreground max-w-sm leading-relaxed mb-6">
               {t("brandDesc")}
             </p>
-            <div className="flex items-center gap-3">
-              <a href="#" className="w-8 h-8 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-accent transition-all">
-                <GitHubIcon className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-accent transition-all">
-                <LinkedInIcon className="w-4 h-4" />
-              </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-accent transition-all">
-                <XIcon className="w-4 h-4" />
-              </a>
-            </div>
+<div className="flex items-center gap-3">
+  <a
+    href="https://github.com/roaaalswidany"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="GitHub"
+    className="w-8 h-8 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-accent transition-all"
+  >
+    <GitHubIcon className="w-4 h-4" />
+  </a>
+  <a
+    href="https://www.linkedin.com/in/roaaalswidany"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="LinkedIn"
+    className="w-8 h-8 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-accent transition-all"
+  >
+    <LinkedInIcon className="w-4 h-4" />
+  </a>
+  <a
+    href="https://x.com/roaaalswidany"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="X (Twitter)"
+    className="w-8 h-8 rounded-lg bg-card border border-border flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-primary/50 hover:bg-accent transition-all"
+  >
+    <XIcon className="w-4 h-4" />
+  </a>
+</div>
           </div>
 
           {/* Platform Links */}
@@ -78,7 +96,7 @@ export async function Footer() {
           <p className="text-xs text-muted-foreground">
             {t("copyright", { year: currentYear })}
           </p>
-          <p className="text-xs text-muted-foreground/70">
+          <p className="text-xs text-muted-foreground">
             {t("madeWith")}
           </p>
         </div>

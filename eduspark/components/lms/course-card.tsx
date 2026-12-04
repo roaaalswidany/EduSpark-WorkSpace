@@ -34,7 +34,7 @@ const LEVEL_STYLES: Record<CourseLevel, string> = {
   BEGINNER:
     "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
   INTERMEDIATE:
-    "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20",
+    "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
   ADVANCED:
     "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
 };
@@ -93,7 +93,7 @@ export async function CourseCard({ course }: { course: CourseCardData }) {
           />
         ) : (
           <div className="w-full h-full flex items-center justify-center bg-linear-to-br from-emerald-500/10 via-muted to-emerald-500/10">
-            <BookOpen className="w-12 h-12 text-muted-foreground/70" />
+            <BookOpen className="w-12 h-12 text-muted-foreground" />
           </div>
         )}
 
@@ -189,10 +189,10 @@ export async function CourseCard({ course }: { course: CourseCardData }) {
           {course.ratingCount > 0 && (
             <span className="flex items-center gap-1 ml-auto">
               <Star className="w-3 h-3 text-amber-500 fill-amber-500" />
-              <span className="text-amber-600 dark:text-amber-400 font-semibold">
+              <span className="text-amber-700 dark:text-amber-400 font-semibold">
                 {course.totalRating.toFixed(1)}
               </span>
-              <span className="text-muted-foreground/70">
+              <span className="text-muted-foreground">
                 ({course.ratingCount})
               </span>
             </span>

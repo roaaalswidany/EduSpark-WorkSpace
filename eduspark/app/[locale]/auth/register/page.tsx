@@ -130,7 +130,7 @@ export default function RegisterPage() {
                 })}
               </div>
               {role === "CREATOR" && (
-                <p className="text-xs text-amber-600 dark:text-amber-400 mt-2 flex items-start gap-1.5">
+                <p className="text-xs text-amber-700 dark:text-amber-400 mt-2 flex items-start gap-1.5">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
                   {t("roleSelection.creatorNote")}
                 </p>
@@ -151,7 +151,7 @@ export default function RegisterPage() {
                 onChange={(e) => setName(e.target.value)}
                 disabled={isPending}
                 placeholder={t("namePlaceholder")}
-                className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
+                className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
               />
               {fieldErrors.name?.[0] && (
                 <p className="text-xs text-destructive mt-1.5">{fieldErrors.name[0]}</p>
@@ -172,7 +172,7 @@ export default function RegisterPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 disabled={isPending}
                 placeholder={t("emailPlaceholder")}
-                className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
+                className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
               />
               {fieldErrors.email?.[0] && (
                 <p className="text-xs text-destructive mt-1.5">{fieldErrors.email[0]}</p>
@@ -194,7 +194,7 @@ export default function RegisterPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={isPending}
                   placeholder={t("passwordPlaceholder")}
-                  className="w-full h-11 pl-3 pr-11 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
+                  className="w-full h-11 pl-3 pr-11 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
                 />
                 <button
                   type="button"
@@ -216,7 +216,7 @@ export default function RegisterPage() {
                         className={`flex items-center gap-1.5 text-xs ${
                           passed
                             ? "text-emerald-600 dark:text-emerald-400"
-                            : "text-muted-foreground/70"
+                            : "text-muted-foreground"
                         }`}
                       >
                         <Check className={`w-3 h-3 ${passed ? "opacity-100" : "opacity-30"}`} />
@@ -246,7 +246,7 @@ export default function RegisterPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   disabled={isPending}
                   placeholder={t("confirmPasswordPlaceholder")}
-                  className="w-full h-11 pl-3 pr-11 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
+                  className="w-full h-11 pl-3 pr-11 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
                 />
                 <button
                   type="button"

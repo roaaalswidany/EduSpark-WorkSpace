@@ -296,7 +296,7 @@ export function AiAssistantPanel({ onClose }: AiAssistantPanelProps) {
         <div className="flex-1 overflow-y-auto p-3 space-y-1.5 animate-fade-in">
           {conversations.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center px-6">
-              <MessageSquare className="w-10 h-10 text-muted-foreground/70 mb-3" />
+              <MessageSquare className="w-10 h-10 text-muted-foreground mb-3" />
               <p className="text-sm text-muted-foreground">
                 {t("aiNoHistory")}
               </p>
@@ -319,7 +319,7 @@ export function AiAssistantPanel({ onClose }: AiAssistantPanelProps) {
                   <p className="text-xs font-medium text-foreground truncate">
                     {c.title}
                   </p>
-                  <p className="text-[10px] text-muted-foreground/70 mt-0.5">
+                  <p className="text-[10px] text-muted-foreground mt-0.5">
                     {c.messageCount} {t("aiMsgs")}
                   </p>
                 </div>
@@ -329,7 +329,7 @@ export function AiAssistantPanel({ onClose }: AiAssistantPanelProps) {
                     e.stopPropagation();
                     void deleteConversation(e, c.id);
                   }}
-                  className="opacity-0 group-hover:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-destructive/10 text-muted-foreground/70 hover:text-destructive transition-all"
+                  className="opacity-0 group-hover:opacity-100 flex items-center justify-center w-6 h-6 rounded hover:bg-destructive/10 text-muted-foreground hover:text-destructive transition-all"
                 >
                   <Trash2 className="w-3 h-3" />
                 </button>
@@ -407,7 +407,7 @@ export function AiAssistantPanel({ onClose }: AiAssistantPanelProps) {
             {/* Quick prompts */}
             {messages.length === 1 && !isLoading && (
               <div className="space-y-2 pt-2 animate-fade-in">
-                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">
                   {t("aiFaq")}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -451,7 +451,7 @@ export function AiAssistantPanel({ onClose }: AiAssistantPanelProps) {
                 className={cn(
                   "flex-1 px-3 py-2.5 rounded-xl text-sm",
                   "bg-background border border-border text-foreground",
-                  "placeholder:text-muted-foreground/70 resize-none",
+                  "placeholder:text-muted-foreground resize-none",
                   "focus:outline-none focus:border-primary focus:ring-1 focus:ring-ring",
                   "disabled:opacity-50",
                   "max-h-32 overflow-y-auto"
@@ -471,7 +471,7 @@ export function AiAssistantPanel({ onClose }: AiAssistantPanelProps) {
                   "transition-all duration-150 active:scale-95",
                   input.trim() && !isLoading
                     ? "bg-primary hover:bg-primary/90 text-primary-foreground"
-                    : "bg-accent text-muted-foreground/70 cursor-not-allowed"
+                    : "bg-accent text-muted-foreground cursor-not-allowed"
                 )}
               >
                 {isLoading ? (

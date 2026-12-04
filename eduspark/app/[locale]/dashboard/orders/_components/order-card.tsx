@@ -167,7 +167,7 @@ export function OrderCard({ order, isBuyer }: OrderCardProps) {
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-3 mb-2">
             <div className="min-w-0">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground/70 mb-1">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                 {isBuyer ? t("orderLabel") : t("incomingOrderLabel")}
               </p>
               <h3 className="text-sm font-bold text-foreground line-clamp-1">
@@ -190,7 +190,7 @@ export function OrderCard({ order, isBuyer }: OrderCardProps) {
             <CounterpartAvatar name={order.counterpart.name} size={28} />
             <div className="min-w-0">
               <p className="text-xs text-muted-foreground truncate">
-                <span className="text-muted-foreground/70">
+                <span className="text-muted-foreground">
                   {isBuyer ? t("creatorLabel") : t("clientLabel")}{" "}
                 </span>
                 {order.counterpart.name || t("unassigned")}
@@ -218,7 +218,7 @@ export function OrderCard({ order, isBuyer }: OrderCardProps) {
               </span>
             )}
             <span className="flex items-center gap-1">
-              <span className="text-muted-foreground/70">{t("updated")}</span>
+              <span className="text-muted-foreground">{t("updated")}</span>
               {formatRelative(order.updatedAt)}
             </span>
           </div>
@@ -228,7 +228,7 @@ export function OrderCard({ order, isBuyer }: OrderCardProps) {
       {/* Progress bar */}
       {order.milestoneStats.total > 0 && (
         <div className="px-4 sm:px-5 pb-3">
-          <div className="flex items-center justify-between text-[10px] font-semibold text-muted-foreground/70 mb-1.5">
+          <div className="flex items-center justify-between text-[10px] font-semibold text-muted-foreground mb-1.5">
             <span>
               {t("milestones", {
                 completed: order.milestoneStats.completed,
