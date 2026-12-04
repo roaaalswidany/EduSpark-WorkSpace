@@ -8,6 +8,7 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { ThemedToaster } from "@/components/providers/themed-toaster";
+import { CommandPalette } from "@/components/search/command-palette";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -78,6 +79,7 @@ export default async function LocaleLayout({
             <LanguageProvider>
               {children}
               <ThemedToaster />
+          <CommandPalette />
             </LanguageProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
