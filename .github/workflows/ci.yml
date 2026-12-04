@@ -1,4 +1,4 @@
-﻿name: CI
+name: CI
 
 on:
   push:
@@ -8,8 +8,14 @@ on:
 
 jobs:
   quality:
+    name: Quality Gates
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/eduspark_test
+      NEXTAUTH_SECRET: test-secret-ci-only
+      NEXTAUTH_URL: http://localhost:3000
 
     services:
       postgres:
@@ -32,24 +38,17 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
-      - run: npm install
+      - name: Install dependencies
+        run: npm install
       - name: TypeScript
         working-directory: ./eduspark
         run: npx tsc --noEmit
-      - name: Prisma
+      - name: Apply Prisma migrations
         working-directory: ./eduspark
-        run: npx prisma generate
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/eduspark_test
+        run: npx prisma migrate deploy
       - name: Tests
         working-directory: ./eduspark
         run: npm test
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/eduspark_test
-          NEXTAUTH_SECRET: test-secret-ci
       - name: Build
         working-directory: ./eduspark
         run: npm run build
-        env:
-          DATABASE_URL: postgresql://postgres:postgres@localhost:5432/eduspark_test
-          NEXTAUTH_SECRET: test-secret-ci
