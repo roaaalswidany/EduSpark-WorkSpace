@@ -50,33 +50,40 @@ export function CommandPalette() {
     return () => document.removeEventListener("keydown", down);
   }, []);
 
+  const handleClose = useCallback(() => {
+    setOpen(false);
+    setQuery("");
+    setResults(EMPTY);
+    setLoading(false);
+  }, []);
+
   useEffect(() => {
-    if (!open) {
-      setQuery("");
-      setResults(EMPTY);
-      return;
-    }
+    if (!open) return;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
 
+  const showResults = query.length >= 2 ? results : EMPTY;
+
   useEffect(() => {
-    if (query.length < 2) {
-      setResults(EMPTY);
-      return;
-    }
-    setLoading(true);
+    if (query.length < 2) return;
+    let cancelled = false;
     const timer = setTimeout(async () => {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setLoading(true);
       try {
         const r = await globalSearchAction(query);
-        setResults(r);
+        if (!cancelled) setResults(r);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }, 300);
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [query]);
 
   const navigate = useCallback(
@@ -91,14 +98,14 @@ export function CommandPalette() {
   if (!open) return null;
 
   const hasResults =
-    results.courses.length > 0 ||
-    results.services.length > 0 ||
-    results.users.length > 0;
+    showResults.courses.length > 0 ||
+    showResults.services.length > 0 ||
+    showResults.users.length > 0;
 
   return (
     <div
       className="fixed inset-0 z-[100] flex items-start justify-center pt-[12vh] px-4 bg-black/50 backdrop-blur-sm"
-      onClick={() => setOpen(false)}
+      onClick={handleClose}
       role="dialog"
       aria-modal="true"
       aria-label={t("label")}
@@ -147,9 +154,9 @@ export function CommandPalette() {
               </Command.Group>
             )}
 
-            {results.courses.length > 0 && (
+            {showResults.courses.length > 0 && (
               <Command.Group heading={t("groups.courses")}>
-                {results.courses.map((r) => (
+                {showResults.courses.map((r) => (
                   <Command.Item
                     key={r.id}
                     value={`course-${r.id}`}
@@ -168,9 +175,9 @@ export function CommandPalette() {
               </Command.Group>
             )}
 
-            {results.services.length > 0 && (
+            {showResults.services.length > 0 && (
               <Command.Group heading={t("groups.services")}>
-                {results.services.map((r) => (
+                {showResults.services.map((r) => (
                   <Command.Item
                     key={r.id}
                     value={`service-${r.id}`}
@@ -189,9 +196,9 @@ export function CommandPalette() {
               </Command.Group>
             )}
 
-            {results.users.length > 0 && (
+            {showResults.users.length > 0 && (
               <Command.Group heading={t("groups.users")}>
-                {results.users.map((r) => (
+                {showResults.users.map((r) => (
                   <Command.Item
                     key={r.id}
                     value={`user-${r.id}`}
