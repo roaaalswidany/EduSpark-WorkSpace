@@ -1,3 +1,4 @@
+/* eslint-disable import/no-anonymous-default-export */
 // k6 smoke/load test — anonymous public pages only.
 //
 //   k6 run -e BASE_URL=http://localhost:3000 --summary-export=load-results.json load-test.js
