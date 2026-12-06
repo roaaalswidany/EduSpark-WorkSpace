@@ -9,6 +9,7 @@ import { routing } from "@/i18n/routing";
 import { LanguageProvider } from "@/components/providers/language-provider";
 import { ThemedToaster } from "@/components/providers/themed-toaster";
 import { CommandPalette } from "@/components/search/command-palette";
+import { ScrollToTop } from "@/components/ui/scroll-to-top";
 import "../globals.css";
 
 export const metadata: Metadata = {
@@ -80,6 +81,7 @@ export default async function LocaleLayout({
               {children}
               <ThemedToaster />
           <CommandPalette />
+          <ScrollToTop />
             </LanguageProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
