@@ -59,6 +59,15 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
   <img src="./eduspark/docs/screenshots/04-courses-ar.png" alt="Courses Catalog" width="90%" />
 </p>
 
+##  Architecture
+
+![EduSpark Architecture](./eduspark/docs/Architecture.png)
+
+EduSpark uses a modern monorepo architecture:
+- **Next.js 16** (App Router + Server Actions)
+- **Socket.IO** chat server with Redis adapter
+- **PostgreSQL** with Prisma ORM
+- **next-intl** middleware for locale routing
 ---
 
 ## Features
@@ -73,6 +82,12 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
 | **ADMIN** | Platform overview, moderation | Admin Panel |
 
 **Role promotion**: STUDENT to CREATOR via quiz certification only.
+
+## Database Schema
+
+![EduSpark ERD](./eduspark/docs/ERD.png)
+
+22 migrations · 15+ models (User, Course, Service, Order, Project, Certificate, Review, ...)
 
 ### Internationalization
 
