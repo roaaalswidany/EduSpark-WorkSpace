@@ -59,7 +59,7 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
   <img src="./eduspark/docs/screenshots/04-courses-ar.png" alt="Courses Catalog" width="90%" />
 </p>
 
-##  Architecture
+## Architecture
 
 ![EduSpark Architecture](./eduspark/docs/Architecture.png)
 
