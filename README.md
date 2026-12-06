@@ -1,6 +1,6 @@
 <div align="center">
 
-#  EduSpark
+# EduSpark
 
 ### LMS + Gated Marketplace — Bilingual (AR/EN) · RTL · Light/Dark
 
@@ -21,20 +21,20 @@
 
 ---
 
-##  Overview
+## Overview
 
 EduSpark is a **full-stack educational platform** that solves the trust problem in freelance marketplaces:
 
--  **Learn** — Take expert-led courses and earn verifiable certificates
--  **Certify** — Pass a proctored quiz (≥70%) to unlock a unique credential ID
--  **Sell** — Certified learners become verified creators who offer services
--  **Bilingual** — Complete AR/EN support with automatic RTL and Light/Dark themes
+- **Learn** — Take expert-led courses and earn verifiable certificates
+- **Certify** — Pass a proctored quiz (>=70%) to unlock a unique credential ID
+- **Sell** — Certified learners become verified creators who offer services
+- **Bilingual** — Complete AR/EN support with automatic RTL and Light/Dark themes
 
 > **The gated model guarantees quality**: every creator on EduSpark earned their status through the platform's own curriculum — no fake certificates, no external verification.
 
 ---
 
-##  Screenshots
+## Screenshots
 
 ### Landing Page
 
@@ -48,7 +48,7 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
 <td align="center" width="50%">
 <img src="./eduspark/docs/screenshots/02-landing-ar-dark.png" alt="Landing Page (Arabic)" width="100%" />
 <br />
-<sub><b>العربية (RTL)</b></sub>
+<sub><b>Arabic (RTL)</b></sub>
 </td>
 </tr>
 </table>
@@ -61,88 +61,51 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
 
 ---
 
-##  Features
+## Features
 
-###  Multi-Role System
+### Multi-Role System
 
 | Role | Access | Dashboard |
 |------|--------|-----------|
 | **STUDENT** | Courses, quizzes, certificates, career paths | Learning-focused |
-| **CREATOR** | All of the above + marketplace (publish services, receive orders) | Creator Studio |
-| **CLIENT** | Marketplace, orders, projects (hire creators) | Buyer-focused |
-| **ADMIN** | Platform overview, user/course/service moderation | Admin Panel |
+| **CREATOR** | All of the above + marketplace | Creator Studio |
+| **CLIENT** | Marketplace, orders, projects | Buyer-focused |
+| **ADMIN** | Platform overview, moderation | Admin Panel |
 
-**Role promotion**: `STUDENT → CREATOR` via quiz certification only. `CLIENT → STUDENT` via account upgrade button.
+**Role promotion**: STUDENT to CREATOR via quiz certification only.
 
-###  Internationalization
+### Internationalization
 
 - **next-intl v4** with URL-based locale routing (`/ar/...`, `/en/...`)
 - **ICU Pluralization** for Arabic (0/1/2/few/many/other)
 - **RTL** automatic via `dir` attribute
 - **~140 components** fully translated (AR/EN)
-- **SEO-friendly** — separate URLs per locale
 
-###  UI/UX
+### UI/UX
 
-- **Light / Dark / System** themes via CSS variables
+- **Light / Dark / System** themes
 - **Cairo** font for Arabic, **Inter** for English
-- **Fully responsive** (mobile-first with `sm:` `md:` `lg:` breakpoints)
 - **Accessibility 100/100** (Lighthouse) — WCAG AA compliant
-- **Onboarding Tour** for new users (driver.js)
-- **Loading Skeletons** on all data-fetching pages
+- **Onboarding Tour** (driver.js)
+- **Loading Skeletons** on all data pages
 - **Confetti celebration** on quiz pass
 - **Global Search** (Ctrl/Cmd + K)
 - **PWA** — installable on iOS + Android
 
-###  AI-Powered
+### Security
 
-- **AI Assistant** — answers questions, recommends courses (Gemini)
-- **Career Path** — generates personalized learning plans
-- **Quiz Generation** — creators can auto-generate draft questions
+- **NextAuth** (JWT) with role claims re-read from DB
+- **Rate limiting** on all sensitive actions
+- **Privilege escalation guards** — registration never accepts CREATOR/ADMIN
+- **Image upload** with byte-level content sniffing
 
-###  Security
+### Real-time Chat
 
-- **NextAuth** (JWT) with role claims re-read from DB (no stale JWT trust)
-- **Rate limiting** on all sensitive actions (auth, orders, uploads)
-- **Privilege escalation guards** — registration never accepts `CREATOR`/`ADMIN` from client
-- **Image upload** with byte-level content sniffing (PNG/JPEG/WebP only)
-- **URL scanning** (VirusTotal) on service portfolio links
-
-###  Real-time Chat
-
-- **Socket.IO** server (`eduspark-chat-server/`) with Redis adapter for horizontal scaling
-- Course rooms, project rooms, and direct messages
+- **Socket.IO** server with Redis adapter for horizontal scaling
 
 ---
 
-##  Architecture
-
-```
-eduspark-workspace/
-├── eduspark/                    # Next.js 16 App Router + Turbopack
-│   ├── app/[locale]/           # Locale-based routes
-│   │   ├── (public)/           # Home, courses, marketplace, profile, verify
-│   │   ├── auth/               # 7 auth pages
-│   │   └── dashboard/          # Role-aware dashboards
-│   ├── actions/                # Server Actions (business logic)
-│   ├── components/             # Reusable UI
-│   ├── i18n/                   # next-intl config
-│   ├── messages/               # en.json + ar.json (~1500 keys)
-│   ├── prisma/                 # Schema + 22 migrations
-│   ├── proxy.ts                # NextAuth + next-intl middleware
-│   └── tests/                  # 207 Vitest tests
-│
-├── eduspark-chat-server/       # Socket.IO server
-│   └── src/
-│       ├── lib/                # JWT, Redis, logger
-│       └── types/              # UserRole, events
-│
-└── eduspark-infra/             # Docker / Nginx / deployment configs
-```
-
----
-
-##  Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -153,97 +116,63 @@ eduspark-workspace/
 | **i18n** | next-intl v4 |
 | **Styling** | Tailwind CSS v4 + CSS variables |
 | **Realtime** | Socket.IO 4 + Redis adapter |
-| **AI** | `@google/genai` (Gemini) |
-| **Testing** | Vitest + 207 unit/integration tests |
+| **AI** | Google Gemini |
+| **Testing** | Vitest + 207 tests |
 | **Validation** | Zod v4 |
-| **UI Extras** | driver.js (onboarding), canvas-confetti, cmdk |
 
 ---
 
-##  Quick Start
+## Quick Start
 
 ### Prerequisites
 
-- **Node.js** ≥ 22
-- **PostgreSQL** ≥ 16
-- **Redis** (for chat server + rate limiting)
-
-### Installation
+- **Node.js** >= 22
+- **PostgreSQL** >= 16
+- **Redis** (for chat + rate limiting)
 
 ```bash
-# 1. Clone
 git clone https://github.com/roaaalswidany/EduSpark-WorkSpace.git
 cd EduSpark-WorkSpace
-
-# 2. Install all workspaces
 npm install
-
-# 3. Environment variables
 cp eduspark/.env.example eduspark/.env.local
-# Then fill in: DATABASE_URL, NEXTAUTH_SECRET, REDIS_URL, GOOGLE_API_KEY, etc.
-```
+# Fill in DATABASE_URL, NEXTAUTH_SECRET, REDIS_URL, etc.
 
-### Database Setup
-
-```bash
 cd eduspark
-npx prisma migrate deploy    # Apply 22 migrations
-npx prisma generate          # Generate Prisma Client
-npm run db:seed              # Seed demo data (optional)
+npx prisma migrate deploy
+npx prisma generate
+
+# From root — starts Next.js (3000) and chat server (3001)
+cd .. && npm run dev
 ```
-
-### Run Development
-
-```bash
-# From root — starts both Next.js (3000) and chat server (3001)
-npm run dev
-```
-
-Open **http://localhost:3000** — you'll be redirected to `/ar` or `/en` based on your browser.
 
 ---
 
-##  Testing
+## Testing
 
 ```bash
 cd eduspark
 npm test              # 207 tests
-npm run test:watch    # watch mode
 ```
 
 **Testing philosophy:**
-- **Zero-regression policy** — every refactor keeps all 207 tests green
-- **Business-logic tests** are never modified during i18n/UI changes
-- **Concurrency tests** — 8 concurrent enrollments, 5 concurrent reviews return deterministic errors
+- **Zero-regression policy** — every refactor keeps 207 tests green
+- **Business-logic tests** never modified during i18n/UI changes
+- **Concurrency tests** — deterministic errors, never SERVER_ERROR
 - **Security tests** — role escalation, JWT forging, rate-limit bypasses
 
 ---
 
-##  Deployment
-
-| Component | Platform |
-|-----------|----------|
-| Next.js | Vercel / Docker |
-| PostgreSQL | Supabase / Neon / RDS |
-| Redis | Upstash / Redis Cloud |
-| Chat Server | Railway / Fly.io / Docker |
-
-See `eduspark-infra/` for Docker + Nginx examples.
-
----
-
-##  Documentation
+## Documentation
 
 | File | Description |
 |------|-------------|
-| [`eduspark/docs/i18n-summary.md`](./eduspark/docs/i18n-summary.md) | i18n implementation summary |
-| [`eduspark/docs/ERD.md`](./eduspark/docs/ERD.md) | Entity-relationship diagram |
-| [`eduspark/docs/TESTING.md`](./eduspark/docs/TESTING.md) | Testing guide |
-| [`eduspark/docs/BACKUP.md`](./eduspark/docs/BACKUP.md) | Backup procedures |
+| `eduspark/docs/i18n-summary.md` | i18n implementation summary |
+| `eduspark/docs/ERD.md` | Entity-relationship diagram |
+| `eduspark/docs/TESTING.md` | Testing guide |
 
 ---
 
-##  Author
+## Author
 
 **Roaa Al-Swidany** — Graduation Project
 
@@ -251,14 +180,6 @@ GitHub: [@roaaalswidany](https://github.com/roaaalswidany)
 
 ---
 
-##  License
+## License
 
-This project is licensed under the **MIT License** — see [LICENSE](./LICENSE).
-
----
-
-<div align="center">
-
-**⭐ If you find this project useful, please give it a star!**
-
-</div>
+MIT License — see [LICENSE](./LICENSE).
