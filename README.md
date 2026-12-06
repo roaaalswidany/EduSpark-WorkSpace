@@ -1,35 +1,185 @@
-﻿# ⚡ EduSpark
+<div align="center">
 
-**LMS + Gated Marketplace** — Bilingual (AR/EN) • RTL • Light/Dark Mode
+# EduSpark
 
-A full-stack educational platform where proven learners become verified creators.
+### LMS + Gated Marketplace — Bilingual (AR/EN) · RTL · Light/Dark
+
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-black?logo=next.js)](https://nextjs.org)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org)
+[![Prisma](https://img.shields.io/badge/Prisma-7.10-2D3748?logo=prisma)](https://www.prisma.io)
+[![next-intl](https://img.shields.io/badge/next--intl-4.x-emerald)](https://next-intl.dev)
+[![Tests](https://img.shields.io/badge/tests-207%20passed-brightgreen)](./eduspark/tests)
+[![Build](https://img.shields.io/badge/build-70%2F70%20pages-brightgreen)](./eduspark)
+[![Accessibility](https://img.shields.io/badge/A11y-100%2F100-brightgreen)](./eduspark)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
+**A gated learning + freelance marketplace where proven learners become verified creators.**
+
+[Features](#-features) · [Screenshots](#-screenshots) · [Tech Stack](#-tech-stack) · [Quick Start](#-quick-start) · [Testing](#-testing)
+
+</div>
+
+---
+
+## Overview
+
+EduSpark is a **full-stack educational platform** that solves the trust problem in freelance marketplaces:
+
+- **Learn** — Take expert-led courses and earn verifiable certificates
+- **Certify** — Pass a proctored quiz (>=70%) to unlock a unique credential ID
+- **Sell** — Certified learners become verified creators who offer services
+- **Bilingual** — Complete AR/EN support with automatic RTL and Light/Dark themes
+
+> **The gated model guarantees quality**: every creator on EduSpark earned their status through the platform's own curriculum — no fake certificates, no external verification.
+
+---
+
+## Screenshots
+
+### Landing Page
+
+<table>
+<tr>
+<td align="center" width="50%">
+<img src="./eduspark/docs/screenshots/01-landing-en-dark.png" alt="Landing Page (English)" width="100%" />
+<br />
+<sub><b>English (LTR)</b></sub>
+</td>
+<td align="center" width="50%">
+<img src="./eduspark/docs/screenshots/02-landing-ar-dark.png" alt="Landing Page (Arabic)" width="100%" />
+<br />
+<sub><b>Arabic (RTL)</b></sub>
+</td>
+</tr>
+</table>
+
+### Courses Catalog
+
+<p align="center">
+  <img src="./eduspark/docs/screenshots/04-courses-ar.png" alt="Courses Catalog" width="90%" />
+</p>
+
+---
 
 ## Features
 
-- **Multi-Role**: Student, Creator, Client, Admin
-- **Bilingual**: AR/EN with automatic RTL
-- **Light/Dark** themes
-- **Gated Marketplace**: creators earned via certification only
-- **AI Assistant** + Career Paths
-- **Real-time Chat** (Socket.IO + Redis)
+### Multi-Role System
+
+| Role | Access | Dashboard |
+|------|--------|-----------|
+| **STUDENT** | Courses, quizzes, certificates, career paths | Learning-focused |
+| **CREATOR** | All of the above + marketplace | Creator Studio |
+| **CLIENT** | Marketplace, orders, projects | Buyer-focused |
+| **ADMIN** | Platform overview, moderation | Admin Panel |
+
+**Role promotion**: STUDENT to CREATOR via quiz certification only.
+
+### Internationalization
+
+- **next-intl v4** with URL-based locale routing (`/ar/...`, `/en/...`)
+- **ICU Pluralization** for Arabic (0/1/2/few/many/other)
+- **RTL** automatic via `dir` attribute
+- **~140 components** fully translated (AR/EN)
+
+### UI/UX
+
+- **Light / Dark / System** themes
+- **Cairo** font for Arabic, **Inter** for English
+- **Accessibility 100/100** (Lighthouse) — WCAG AA compliant
+- **Onboarding Tour** (driver.js)
+- **Loading Skeletons** on all data pages
+- **Confetti celebration** on quiz pass
+- **Global Search** (Ctrl/Cmd + K)
+- **PWA** — installable on iOS + Android
+
+### Security
+
+- **NextAuth** (JWT) with role claims re-read from DB
+- **Rate limiting** on all sensitive actions
+- **Privilege escalation guards** — registration never accepts CREATOR/ADMIN
+- **Image upload** with byte-level content sniffing
+
+### Real-time Chat
+
+- **Socket.IO** server with Redis adapter for horizontal scaling
+
+---
 
 ## Tech Stack
 
-- Next.js 16 + TypeScript 5.9
-- Prisma 7 + PostgreSQL 16
-- next-intl v4 (AR/EN)
-- Socket.IO + Redis
-- 207 tests passing • 64/64 pages build
+| Layer | Technology |
+|-------|-----------|
+| **Framework** | Next.js 16.4 (App Router + Turbopack + Server Actions) |
+| **Language** | TypeScript 5.9 (strict mode) |
+| **Database** | PostgreSQL 16 + Prisma 7.10 |
+| **Auth** | NextAuth v5 (JWT) |
+| **i18n** | next-intl v4 |
+| **Styling** | Tailwind CSS v4 + CSS variables |
+| **Realtime** | Socket.IO 4 + Redis adapter |
+| **AI** | Google Gemini |
+| **Testing** | Vitest + 207 tests |
+| **Validation** | Zod v4 |
+
+---
 
 ## Quick Start
 
+### Prerequisites
+
+- **Node.js** >= 22
+- **PostgreSQL** >= 16
+- **Redis** (for chat + rate limiting)
+
 ```bash
+git clone https://github.com/roaaalswidany/EduSpark-WorkSpace.git
+cd EduSpark-WorkSpace
 npm install
+cp eduspark/.env.example eduspark/.env.local
+# Fill in DATABASE_URL, NEXTAUTH_SECRET, REDIS_URL, etc.
+
 cd eduspark
 npx prisma migrate deploy
-npm run dev
+npx prisma generate
+
+# From root — starts Next.js (3000) and chat server (3001)
+cd .. && npm run dev
 ```
+
+---
+
+## Testing
+
+```bash
+cd eduspark
+npm test              # 207 tests
+```
+
+**Testing philosophy:**
+- **Zero-regression policy** — every refactor keeps 207 tests green
+- **Business-logic tests** never modified during i18n/UI changes
+- **Concurrency tests** — deterministic errors, never SERVER_ERROR
+- **Security tests** — role escalation, JWT forging, rate-limit bypasses
+
+---
+
+## Documentation
+
+| File | Description |
+|------|-------------|
+| `eduspark/docs/i18n-summary.md` | i18n implementation summary |
+| `eduspark/docs/ERD.md` | Entity-relationship diagram |
+| `eduspark/docs/TESTING.md` | Testing guide |
+
+---
+
+## Author
+
+**Roaa Al-Swidany** — Graduation Project
+
+GitHub: [@roaaalswidany](https://github.com/roaaalswidany)
+
+---
 
 ## License
 
-MIT — see [LICENSE](./LICENSE)
+MIT License — see [LICENSE](./LICENSE).
