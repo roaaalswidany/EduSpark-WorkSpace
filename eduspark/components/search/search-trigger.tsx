@@ -18,7 +18,7 @@ export function SearchTrigger() {
   };
 
   return (
-    <button
+    <button data-tour="search"
       type="button"
       onClick={handleClick}
       aria-label={t("openSearch")}

@@ -251,7 +251,11 @@
     "theme": "Theme",
     "themeDesc": "Customize how EduSpark looks on your device.",
     "systemNote": "Choose \"System\" to automatically match your device settings.",
-    "security": "Security"
+    "security": "Security",
+    "tour": {
+      "title": "Onboarding Tour",
+      "description": "Take a quick tour of the dashboard again."
+    }
   },
   "courses": {
     "hero": {
@@ -1871,6 +1875,32 @@
       "dashboard": "Dashboard",
       "orders": "My Orders",
       "chat": "Messages"
+    }
+  },
+  "onboarding": {
+    "next": "Next",
+    "prev": "Back",
+    "done": "Got it!",
+    "settings": {
+      "restartTour": "Restart tour"
+    },
+    "steps": {
+      "sidebar": {
+        "title": "Your navigation hub",
+        "description": "Access courses, marketplace, messages, and all your tools from here."
+      },
+      "welcome": {
+        "title": "Welcome to your dashboard",
+        "description": "Your stats, progress, and quick actions are all in one place."
+      },
+      "search": {
+        "title": "Quick search (Ctrl+K)",
+        "description": "Find courses, services, and people instantly from anywhere on the platform."
+      },
+      "profile": {
+        "title": "Your profile",
+        "description": "Manage your account, email, and preferences."
+      }
     }
   }
 }

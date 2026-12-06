@@ -171,7 +171,7 @@ export function DashboardSidebar({
   const isAdmin = role === "ADMIN";
 
   return (
-    <aside className="w-64 h-full flex flex-col bg-sidebar border-r border-sidebar-border">
+    <aside data-tour="sidebar" className="w-64 h-full flex flex-col bg-sidebar border-r border-sidebar-border">
       {/* Logo */}
       <div className="shrink-0 h-14 flex items-center gap-2 px-4 border-b border-sidebar-border">
         <Link href="/" className="flex items-center gap-2">
@@ -255,7 +255,7 @@ export function DashboardSidebar({
         )}
 
         {/* Profile card */}
-        <Link
+        <Link data-tour="profile"
           href="/dashboard/profile"
           onClick={onNavigate}
           className={cn(

@@ -6,6 +6,7 @@ import { DashboardShell } from "./_components/dashboard-shell";
 import { AuthSessionProvider } from "@/components/providers/auth-session-provider";
 import { getLevelProgress } from "@/lib/gamification/levels";
 import { VerifyEmailBanner } from "@/components/auth/verify-email-banner";
+import { OnboardingTour } from "@/components/onboarding/onboarding-tour";
 
 export default async function DashboardLayout({
   children,
@@ -69,6 +70,7 @@ export default async function DashboardLayout({
       }}
     >
       {!user.emailVerified && <VerifyEmailBanner />}
+      <OnboardingTour />
       {children}
     </DashboardShell>
     </AuthSessionProvider>
