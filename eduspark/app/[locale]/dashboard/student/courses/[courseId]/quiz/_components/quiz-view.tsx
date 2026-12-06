@@ -9,6 +9,7 @@ import {
 } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { Celebration } from "@/components/ui/celebration";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import {
@@ -657,6 +658,7 @@ export function QuizView({
 
     return (
       <div className="min-h-screen bg-background text-foreground">
+        {passed && !alreadyPassed && <Celebration variant="success" />}
         <div className="border-b border-border bg-background/80 backdrop-blur-md sticky top-0 z-30">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-3">
             <Link

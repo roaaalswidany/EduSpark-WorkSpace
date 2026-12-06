@@ -73,3 +73,6 @@ load-results.json
 logs/
 **/logs/
 *.audit.json
+
+# Unlighthouse reports (generated)
+.unlighthouse/
