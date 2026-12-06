@@ -8,10 +8,12 @@ import {
   Shield,
   User,
   Palette,
+  Sparkles,
 } from "lucide-react";
 import { ChangePasswordForm } from "./_components/change-password-form";
 import { ThemeToggle } from "@/components/providers/theme-toggle";
 import { LanguageSettingsSection } from "./_components/language-settings-section";
+import { RestartTourButton } from "@/components/onboarding/restart-tour-button";
 
 export async function generateMetadata() {
   const t = await getTranslations("settingsPage");
@@ -120,6 +122,18 @@ export default async function SettingsPage() {
       </div>
 
       <LanguageSettingsSection />
+
+      {/* Onboarding Tour */}
+      <div className="rounded-2xl bg-card border border-border overflow-hidden">
+        <div className="px-5 py-4 border-b border-border flex items-center gap-2">
+          <Sparkles className="w-4 h-4 text-muted-foreground" />
+          <h2 className="text-sm font-bold text-foreground">{t("tour.title")}</h2>
+        </div>
+        <div className="p-5 space-y-3">
+          <p className="text-sm text-muted-foreground">{t("tour.description")}</p>
+          <RestartTourButton />
+        </div>
+      </div>
 
       {/* Change Password */}
       <div className="rounded-2xl bg-card border border-border overflow-hidden">
