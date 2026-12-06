@@ -40,6 +40,7 @@
     "@wrksz/themes": "^2.1.2",
     "axios": "^1.18.1",
     "bcryptjs": "^3.0.3",
+    "canvas-confetti": "^1.9.4",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -68,6 +69,7 @@
     "@faker-js/faker": "^10.6.0",
     "@tailwindcss/postcss": "^4",
     "@types/bcryptjs": "^2.4.6",
+    "@types/canvas-confetti": "^1.9.0",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^20.19.43",
     "@types/nodemailer": "^8.0.2",
@@ -82,6 +84,7 @@
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5",
+    "unlighthouse": "^0.19.2",
     "vitest": "^3.2.7"
   }
 }
