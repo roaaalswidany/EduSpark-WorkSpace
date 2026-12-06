@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ EduSpark
+#  EduSpark
 
 ### LMS + Gated Marketplace — Bilingual (AR/EN) · RTL · Light/Dark
 
@@ -21,20 +21,20 @@
 
 ---
 
-## 📖 Overview
+##  Overview
 
 EduSpark is a **full-stack educational platform** that solves the trust problem in freelance marketplaces:
 
-- 🎓 **Learn** — Take expert-led courses and earn verifiable certificates
-- 🏆 **Certify** — Pass a proctored quiz (≥70%) to unlock a unique credential ID
-- 🛒 **Sell** — Certified learners become verified creators who offer services
-- 🌍 **Bilingual** — Complete AR/EN support with automatic RTL and Light/Dark themes
+-  **Learn** — Take expert-led courses and earn verifiable certificates
+-  **Certify** — Pass a proctored quiz (≥70%) to unlock a unique credential ID
+-  **Sell** — Certified learners become verified creators who offer services
+-  **Bilingual** — Complete AR/EN support with automatic RTL and Light/Dark themes
 
 > **The gated model guarantees quality**: every creator on EduSpark earned their status through the platform's own curriculum — no fake certificates, no external verification.
 
 ---
 
-## 📸 Screenshots
+##  Screenshots
 
 ### Landing Page
 
@@ -61,9 +61,9 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
 
 ---
 
-## ✨ Features
+##  Features
 
-### 🎯 Multi-Role System
+###  Multi-Role System
 
 | Role | Access | Dashboard |
 |------|--------|-----------|
@@ -74,7 +74,7 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
 
 **Role promotion**: `STUDENT → CREATOR` via quiz certification only. `CLIENT → STUDENT` via account upgrade button.
 
-### 🌍 Internationalization
+###  Internationalization
 
 - **next-intl v4** with URL-based locale routing (`/ar/...`, `/en/...`)
 - **ICU Pluralization** for Arabic (0/1/2/few/many/other)
@@ -82,7 +82,7 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
 - **~140 components** fully translated (AR/EN)
 - **SEO-friendly** — separate URLs per locale
 
-### 🎨 UI/UX
+###  UI/UX
 
 - **Light / Dark / System** themes via CSS variables
 - **Cairo** font for Arabic, **Inter** for English
@@ -94,13 +94,13 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
 - **Global Search** (Ctrl/Cmd + K)
 - **PWA** — installable on iOS + Android
 
-### 🤖 AI-Powered
+###  AI-Powered
 
 - **AI Assistant** — answers questions, recommends courses (Gemini)
 - **Career Path** — generates personalized learning plans
 - **Quiz Generation** — creators can auto-generate draft questions
 
-### 🔒 Security
+###  Security
 
 - **NextAuth** (JWT) with role claims re-read from DB (no stale JWT trust)
 - **Rate limiting** on all sensitive actions (auth, orders, uploads)
@@ -108,14 +108,14 @@ EduSpark is a **full-stack educational platform** that solves the trust problem 
 - **Image upload** with byte-level content sniffing (PNG/JPEG/WebP only)
 - **URL scanning** (VirusTotal) on service portfolio links
 
-### 💬 Real-time Chat
+###  Real-time Chat
 
 - **Socket.IO** server (`eduspark-chat-server/`) with Redis adapter for horizontal scaling
 - Course rooms, project rooms, and direct messages
 
 ---
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 eduspark-workspace/
@@ -142,7 +142,7 @@ eduspark-workspace/
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Layer | Technology |
 |-------|-----------|
@@ -160,7 +160,7 @@ eduspark-workspace/
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 
@@ -203,7 +203,7 @@ Open **http://localhost:3000** — you'll be redirected to `/ar` or `/en` based 
 
 ---
 
-## 🧪 Testing
+##  Testing
 
 ```bash
 cd eduspark
@@ -219,7 +219,7 @@ npm run test:watch    # watch mode
 
 ---
 
-## 🌐 Deployment
+##  Deployment
 
 | Component | Platform |
 |-----------|----------|
@@ -232,7 +232,7 @@ See `eduspark-infra/` for Docker + Nginx examples.
 
 ---
 
-## 📚 Documentation
+##  Documentation
 
 | File | Description |
 |------|-------------|
@@ -243,7 +243,7 @@ See `eduspark-infra/` for Docker + Nginx examples.
 
 ---
 
-## 👩‍💻 Author
+##  Author
 
 **Roaa Al-Swidany** — Graduation Project
 
@@ -251,7 +251,7 @@ GitHub: [@roaaalswidany](https://github.com/roaaalswidany)
 
 ---
 
-## 📄 License
+##  License
 
 This project is licensed under the **MIT License** — see [LICENSE](./LICENSE).
 
