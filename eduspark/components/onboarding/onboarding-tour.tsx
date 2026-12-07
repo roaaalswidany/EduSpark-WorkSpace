@@ -4,7 +4,7 @@ import { useCallback, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
 
-const STORAGE_KEY = "eduspark_onboarding_v1";
+const STORAGE_KEY = "eduspark_onboarding_v2";
 const RESTART_EVENT = "eduspark:restart-tour";
 
 export function restartOnboardingTour() {
