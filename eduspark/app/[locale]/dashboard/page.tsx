@@ -21,7 +21,7 @@ import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
 import { cn } from "@/lib/utils";
 import type { Role } from "@prisma/client";
-import { upgradeRoleAction } from "../../../actions/auth/upgrade-role";
+import { switchToStudentAction } from "../../../actions/auth/upgrade-role";
 
 export async function generateMetadata({
   params,
@@ -318,7 +318,7 @@ const subtitleKey = isAdmin
             {t("upgrade.desc")}
           </p>
           <div className="flex justify-center gap-3">
-            <form action={async () => { "use server"; await upgradeRoleAction("STUDENT"); }}>
+            <form action={async () => { "use server"; await switchToStudentAction(); }}>
               <button type="submit" className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-bold hover:bg-primary/90 transition-colors">
                 {t("upgrade.toStudent")}
               </button>

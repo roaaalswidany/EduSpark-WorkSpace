@@ -60,8 +60,7 @@ jobs:
       - name: Lint
         run: cd eduspark && npm run lint
 
-      # Type errors block the build. Remove `continue-on-error` was removed
-      # after 4 consecutive green runs (see PRs #4, #5).
+      # Type errors block the build (this step is no longer allowed to fail).
       - name: Type check
         run: cd eduspark && npx tsc --noEmit
 

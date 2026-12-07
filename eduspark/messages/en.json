@@ -1766,7 +1766,7 @@
         },
         "payments": {
           "title": "4. Payments and Refunds",
-          "body": "All payments are processed securely through our payment partners. Refunds are subject to the specific terms of each course or service."
+          "body": "EduSpark does not process payments at this stage. Prices shown for services are informational; any financial arrangement is made directly between the client and the creator, and EduSpark is not a party to it."
         },
         "prohibited": {
           "title": "5. Prohibited Conduct",
@@ -1774,7 +1774,7 @@
         },
         "termination": {
           "title": "6. Termination",
-          "body": "We may suspend or terminate your account if you violate these terms. You may delete your account at any time from your settings page."
+          "body": "We may suspend or terminate your account if you violate these terms. You may request deletion of your account at any time by contacting us."
         },
         "liability": {
           "title": "7. Limitation of Liability",
@@ -1797,11 +1797,11 @@
         },
         "use": {
           "title": "2. How We Use Your Information",
-          "body": "We use your data to: provide and improve the platform; process payments; send notifications about your activity; prevent fraud and abuse; comply with legal obligations."
+          "body": "We use your data to: provide and improve the platform; send notifications about your activity; prevent fraud and abuse; comply with legal obligations."
         },
         "share": {
           "title": "3. Information Sharing",
-          "body": "We do not sell your personal information. We share data only with: payment processors, email providers, analytics services, and law enforcement (when required by law)."
+          "body": "We do not sell your personal information. We share data only with the service providers needed to run the platform: email delivery providers, an AI provider (Google Gemini) for the assistant features, a link-scanning service (VirusTotal) for portfolio links you submit, and law enforcement (when required by law)."
         },
         "security": {
           "title": "4. Data Security",
@@ -1813,7 +1813,7 @@
         },
         "rights": {
           "title": "6. Your Rights",
-          "body": "You have the right to: access your data; correct inaccurate data; delete your account and data; export your data; opt out of marketing communications."
+          "body": "You have the right to: access your data; correct inaccurate data; and request deletion of your account and data by contacting us at the address below."
         },
         "retention": {
           "title": "7. Data Retention",
@@ -1841,7 +1841,7 @@
         },
         "certify": {
           "title": "Certify",
-          "body": "Pass a proctored quiz (70%+) to earn a verifiable certificate with a unique credential ID."
+          "body": "Pass the certification quiz (80%+) of an approved course to earn a verifiable certificate with a unique credential ID."
         },
         "sell": {
           "title": "Sell",
@@ -1850,7 +1850,7 @@
       },
       "cta": {
         "title": "Ready to start?",
-        "body": "Join thousands of learners building their careers on EduSpark.",
+        "body": "Join EduSpark and start building your verified skills.",
         "button": "Get Started Free"
       }
     }
