@@ -76,3 +76,7 @@ logs/
 
 # Unlighthouse reports (generated)
 .unlighthouse/
+
+# Prisma backups
+eduspark/prisma/*.bak*
+eduspark/prisma/*.bak-phase*

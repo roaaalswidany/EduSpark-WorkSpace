@@ -101,6 +101,69 @@ PUBLISHED PUBLISHED
 REJECTED REJECTED
         }
     
+
+
+        PaymentStatus {
+            PENDING PENDING
+REQUIRES_ACTION REQUIRES_ACTION
+PROCESSING PROCESSING
+SUCCEEDED SUCCEEDED
+FAILED FAILED
+REFUNDED REFUNDED
+PARTIALLY_REFUNDED PARTIALLY_REFUNDED
+DISPUTED DISPUTED
+        }
+    
+
+
+        PaymentPurpose {
+            COURSE_ENROLLMENT COURSE_ENROLLMENT
+SERVICE_ORDER SERVICE_ORDER
+PROJECT_MILESTONE PROJECT_MILESTONE
+        }
+    
+
+
+        EscrowStatus {
+            HELD HELD
+RELEASED RELEASED
+REFUNDED REFUNDED
+PARTIALLY_RELEASED PARTIALLY_RELEASED
+DISPUTED DISPUTED
+        }
+    
+
+
+        DisputeStatus {
+            OPEN OPEN
+IN_REVIEW IN_REVIEW
+RESOLVED_BUYER RESOLVED_BUYER
+RESOLVED_CREATOR RESOLVED_CREATOR
+RESOLVED_SPLIT RESOLVED_SPLIT
+CANCELLED CANCELLED
+        }
+    
+
+
+        PayoutStatus {
+            PENDING PENDING
+ELIGIBLE ELIGIBLE
+PROCESSING PROCESSING
+COMPLETED COMPLETED
+FAILED FAILED
+CANCELLED CANCELLED
+        }
+    
+
+
+        RefundStatus {
+            PENDING PENDING
+APPROVED APPROVED
+REJECTED REJECTED
+PROCESSED PROCESSED
+FAILED FAILED
+        }
+    
   "users" {
     String id "🗝️"
     String name 
@@ -115,6 +178,9 @@ REJECTED REJECTED
     Boolean isActive 
     DateTime createdAt 
     DateTime updatedAt 
+    String stripeConnectId "❓"
+    Boolean kycVerified 
+    DateTime kycVerifiedAt "❓"
     }
   
 
@@ -503,6 +569,116 @@ REJECTED REJECTED
     DateTime createdAt 
     }
   
+
+  "Payment" {
+    String id "🗝️"
+    PaymentPurpose purpose 
+    Decimal amount 
+    String currency 
+    Decimal commissionRate 
+    Decimal commissionAmount 
+    Decimal creatorAmount 
+    PaymentStatus status 
+    EscrowStatus escrowStatus 
+    String stripePaymentIntentId "❓"
+    String stripeCustomerId "❓"
+    String stripeChargeId "❓"
+    String stripeTransferId "❓"
+    String stripeRefundId "❓"
+    String courseId "❓"
+    String serviceId "❓"
+    String milestoneId "❓"
+    DateTime escrowHeldAt 
+    DateTime escrowReleaseAt "❓"
+    DateTime escrowReleasedAt "❓"
+    String escrowReleaseReason "❓"
+    Decimal refundedAmount "❓"
+    DateTime refundedAt "❓"
+    String clientIp "❓"
+    String userAgent "❓"
+    Int riskScore "❓"
+    Json metadata "❓"
+    DateTime createdAt 
+    DateTime updatedAt 
+    }
+  
+
+  "LedgerEntry" {
+    String id "🗝️"
+    String type 
+    Decimal amount 
+    String currency 
+    String description 
+    Json metadata "❓"
+    DateTime createdAt 
+    }
+  
+
+  "Payout" {
+    String id "🗝️"
+    Decimal amount 
+    String currency 
+    PayoutStatus status 
+    String stripeAccountId "❓"
+    String stripeTransferId "❓"
+    String stripePayoutId "❓"
+    DateTime eligibleAt 
+    DateTime paidAt "❓"
+    String failureReason "❓"
+    DateTime createdAt 
+    DateTime updatedAt 
+    }
+  
+
+  "Refund" {
+    String id "🗝️"
+    Decimal amount 
+    String reason 
+    String requestedById 
+    String approvedById "❓"
+    RefundStatus status 
+    String stripeRefundId "❓"
+    DateTime createdAt 
+    DateTime processedAt "❓"
+    }
+  
+
+  "Dispute" {
+    String id "🗝️"
+    String reason 
+    String description 
+    DisputeStatus status 
+    Json buyerEvidence "❓"
+    Json creatorEvidence "❓"
+    String decision "❓"
+    String decisionNote "❓"
+    String decidedById "❓"
+    DateTime decidedAt "❓"
+    DateTime slaDeadline 
+    DateTime createdAt 
+    DateTime updatedAt 
+    }
+  
+
+  "WebhookEvent" {
+    String id "🗝️"
+    String type 
+    DateTime processedAt 
+    Json payload 
+    }
+  
+
+  "PlatformSettings" {
+    String id "🗝️"
+    Decimal commissionRate 
+    Decimal minPayoutAmount 
+    Int payoutHoldDays 
+    Int disputeWindowDays 
+    Int autoReleaseDays 
+    Int maxRefundDays 
+    DateTime updatedAt 
+    }
+  
     "users" |o--|| "Role" : "enum:role"
     "accounts" }o--|| "users" : "user"
     "sessions" }o--|| "users" : "user"
@@ -573,4 +749,20 @@ REJECTED REJECTED
     "project_reviews" }o--|| "users" : "reviewer"
     "project_reviews" }o--|| "users" : "creator"
     "project_reviews" }o--|o "services" : "service"
+    "Payment" }o--|| "users" : "buyer"
+    "Payment" }o--|| "users" : "creator"
+    "Payment" |o--|| "PaymentPurpose" : "enum:purpose"
+    "Payment" |o--|| "PaymentStatus" : "enum:status"
+    "Payment" |o--|| "EscrowStatus" : "enum:escrowStatus"
+    "Payment" |o--|o "orders" : "order"
+    "Payment" |o--|o "enrollments" : "enrollment"
+    "Payment" }o--|o "Payout" : "payout"
+    "LedgerEntry" }o--|| "Payment" : "payment"
+    "Payout" }o--|| "users" : "creator"
+    "Payout" |o--|| "PayoutStatus" : "enum:status"
+    "Refund" }o--|| "Payment" : "payment"
+    "Refund" |o--|| "RefundStatus" : "enum:status"
+    "Dispute" }o--|| "Payment" : "payment"
+    "Dispute" }o--|| "users" : "openedBy"
+    "Dispute" |o--|| "DisputeStatus" : "enum:status"
 ```
