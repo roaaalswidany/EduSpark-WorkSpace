@@ -13,17 +13,16 @@ import {
   EyeOff,
   GraduationCap,
   ShoppingCart,
-  Palette,
 } from "lucide-react";
 import { registerAction } from "@/actions/auth/register";
 
 type FieldErrors = Partial<Record<string, string[]>>;
-type RoleOption = "STUDENT" | "CLIENT" | "CREATOR";
+type RoleOption = "STUDENT" | "CLIENT";
 
 const ROLE_OPTIONS = [
   { value: "STUDENT" as const, icon: GraduationCap, labelKey: "student", descKey: "studentDesc" },
   { value: "CLIENT" as const, icon: ShoppingCart, labelKey: "client", descKey: "clientDesc" },
-  { value: "CREATOR" as const, icon: Palette, labelKey: "creator", descKey: "creatorDesc" }, 
+ 
 ] as const;
 
 export default function RegisterPage() {
@@ -59,7 +58,7 @@ export default function RegisterPage() {
 
     const result = await registerAction({
   name, email, password, confirmPassword,
-  role: role === "CREATOR" ? "STUDENT" : role,
+  role,
     } as never);
 
     setIsPending(false);
@@ -97,7 +96,7 @@ export default function RegisterPage() {
 
         <div className="rounded-2xl bg-card border border-border p-6 sm:p-8">
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* 🎯 Role Selection */}
+            {/* Role Selection */}
             <div>
               <label className="block text-sm font-medium text-foreground mb-3">
                 {t("roleSelection.title")}
@@ -129,12 +128,6 @@ export default function RegisterPage() {
                   );
                 })}
               </div>
-              {role === "CREATOR" && (
-                <p className="text-xs text-amber-700 dark:text-amber-400 mt-2 flex items-start gap-1.5">
-                  <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-                  {t("roleSelection.creatorNote")}
-                </p>
-              )}
             </div>
 
             {/* Name */}

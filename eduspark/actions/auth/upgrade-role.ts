@@ -39,6 +39,7 @@ export async function switchToStudentAction(): Promise<SwitchRoleResult> {
       metadata: { from: "CLIENT", to: "STUDENT" },
     });
     revalidatePath("/", "layout");
+    revalidatePath("/dashboard");
     return { success: true };
   } catch (error) {
     console.error("[SWITCH_TO_STUDENT]", error);
