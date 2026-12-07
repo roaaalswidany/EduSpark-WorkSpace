@@ -8,7 +8,6 @@ import { orderServiceAction } from "@/actions/projects/order-service";
 import { resetDatabase, createUser, createCategory } from "./helpers/factories";
 import { actAs, resetSession } from "./helpers/session";
 import { outbox, clearOutbox, lastToken } from "./helpers/mail";
-import { email } from "zod";
 
 const PW = "Str0ng!Pass";
 const NEW_PW = "N3w!Passw0rd";

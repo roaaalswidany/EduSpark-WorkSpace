@@ -4,11 +4,11 @@
 - Full AR/EN bilingual support across ~140 components
 - RTL layout (auto via `dir` attribute)
 - Light/Dark theme (CSS variables)
-- Zero Business Logic changes
+- Role model changed: new `CLIENT` role (registration choice) and `switchToStudentAction` (CLIENT → STUDENT only); covered by `role-switch.test.ts` and `registration-roles.test.ts`
 
 ## Stack
 - next-intl v4 (App Router native)
-- next-themes v0.4
+- @wrksz/themes v2 (theme provider and toggle)
 - URL-based locale (`/en/...` و `/ar/...`)
 
 ## Quality Gates

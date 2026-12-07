@@ -85,5 +85,14 @@ export default async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
+  matcher: [
+    // Everything except API routes, Next internals and static files (paths containing a dot)...
+    "/((?!api|trpc|_next|_vercel|.*\\..*).*)",
+    // ...but ALWAYS run on the protected areas, even when the path contains a dot
+    // (e.g. /dashboard/projects/x.y), so role gating never depends on the dot exclusion above.
+    "/dashboard/:path*",
+    "/admin/:path*",
+    "/(en|ar)/dashboard/:path*",
+    "/(en|ar)/admin/:path*",
+  ],
 };

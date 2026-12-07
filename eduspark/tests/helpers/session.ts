@@ -3,7 +3,7 @@ import { vi, type Mock } from "vitest";
 
 export type TestSessionUser = {
   id: string;
-  role: "STUDENT" | "CREATOR" | "ADMIN";
+  role: "STUDENT" | "CLIENT" | "CREATOR" | "ADMIN";
   name?: string;
   email?: string;
 };

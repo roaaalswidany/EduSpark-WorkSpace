@@ -34,7 +34,10 @@ const RegisterSchema = z
     confirmPassword: z.string(),
 
     
-role: z.string().optional().transform((r) => (r === "CLIENT" ? Role.CLIENT : Role.STUDENT)),
+role: z
+    .string()
+    .optional()
+    .transform((r) => (r === "CLIENT" ? Role.CLIENT : Role.STUDENT)),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match.",
@@ -96,9 +99,9 @@ export async function registerAction(
   // Cost factor 12: ~250ms on modern hardware — good balance for production
   const hashedPassword = await bcrypt.hash(password, 12);
 
-  // SECURITY: every new account starts as STUDENT. The CREATOR role is earned
-  // only by passing a course certification quiz (see submitQuizAction) or
-  // granted by an ADMIN. Never accept a role from the client here.
+  // SECURITY: the client may choose only between CLIENT (hire) and STUDENT (learn): the schema
+  // above maps ANY other value (including ADMIN or CREATOR) to STUDENT. CREATOR is earned
+  // only by passing a course certification quiz (see submitQuizAction) or granted by an ADMIN.
   try {
  const user = await db.user.create({
       data: {
