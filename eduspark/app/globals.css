@@ -175,6 +175,33 @@ body {
   font-family: var(--font-arabic);
 }
 
+/* Interactive cursors — Tailwind v4's Preflight leaves <button> at the
+   browser default (`cursor: default`), so buttons read as non-interactive.
+   Establish pointer feedback app-wide; disabled controls keep the native
+   "not-allowed" so users understand *why* a click won't fire.
+   Inside `@layer base` so any `cursor-*` utility can still override per element. */
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  summary,
+  label[for],
+  select,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="reset"] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [role="button"][aria-disabled="true"],
+  input:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+}
+
 /* ─────────────────────────────────────────────────────────────────────────────
    Selection
    ───────────────────────────────────────────────────────────────────────────── */
