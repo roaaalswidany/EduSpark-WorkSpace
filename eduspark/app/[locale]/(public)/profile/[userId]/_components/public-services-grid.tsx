@@ -34,7 +34,7 @@ export function PublicServicesGrid({ services }: { services: PublicService[] }) 
         <Link
           key={service.id}
           href={`/marketplace/services/${service.slug}`}
-          className="group rounded-2xl bg-card border border-border overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/100/40 hover:shadow-lg hover:shadow-primary/5"
+          className="group rounded-2xl bg-card border border-border overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10"
         >
           <div
             className={cn(
@@ -53,7 +53,7 @@ export function PublicServicesGrid({ services }: { services: PublicService[] }) 
             ) : (
               <div className="absolute inset-0 flex items-center justify-center">
                 <span
-                  className="font-black text-foreground/20 select-none"
+                  className="font-black text-white/25 select-none"
                   style={{ fontSize: "clamp(2rem, 6vw, 4rem)" }}
                 >
                   {service.title.charAt(0)}
@@ -63,18 +63,18 @@ export function PublicServicesGrid({ services }: { services: PublicService[] }) 
           </div>
 
           <div className="flex flex-col flex-1 p-4 gap-3">
-            <h3 className="text-sm font-semibold text-foreground line-clamp-2 leading-snug group-hover:text-foreground transition-colors flex-1">
+            <h3 className="text-sm font-semibold text-foreground line-clamp-2 leading-snug group-hover:text-primary transition-colors flex-1">
               {service.title}
             </h3>
 
             <div className="flex items-end justify-between pt-2.5 border-t border-border">
-              <div className="flex items-center gap-1.5 text-foreground0 text-xs">
+              <div className="flex items-center gap-1.5 text-muted-foreground text-xs">
                 <Clock className="w-3 h-3" />
                 <span>{service.deliveryDays}d</span>
                 {service._count.orders > 0 && (
                   <span className="flex items-center gap-0.5 ml-2">
                     <Star className="w-2.5 h-2.5 text-amber-700 dark:text-amber-500 fill-amber-500" />
-                    <span className="text-foreground0 font-medium">
+                    <span className="text-muted-foreground font-medium">
                       {service._count.orders}
                     </span>
                   </span>

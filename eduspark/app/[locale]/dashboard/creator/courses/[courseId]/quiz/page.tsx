@@ -50,7 +50,7 @@ export default async function QuizPage({
       <div>
         <Link
           href="/dashboard/creator/courses"
-          className="inline-flex items-center gap-1 text-sm text-indigo-400 hover:text-primary300 mb-4 transition-colors"
+          className="inline-flex items-center gap-1 text-sm text-emerald-700 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300 mb-4 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to My Courses
         </Link>
@@ -73,7 +73,7 @@ export default async function QuizPage({
         </h2>
 
         {!course.quiz || course.quiz.questions.length === 0 ? (
-          <div className="text-center p-8 bg-card border border-border rounded-xl text-foreground0 text-sm">
+          <div className="text-center p-8 bg-card border border-border rounded-xl text-muted-foreground text-sm">
             {canEdit
               ? "No questions yet. Use the tools above to add questions."
               : "No questions yet. Unpublish the course to add questions."}
@@ -91,8 +91,8 @@ export default async function QuizPage({
                     <span
                       className={`inline-block mt-2 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
                         q.status === "PUBLISHED"
-                          ? "bg-emerald-500/10 text-emerald-400"
-                          : "bg-amber-600 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                          ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                          : "bg-amber-500/10 text-amber-700 dark:text-amber-400"
                       }`}
                     >
                       {q.status}
