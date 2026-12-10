@@ -39,6 +39,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     ? { label: t("goToDashboard"), href: "/dashboard" }
     : { label: t("getStarted"), href: "/auth/register" };
 
+  // ✅ Clean array mapping instead of repetitive hardcoded divs
+  const trustIndicators = [
+    { key: "freeToStart", icon: CheckCircle2 },
+    { key: "noCreditCard", icon: CheckCircle2 },
+    { key: "lifetimeAccess", icon: CheckCircle2 },
+  ] as const;
+
   return (
     <div className="overflow-hidden">
       <section className="relative">
@@ -65,7 +72,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link href={primaryCta.href} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-primary hover:bg-primary text-primary-foreground text-sm font-bold transition-all active:scale-[0.98] shadow-lg shadow-emerald-500/30">
+              {/* ✅ Fixed: hover:bg-primary -> hover:bg-primary/90 */}
+              <Link href={primaryCta.href} className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold transition-all active:scale-[0.98] shadow-lg shadow-emerald-500/30">
                 {primaryCta.label}
                 <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </Link>
@@ -75,10 +83,17 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-6 mt-12 text-xs text-muted-foreground">
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /><span>{t("freeToStart")}</span></div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /><span>{t("noCreditCard")}</span></div>
-              <div className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-500" /><span>{t("lifetimeAccess")}</span></div>
+            {/* ✅ Beautiful Glass Pills + Clean Code */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 mt-12">
+              {trustIndicators.map((item) => (
+                <div
+                  key={item.key}
+                  className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card/60 px-4 py-2 text-xs sm:text-sm text-muted-foreground backdrop-blur-sm transition-colors hover:bg-card"
+                >
+                  <item.icon className="w-4 h-4 text-emerald-600 dark:text-emerald-500 shrink-0" />
+                  <span className="font-medium text-foreground">{t(item.key)}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -184,7 +199,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
             <div className="w-16 h-16 rounded-2xl bg-linear-to-br from-emerald-500 to-emerald-600 flex items-center justify-center mx-auto mb-6 shadow-2xl shadow-emerald-500/30"><Sparkles className="w-8 h-8 text-foreground" /></div>
             <h2 className="text-3xl sm:text-4xl font-black text-foreground tracking-tight mb-4">{t("features.readyTitle")}</h2>
             <p className="text-muted-foreground max-w-xl mx-auto mb-8 leading-relaxed">{t("features.readySubtitle", { count: usersCount })}</p>
-            <Link href={primaryCta.href} className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary hover:bg-primary text-primary-foreground text-base font-bold transition-all active:scale-[0.98] shadow-2xl shadow-emerald-500/30">
+            <Link href={primaryCta.href} className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-base font-bold transition-all active:scale-[0.98] shadow-2xl shadow-emerald-500/30">
               {primaryCta.label} <ArrowRight className="w-5 h-5 rtl:rotate-180" />
             </Link>
           </div>
