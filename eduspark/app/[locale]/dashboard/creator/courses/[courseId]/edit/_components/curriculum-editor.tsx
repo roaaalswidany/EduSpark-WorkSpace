@@ -134,10 +134,10 @@ export function CurriculumEditor({ course, sections }: Props) {
   return (
     <div className="max-w-4xl mx-auto p-4 sm:p-6 space-y-6">
       {/* Breadcrumb */}
-      <div className="flex items-center gap-1.5 text-xs text-foreground0">
+      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
         <Link
           href="/dashboard/creator/courses"
-          className="hover:text-foreground300 transition-colors"
+          className="hover:text-foreground transition-colors"
         >
           My Courses
         </Link>
@@ -155,17 +155,17 @@ export function CurriculumEditor({ course, sections }: Props) {
               className={cn(
                 "text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full border",
                 course.status === "PUBLISHED"
-                  ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
+                  ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20"
                   : course.status === "DRAFT"
-                  ? "bg-amber-600 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-600 dark:border-amber-500/20"
+                  ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20"
                   : course.status === "PENDING_REVIEW"
-                  ? "bg-sky-500/10 text-sky-400 border-sky-500/20"
-                  : "bg-muted-foreground/70/50 text-muted-foreground border-border"
+                  ? "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20"
+                  : "bg-muted-foreground/20 text-muted-foreground border-border"
               )}
             >
               {course.status.replace("_", " ")}
             </span>
-            <span className="text-xs text-foreground0 flex items-center gap-1">
+            <span className="text-xs text-muted-foreground flex items-center gap-1">
               <Users className="w-3 h-3" /> {course.enrollmentCount} enrolled
             </span>
           </div>
@@ -179,7 +179,7 @@ export function CurriculumEditor({ course, sections }: Props) {
           <Link
             href={`/courses/${course.slug}`}
             target="_blank"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-card border border-border hover:border-border700 text-foreground transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-card border border-border hover:border-muted-foreground/40 text-foreground transition-colors"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             Preview
@@ -193,7 +193,7 @@ export function CurriculumEditor({ course, sections }: Props) {
                 "inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold transition-all",
                 course.status === "DRAFT"
                   ? "bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-500/20"
-                  : "bg-card border border-border hover:border-border700 text-foreground",
+                  : "bg-card border border-border hover:border-muted-foreground/40 text-foreground",
                 isPending && "opacity-60"
               )}
             >
@@ -221,23 +221,23 @@ export function CurriculumEditor({ course, sections }: Props) {
 
       {course.status === "PENDING_REVIEW" && (
         <div className="flex items-start gap-3 p-4 rounded-xl bg-sky-500/10 border border-sky-500/20">
-          <Clock className="w-5 h-5 text-sky-400 shrink-0 mt-0.5" />
-          <p className="text-sm text-sky-200">
+          <Clock className="w-5 h-5 text-sky-700 dark:text-sky-400 shrink-0 mt-0.5" />
+          <p className="text-sm text-sky-700 dark:text-sky-200">
             <strong>Under review.</strong> Editing is locked until an administrator decides.
             You can withdraw the submission to keep editing.
           </p>
         </div>
       )}
       {course.status === "DRAFT" && course.reviewNote && (
-        <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-600 dark:bg-amber-500/10 border border-amber-600 dark:border-amber-500/20">
+        <div className="flex items-start gap-3 p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
           <AlertCircle className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" />
-          <p className="text-sm text-amber-200">
+          <p className="text-sm text-amber-700 dark:text-amber-200">
             <strong>Changes requested:</strong> {course.reviewNote}
           </p>
         </div>
       )}
       {course.status === "PUBLISHED" && (
-        <p className="text-xs text-foreground0">
+        <p className="text-xs text-muted-foreground">
           This course was approved. To change its quiz, unpublish it first — it will need a new review.
         </p>
       )}
@@ -245,7 +245,7 @@ export function CurriculumEditor({ course, sections }: Props) {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3">
         <div className="rounded-xl bg-card border border-border p-4">
-          <div className="flex items-center gap-2 text-foreground0 text-xs mb-1">
+          <div className="flex items-center gap-2 text-muted-foreground text-xs mb-1">
             <BookOpen className="w-3.5 h-3.5" /> Sections
           </div>
           <p className="text-xl font-bold text-foreground tabular-nums">
@@ -253,7 +253,7 @@ export function CurriculumEditor({ course, sections }: Props) {
           </p>
         </div>
         <div className="rounded-xl bg-card border border-border p-4">
-          <div className="flex items-center gap-2 text-foreground0 text-xs mb-1">
+          <div className="flex items-center gap-2 text-muted-foreground text-xs mb-1">
             <Video className="w-3.5 h-3.5" /> Lessons
           </div>
           <p className="text-xl font-bold text-foreground tabular-nums">
@@ -276,7 +276,7 @@ export function CurriculumEditor({ course, sections }: Props) {
         <button
           type="button"
           onClick={() => setShowAddSection(true)}
-          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-dashed border-border hover:border-primary/100/50 text-foreground0 hover:text-primary400 text-sm font-semibold transition-colors"
+          className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border-2 border-dashed border-border hover:border-primary/50 text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 text-sm font-semibold transition-colors"
         >
           <Plus className="w-4 h-4" />
           Add Section
@@ -292,7 +292,7 @@ export function CurriculumEditor({ course, sections }: Props) {
           <h3 className="text-lg font-bold text-foreground mb-1.5">
             No sections yet
           </h3>
-          <p className="text-sm text-foreground0 max-w-sm mx-auto">
+          <p className="text-sm text-muted-foreground max-w-sm mx-auto">
             Start by adding your first section above, then add lessons inside it.
           </p>
         </div>
@@ -347,7 +347,7 @@ function AddSectionForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl bg-card border border-primary/100/30 p-4 space-y-3"
+      className="rounded-xl bg-card border border-primary/30 p-4 space-y-3"
     >
       <input
         autoFocus
@@ -359,7 +359,7 @@ function AddSectionForm({
         className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
       />
       {error && (
-        <div className="flex items-center gap-2 text-xs text-red-400">
+        <div className="flex items-center gap-2 text-xs text-red-600 dark:text-red-400">
           <AlertCircle className="w-3.5 h-3.5" /> {error}
         </div>
       )}
@@ -368,14 +368,14 @@ function AddSectionForm({
           type="button"
           onClick={onClose}
           disabled={isPending}
-          className="px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground200 transition-colors"
+          className="px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={isPending || title.trim().length < 2}
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-primary hover:bg-primary/50 text-white disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-50"
         >
           {isPending ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
           Save Section
@@ -444,7 +444,7 @@ function SectionCard({
         <button
           type="button"
           onClick={() => setExpanded((v) => !v)}
-          className="flex items-center justify-center w-7 h-7 rounded-lg hover:bg-accent text-foreground0 transition-colors shrink-0"
+          className="flex items-center justify-center w-7 h-7 rounded-lg hover:bg-accent text-muted-foreground transition-colors shrink-0"
         >
           <ChevronDown
             className={cn(
@@ -454,7 +454,7 @@ function SectionCard({
           />
         </button>
 
-        <div className="w-7 h-7 rounded-lg bg-primary/50/10 border border-primary/100/20 flex items-center justify-center text-xs font-bold text-indigo-400 shrink-0">
+        <div className="w-7 h-7 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-xs font-bold text-emerald-600 dark:text-emerald-400 shrink-0">
           {index + 1}
         </div>
 
@@ -477,7 +477,7 @@ function SectionCard({
             <button
               onClick={handleRename}
               disabled={isPending}
-              className="text-emerald-400 hover:text-emerald-300"
+              className="text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300"
             >
               <CheckCircle2 className="w-4 h-4" />
             </button>
@@ -486,7 +486,7 @@ function SectionCard({
                 setEditing(false);
                 setEditTitle(section.title);
               }}
-              className="text-foreground0 hover:text-foreground300"
+              className="text-muted-foreground hover:text-foreground"
             >
               <X className="w-4 h-4" />
             </button>
@@ -496,13 +496,13 @@ function SectionCard({
             <h3 className="flex-1 text-sm font-bold text-foreground truncate">
               {section.title}
             </h3>
-            <span className="text-[10px] text-foreground0 shrink-0">
+            <span className="text-[10px] text-muted-foreground shrink-0">
               {section.lessons.length} lesson{section.lessons.length !== 1 ? "s" : ""}
             </span>
             <button
               type="button"
               onClick={() => setEditing(true)}
-              className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-accent text-foreground0 hover:text-primary400 transition-colors shrink-0"
+              className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-accent text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors shrink-0"
             >
               <Pencil className="w-3.5 h-3.5" />
             </button>
@@ -510,7 +510,7 @@ function SectionCard({
               type="button"
               onClick={handleDelete}
               disabled={isPending}
-              className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-foreground0 hover:text-red-400 transition-colors shrink-0 disabled:opacity-50"
+              className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors shrink-0 disabled:opacity-50"
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>
@@ -549,7 +549,7 @@ function SectionCard({
             <button
               type="button"
               onClick={() => setShowAddLesson(true)}
-              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg border border-dashed border-border hover:border-primary/100/40 text-muted-foreground hover:text-primary400 text-xs font-semibold transition-colors"
+              className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg border border-dashed border-border hover:border-primary/40 text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 text-xs font-semibold transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               Add Lesson
@@ -605,8 +605,8 @@ function LessonRow({
 
     return (
     <div className="space-y-2">
-      <div className="flex items-start gap-2 p-3 rounded-lg bg-background/50 border border-border/60 hover:border-border700 transition-colors">
-        <div className="w-6 h-6 rounded bg-accent flex items-center justify-center text-[10px] font-bold text-foreground0 shrink-0 mt-0.5">
+      <div className="flex items-start gap-2 p-3 rounded-lg bg-background/50 border border-border/60 hover:border-muted-foreground/40 transition-colors">
+        <div className="w-6 h-6 rounded bg-accent flex items-center justify-center text-[10px] font-bold text-muted-foreground shrink-0 mt-0.5">
           {index + 1}
         </div>
         <div className="flex-1 min-w-0">
@@ -615,12 +615,12 @@ function LessonRow({
               {lesson.title}
             </p>
             {lesson.isFree && (
-              <span className="text-[9px] font-bold uppercase tracking-wide text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+              <span className="text-[9px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
                 Free
               </span>
             )}
           </div>
-          <div className="flex items-center gap-3 mt-1 text-[10px] text-foreground0">
+          <div className="flex items-center gap-3 mt-1 text-[10px] text-muted-foreground">
             {lesson.duration != null && lesson.duration > 0 && (
               <span className="flex items-center gap-0.5">
                 <Clock className="w-3 h-3" />
@@ -640,14 +640,14 @@ function LessonRow({
         <div className="flex items-center gap-1 shrink-0">
           <button
             onClick={() => setEditing(true)}
-            className="w-7 h-7 flex items-center justify-center rounded hover:bg-accent text-foreground0 hover:text-primary400 transition-colors"
+            className="w-7 h-7 flex items-center justify-center rounded hover:bg-accent text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
           >
             <Pencil className="w-3 h-3" />
           </button>
           <button
             onClick={handleDelete}
             disabled={isPending}
-            className="w-7 h-7 flex items-center justify-center rounded hover:bg-red-500/10 text-foreground0 hover:text-red-400 transition-colors disabled:opacity-50"
+            className="w-7 h-7 flex items-center justify-center rounded hover:bg-red-500/10 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors disabled:opacity-50"
           >
             {isPending ? (
               <Loader2 className="w-3 h-3 animate-spin" />
@@ -722,7 +722,7 @@ function LessonForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-lg bg-card border border-primary/100/30 p-4 space-y-3"
+      className="rounded-lg bg-card border border-primary/30 p-4 space-y-3"
     >
       <input
         autoFocus
@@ -763,7 +763,7 @@ function LessonForm({
             className="flex-1 bg-background border border-border rounded px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
             placeholder="Duration"
           />
-          <span className="text-xs text-foreground0 shrink-0">min</span>
+          <span className="text-xs text-muted-foreground shrink-0">min</span>
         </div>
       </div>
 
@@ -773,13 +773,13 @@ function LessonForm({
           checked={isFree}
           onChange={(e) => setIsFree(e.target.checked)}
           disabled={isPending}
-          className="accent-indigo-500"
+          className="accent-emerald-500"
         />
         Free preview (visible without enrollment)
       </label>
 
       {error && (
-        <div className="flex items-center gap-2 text-xs text-red-400">
+        <div className="flex items-center gap-2 text-xs text-red-600 dark:text-red-400">
           <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {error}
         </div>
       )}
@@ -789,14 +789,14 @@ function LessonForm({
           type="button"
           onClick={onClose}
           disabled={isPending}
-          className="px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground200 transition-colors"
+          className="px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={isPending || title.trim().length < 2}
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-primary hover:bg-primary/50 text-white disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-xs font-bold bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-50"
         >
           {isPending ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
