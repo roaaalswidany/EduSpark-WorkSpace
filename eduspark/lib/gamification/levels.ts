@@ -20,9 +20,9 @@ export const LEVELS = [
     minXP: 500,
     maxXP: 1999,
     color: "text-foreground",
-    bg: "bg-slate-300/10",
-    border: "border-slate-300/30",
-    gradient: "from-slate-300 to-slate-500",
+    bg: "bg-zinc-300/10",
+    border: "border-zinc-300/30",
+    gradient: "from-zinc-300 to-zinc-500",
     icon: "🥈",
   },
   {
