@@ -22,7 +22,7 @@ export function QuizGenerator({ courseId }: Props) {
         <button
           onClick={() => setActiveTab("ai")}
           className={`flex-1 py-3 text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${
-            activeTab === "ai" ? "text-indigo-400 border-b-2 border-emerald-400 bg-accent/50" : "text-muted-foreground hover:text-foreground200"
+            activeTab === "ai" ? "text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-400 bg-accent/50" : "text-muted-foreground hover:text-foreground"
           }`}
         >
           <Sparkles className="w-4 h-4" /> AI Generation
@@ -30,7 +30,7 @@ export function QuizGenerator({ courseId }: Props) {
         <button
           onClick={() => setActiveTab("manual")}
           className={`flex-1 py-3 text-sm font-semibold flex items-center justify-center gap-2 transition-colors ${
-            activeTab === "manual" ? "text-indigo-400 border-b-2 border-emerald-400 bg-accent/50" : "text-muted-foreground hover:text-foreground200"
+            activeTab === "manual" ? "text-emerald-600 dark:text-emerald-400 border-b-2 border-emerald-400 bg-accent/50" : "text-muted-foreground hover:text-foreground"
           }`}
         >
           <PlusCircle className="w-4 h-4" /> Manual Entry
@@ -111,15 +111,15 @@ function AIGeneratorForm({ courseId }: { courseId: string }) {
 
       {error && (
         <div className="flex items-start gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/20">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-          <p className="text-xs text-red-300">{error}</p>
+          <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+          <p className="text-xs text-red-700 dark:text-red-300">{error}</p>
         </div>
       )}
 
       <button
         onClick={handleGenerate}
         disabled={isPending}
-        className="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold bg-primary hover:bg-primary/50 text-white disabled:opacity-50 transition-all"
+        className="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-50 transition-all"
       >
         {isPending ? <><Loader2 className="w-4 h-4 animate-spin" /> Generating...</> : <><Sparkles className="w-4 h-4" /> Generate with AI</>}
       </button>
@@ -246,15 +246,15 @@ function ManualQuestionForm({ courseId, onSuccess }: { courseId: string; onSucce
 
       {error && (
         <div className="flex items-start gap-2 p-3 rounded-lg bg-red-500/10 border border-red-500/20">
-          <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-          <p className="text-xs text-red-300">{error}</p>
+          <AlertCircle className="w-4 h-4 text-red-600 dark:text-red-400 shrink-0 mt-0.5" />
+          <p className="text-xs text-red-700 dark:text-red-300">{error}</p>
         </div>
       )}
 
       <button
         type="submit"
         disabled={isPending || !text || !correctOption}
-        className="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-50 transition-all"
+        className="w-full flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-bold bg-primary hover:bg-primary/90 text-primary-foreground disabled:opacity-50 transition-all"
       >
         {isPending ? <><Loader2 className="w-4 h-4 animate-spin" /> Saving...</> : <><CheckCircle2 className="w-4 h-4" /> Save Question</>}
       </button>
