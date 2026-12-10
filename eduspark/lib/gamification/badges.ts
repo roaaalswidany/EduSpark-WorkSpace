@@ -163,7 +163,7 @@ export const TIER_STYLES: Record<
     color: "text-muted-foreground",
     bg: "bg-accent/60",
     border: "border-border",
-    gradient: "from-slate-600 to-slate-700",
+    gradient: "from-zinc-600 to-zinc-700",
   },
   RARE: {
     color: "text-info",
