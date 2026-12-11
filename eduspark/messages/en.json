@@ -1507,7 +1507,8 @@
         "roleLabels": {
           "student": "Student",
           "creator": "Creator",
-          "admin": "Admin"
+          "admin": "Admin",
+          "client": "Client"
         },
         "suspendDialog": {
           "title": "Suspend account",
