@@ -515,6 +515,7 @@
       "emptyTitle": "All caught up!",
       "emptyDesc": "You don't have any notifications yet. We'll let you know when something important happens.",
       "previous": "Previous",
+      "backToDashboard": "Back to Dashboard",
       "next": "Next"
     },
     "client": {

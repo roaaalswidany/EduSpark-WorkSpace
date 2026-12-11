@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { Bell } from "lucide-react";
+import { Bell, LayoutDashboard } from "lucide-react"; 
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
 import { NotificationsClient } from "./_components/notifications-client";
@@ -90,16 +90,25 @@ export default async function NotificationsPage({ searchParams }: PageProps) {
       </div>
 
       {notifications.length === 0 ? (
-        <div className="rounded-2xl bg-card border border-border p-12 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-5">
-            <Bell className="w-7 h-7 text-primary" />
+        <div className="rounded-3xl bg-card border border-border p-10 sm:p-16 text-center shadow-sm">
+          
+          <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-primary/20 to-primary/5 border border-primary/20 flex items-center justify-center mx-auto mb-6 shadow-sm">
+            <Bell className="w-9 h-9 text-primary" />
           </div>
-          <h2 className="text-lg font-bold text-foreground mb-1.5">
+          <h2 className="text-xl font-bold text-foreground mb-2">
             {t("emptyTitle")}
           </h2>
-          <p className="text-sm text-muted-foreground max-w-sm mx-auto">
+          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-8 leading-relaxed">
             {t("emptyDesc")}
           </p>
+          
+          <Link
+            href="/dashboard"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
+          >
+            <LayoutDashboard className="w-4 h-4" />
+            {t("backToDashboard", { defaultValue: "Back to Dashboard" })}
+          </Link>
         </div>
       ) : (
         <>
