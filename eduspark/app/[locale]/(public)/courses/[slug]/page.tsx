@@ -1,10 +1,10 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { COURSE_REVIEW_MIN_PROGRESS } from "@/lib/lms/review-policy";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import type { Metadata } from "next";
 import {
   ChevronRight,
   Star,
@@ -34,16 +34,51 @@ const LEVEL_STYLES = {
   ADVANCED: "bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20",
 } as const;
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug, locale } = await params;
   const course = await db.course.findUnique({
     where: { slug },
-    select: { title: true, description: true },
+    select: {
+      title: true,
+      description: true,
+      thumbnail: true,
+      level: true,
+      creator: { select: { name: true } },
+    },
   });
+
   if (!course) return { title: "Course not found — EduSpark" };
+
+  const ogImage = course.thumbnail ?? "/icons/icon-512.png";
+  const title = `${course.title} — EduSpark`;
+  const description = course.description?.slice(0, 160) ?? "";
+  const url = `/${locale}/courses/${slug}`;
+
   return {
-    title: `${course.title} — EduSpark`,
-    description: course.description,
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `/en/courses/${slug}`,
+        ar: `/ar/courses/${slug}`,
+      },
+    },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url,
+      siteName: "EduSpark",
+      locale: locale === "ar" ? "ar_SA" : "en_US",
+      images: [{ url: ogImage, width: 1280, height: 720, alt: course.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
   };
 }
 

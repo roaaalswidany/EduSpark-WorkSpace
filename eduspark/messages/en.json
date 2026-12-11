@@ -1907,5 +1907,20 @@
         "description": "Manage your account, email, and preferences."
       }
     }
+  },
+  "common": {
+    "skipToContent": "Skip to main content"
+  },
+  "verifyCertificate": {
+    "title": "Verify certificate",
+    "rateLimited": "Too many verification requests. Please try again in a minute.",
+    "verifiedBadge": "Verified — issued by EduSpark",
+    "certTitle": "Certificate of Competency",
+    "hasDemonstrated": "has demonstrated competency in",
+    "score": "Score",
+    "issued": "Issued",
+    "credentialId": "Credential ID",
+    "qrAlt": "QR code linking to this verification page",
+    "liveNote": "Verification is live: this page reads EduSpark's records, so a forged document cannot produce it."
   }
 }

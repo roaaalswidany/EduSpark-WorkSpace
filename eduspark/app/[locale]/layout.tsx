@@ -3,7 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/cairo";
 import { ThemeProvider } from "next-themes";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getMessages, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { LanguageProvider } from "@/components/providers/language-provider";
@@ -65,11 +65,20 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
   const messages = await getMessages();
+  const t = await getTranslations({ locale, namespace: "common" });
   const dir = locale === "ar" ? "rtl" : "ltr";
 
   return (
     <html lang={locale} dir={dir} suppressHydrationWarning data-scroll-behavior="smooth">
       <body>
+
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:inset-s-4 focus:z-100 focus:px-4 focus:py-2.5 focus:rounded-lg focus:bg-primary focus:text-primary-foreground focus:font-bold focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary"
+        >
+          {t("skipToContent")}
+        </a>
+
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider
             attribute="class"
@@ -78,10 +87,12 @@ export default async function LocaleLayout({
             disableTransitionOnChange
           >
             <LanguageProvider>
-              {children}
+              <main id="main-content" tabIndex={-1} className="outline-none">
+                {children}
+              </main>
               <ThemedToaster />
-          <CommandPalette />
-          <ScrollToTop />
+              <CommandPalette />
+              <ScrollToTop />
             </LanguageProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
