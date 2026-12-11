@@ -3,6 +3,8 @@ import { db } from "@/lib/db";
 import { CourseStatus, ServiceStatus } from "@prisma/client";
 import { routing } from "@/i18n/routing";
 
+export const revalidate = 3600; // ISR — regenerate hourly, never at build time
+
 const BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL
