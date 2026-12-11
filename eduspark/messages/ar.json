@@ -808,7 +808,10 @@
       "statsLine": "{inProgress} قيد التقدم · {completed} مكتملة · {total} إجمالي",
       "emptyTitle": "ابدأ رحلة التعلم",
       "emptyDesc": "تصفح كتالوج كورساتنا المقدمة من خبراء، وسجّل في أول كورس للبدء.",
-      "browseCourses": "تصفح الكورسات"
+      "browseCourses": "تصفح الكورسات",
+      "inProgress": "قيد التقدم",
+      "completed": "مكتملة",
+      "total": "إجمالي"
     },
     "card": {
       "levels": {

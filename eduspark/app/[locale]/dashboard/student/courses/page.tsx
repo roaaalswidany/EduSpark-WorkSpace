@@ -108,17 +108,26 @@ export default async function MyCoursesPage() {
         <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-foreground tracking-tight">
           {t("title")}
         </h1>
+        
         {totalCount > 0 ? (
-          <p className="text-sm text-muted-foreground mt-2">
-            <span className="text-primary font-semibold">{inProgressCount}</span>{" "}
-            <span className="text-muted-foreground">قيد التقدم ·</span>{" "}
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
-              {completedCount}
-            </span>{" "}
-            <span className="text-muted-foreground">مكتملة ·</span>{" "}
-            <span className="text-foreground font-semibold">{totalCount}</span>{" "}
-            <span className="text-muted-foreground">إجمالي</span>
-          </p>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-2 text-sm text-muted-foreground">
+            <span>
+              <span className="text-primary font-semibold">{inProgressCount}</span>{" "}
+              {t("inProgress")}
+            </span>
+            <span className="text-muted-foreground/40">·</span>
+            <span>
+              <span className="text-emerald-600 dark:text-emerald-400 font-semibold">
+                {completedCount}
+              </span>{" "}
+              {t("completed")}
+            </span>
+            <span className="text-muted-foreground/40">·</span>
+            <span>
+              <span className="text-foreground font-semibold">{totalCount}</span>{" "}
+              {t("total")}
+            </span>
+          </div>
         ) : (
           <p className="text-sm text-muted-foreground mt-2">
             {t("noEnrollments")}
@@ -128,19 +137,20 @@ export default async function MyCoursesPage() {
 
       {/* Empty state */}
       {totalCount === 0 ? (
-        <div className="rounded-2xl bg-card border border-border p-12 sm:p-16 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center mx-auto mb-5">
-            <Sparkles className="w-7 h-7 text-primary" />
+        <div className="rounded-3xl bg-card border border-border p-12 sm:p-20 text-center shadow-sm">
+          
+          <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-primary/20 to-primary/5 border border-primary/20 flex items-center justify-center mx-auto mb-6 shadow-sm">
+            <Sparkles className="w-9 h-9 text-primary" />
           </div>
-          <h2 className="text-lg font-bold text-foreground mb-1.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
             {t("emptyTitle")}
           </h2>
-          <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-6 leading-relaxed">
+          <p className="text-sm sm:text-base text-muted-foreground max-w-md mx-auto mb-8 leading-relaxed">
             {t("emptyDesc")}
           </p>
           <Link
             href="/courses"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
           >
             <Search className="w-4 h-4" />
             {t("browseCourses")}

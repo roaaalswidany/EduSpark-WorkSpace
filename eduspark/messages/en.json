@@ -808,7 +808,10 @@
       "statsLine": "{inProgress} in progress · {completed} completed · {total} total",
       "emptyTitle": "Start your learning journey",
       "emptyDesc": "Browse our catalog of expert-led courses and enroll in your first course to get started.",
-      "browseCourses": "Browse Courses"
+      "browseCourses": "Browse Courses",
+      "inProgress": "in progress",
+      "completed": "completed",
+      "total": "total"
     },
     "card": {
       "levels": {
