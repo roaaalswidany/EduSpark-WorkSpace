@@ -67,7 +67,7 @@ export async function CreatorServicesHeader({ stats }: CreatorServicesHeaderProp
         <Link
           href="/dashboard/creator/services/new"
           className={cn(
-            "inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl shrink-0",
+            "inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl shrink-0 self-start sm:self-auto",
             "bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold",
             "transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
           )}
@@ -83,7 +83,7 @@ export async function CreatorServicesHeader({ stats }: CreatorServicesHeaderProp
           return (
             <div
               key={c.label}
-              className="rounded-2xl bg-card border border-border p-4 sm:p-5"
+              className="rounded-2xl bg-card border border-border p-4 sm:p-5 hover:shadow-md hover:border-primary/20 transition-all duration-200"
             >
               <div
                 className={cn(

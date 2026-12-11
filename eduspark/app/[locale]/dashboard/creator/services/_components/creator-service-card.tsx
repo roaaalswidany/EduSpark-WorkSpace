@@ -291,7 +291,8 @@ export function CreatorServiceCard({ service }: { service: ServiceCardData }) {
 
   return (
     <>
-      <div className="group rounded-2xl bg-card border border-border overflow-hidden flex flex-col hover:border-primary/40 transition-all">
+      
+      <div className="group rounded-2xl bg-card border border-border overflow-hidden flex flex-col hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/5 transition-all duration-200">
         <div
           className={cn(
             "relative aspect-video bg-linear-to-br overflow-hidden",
