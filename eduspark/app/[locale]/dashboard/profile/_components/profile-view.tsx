@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
 import { useState, useTransition } from "react";
@@ -13,6 +14,7 @@ import {
   FileText,
   Globe,
   Sparkles,
+  Link as LinkIcon,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -103,201 +105,183 @@ export function ProfileView({ user, stats }: ProfileViewProps) {
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
       {/* Header card (view mode) */}
       {!isEditing && <ProfileHeader user={user} stats={stats} />}
 
-      {/* Edit toggle */}
-      <div className="flex items-center justify-between">
-        <h2 className="text-sm font-bold text-foreground uppercase tracking-widest flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-primary" />
-          {isEditing ? t("editProfile") : t("about")}
-        </h2>
+      {/* Main Card (View/Edit) */}
+      <div className="rounded-2xl bg-card border border-border overflow-hidden">
+        
+        {/* Card Header with Toggle */}
+        <div className="px-5 sm:px-8 py-5 border-b border-border flex items-center justify-between bg-card/50">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-widest flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-emerald-500" />
+            {isEditing ? t("editProfile") : t("about")}
+          </h2>
 
-        {!isEditing ? (
-          <button
-            onClick={() => setIsEditing(true)}
-            className={cn(
-              "inline-flex items-center gap-2 px-4 py-2 rounded-lg",
-              "bg-accent hover:bg-accent/80 text-foreground",
-              "text-xs font-semibold border border-border",
-              "transition-all active:scale-95"
-            )}
-          >
-            <Pencil className="w-3.5 h-3.5" />
-            {t("editProfile")}
-          </button>
-        ) : (
-          <div className="flex items-center gap-2">
+          {!isEditing ? (
             <button
-              onClick={handleCancel}
-              disabled={isPending}
-              className={cn(
-                "inline-flex items-center gap-2 px-4 py-2 rounded-lg",
-                "bg-accent hover:bg-accent/80 text-muted-foreground hover:text-foreground",
-                "text-xs font-semibold border border-border",
-                "transition-all active:scale-95 disabled:opacity-50"
-              )}
+              onClick={() => setIsEditing(true)}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent hover:bg-accent/80 text-foreground text-xs font-semibold border border-border transition-all active:scale-95"
             >
-              <X className="w-3.5 h-3.5" />
-              {t("cancel")}
+              <Pencil className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">{t("editProfile")}</span>
+              <span className="sm:hidden">Edit</span>
             </button>
-            <button
-              onClick={handleSave}
-              disabled={isPending}
-              className={cn(
-                "inline-flex items-center gap-2 px-4 py-2 rounded-lg",
-                "bg-primary hover:bg-primary/90 text-primary-foreground",
-                "text-xs font-bold",
-                "transition-all active:scale-95 disabled:opacity-50",
-                "shadow-lg shadow-emerald-500/20"
-              )}
-            >
-              {isPending ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  {t("saving")}
-                </>
-              ) : (
-                <>
-                  <Save className="w-3.5 h-3.5" />
-                  {t("saveChanges")}
-                </>
-              )}
-            </button>
-          </div>
-        )}
-      </div>
-
-      {/* View mode */}
-      {!isEditing && (
-        <div className="space-y-4">
-          <Section title={t("bio")} icon={FileText}>
-            {user.bio ? (
-              <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap">
-                {user.bio}
-              </p>
-            ) : (
-              <p className="text-sm text-muted-foreground italic">
-                {t("noBio")}
-              </p>
-            )}
-          </Section>
-
-          <Section title={t("website")} icon={Globe}>
-            {user.website ? (
-              <a
-                href={user.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-primary hover:text-primary/80 transition-colors break-all"
+          ) : (
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleCancel}
+                disabled={isPending}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent hover:bg-accent/80 text-muted-foreground hover:text-foreground text-xs font-semibold border border-border transition-all active:scale-95 disabled:opacity-50"
               >
-                {user.website}
-              </a>
-            ) : (
-              <p className="text-sm text-muted-foreground italic">
-                {t("noWebsite")}
-              </p>
-            )}
-          </Section>
-        </div>
-      )}
-
-      {/* Edit mode */}
-      {isEditing && (
-        <div className="rounded-2xl bg-card border border-border p-6 sm:p-8 space-y-6">
-          <Field
-            label={t("fullName")}
-            required
-            icon={User}
-            hint={`${form.name.length}/60`}
-          >
-            <input
-              type="text"
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              disabled={isPending}
-              maxLength={60}
-              className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
-            />
-          </Field>
-
-          <Field
-            label={t("headline")}
-            icon={Sparkles}
-            hint={`${form.headline.length}/100`}
-          >
-            <input
-              type="text"
-              value={form.headline}
-              onChange={(e) => setForm({ ...form, headline: e.target.value })}
-              disabled={isPending}
-              maxLength={100}
-              placeholder={t("headlinePlaceholder")}
-              className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
-            />
-          </Field>
-
-          <Field
-            label={t("bio")}
-            icon={FileText}
-            hint={`${form.bio.length}/500`}
-          >
-            <textarea
-              value={form.bio}
-              onChange={(e) => setForm({ ...form, bio: e.target.value })}
-              disabled={isPending}
-              maxLength={500}
-              rows={5}
-              placeholder={t("bioPlaceholder")}
-              className="w-full px-3 py-2.5 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none disabled:opacity-50 transition-all"
-            />
-          </Field>
-
-          <Field label={t("website")} icon={Globe} hint={t("optional")}>
-            <input
-              type="url"
-              value={form.website}
-              onChange={(e) => setForm({ ...form, website: e.target.value })}
-              disabled={isPending}
-              placeholder={t("websitePlaceholder")}
-              className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
-            />
-          </Field>
-
-          {serverError && (
-            <div className="flex items-start gap-2.5 p-3 rounded-lg bg-destructive/5 border border-destructive/20">
-              <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
-              <p className="text-sm text-destructive">{serverError}</p>
+                <X className="w-3.5 h-3.5" />
+                {t("cancel")}
+              </button>
+              <button
+                onClick={handleSave}
+                disabled={isPending}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all active:scale-95 disabled:opacity-50 shadow-sm"
+              >
+                {isPending ? (
+                  <>
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    {t("saving")}
+                  </>
+                ) : (
+                  <>
+                    <Save className="w-3.5 h-3.5" />
+                    {t("saveChanges")}
+                  </>
+                )}
+              </button>
             </div>
           )}
         </div>
-      )}
+
+        {/* Content Body */}
+        <div className="p-5 sm:p-8">
+          
+          {/* View Mode */}
+          {!isEditing && (
+            <div className="space-y-6">
+              {/* Bio */}
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2 flex items-center gap-2">
+                  <FileText className="w-3.5 h-3.5" /> {t("bio")}
+                </h3>
+                {user.bio ? (
+                  <p className="text-sm text-foreground leading-relaxed whitespace-pre-wrap">
+                    {user.bio}
+                  </p>
+                ) : (
+                  <p className="text-sm text-muted-foreground italic">{t("noBio")}</p>
+                )}
+              </div>
+
+              {/* Divider */}
+              <div className="h-px w-full bg-border" />
+
+              {/* Website */}
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2 flex items-center gap-2">
+                  <Globe className="w-3.5 h-3.5" /> {t("website")}
+                </h3>
+                {user.website ? (
+                  <a
+                    href={user.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-sm text-emerald-600 dark:text-emerald-400 hover:underline transition-colors break-all"
+                  >
+                    <LinkIcon className="w-3.5 h-3.5" />
+                    {user.website}
+                  </a>
+                ) : (
+                  <p className="text-sm text-muted-foreground italic">{t("noWebsite")}</p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Edit Mode */}
+          {isEditing && (
+            <div className="space-y-5">
+              <Field
+                label={t("fullName")}
+                required
+                icon={User}
+                hint={`${form.name.length}/60`}
+              >
+                <input
+                  type="text"
+                  value={form.name}
+                  onChange={(e) => setForm({ ...form, name: e.target.value })}
+                  disabled={isPending}
+                  maxLength={60}
+                  className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-50 transition-all"
+                />
+              </Field>
+
+              <Field
+                label={t("headline")}
+                icon={Sparkles}
+                hint={`${form.headline.length}/100`}
+              >
+                <input
+                  type="text"
+                  value={form.headline}
+                  onChange={(e) => setForm({ ...form, headline: e.target.value })}
+                  disabled={isPending}
+                  maxLength={100}
+                  placeholder={t("headlinePlaceholder")}
+                  className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-50 transition-all"
+                />
+              </Field>
+
+              <Field
+                label={t("bio")}
+                icon={FileText}
+                hint={`${form.bio.length}/500`}
+              >
+                <textarea
+                  value={form.bio}
+                  onChange={(e) => setForm({ ...form, bio: e.target.value })}
+                  disabled={isPending}
+                  maxLength={500}
+                  rows={4}
+                  placeholder={t("bioPlaceholder")}
+                  className="w-full px-3 py-2.5 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 resize-none disabled:opacity-50 transition-all"
+                />
+              </Field>
+
+              <Field label={t("website")} icon={Globe} hint={t("optional")}>
+                <input
+                  type="url"
+                  value={form.website}
+                  onChange={(e) => setForm({ ...form, website: e.target.value })}
+                  disabled={isPending}
+                  placeholder={t("websitePlaceholder")}
+                  className="w-full h-11 px-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 disabled:opacity-50 transition-all"
+                />
+              </Field>
+
+              {serverError && (
+                <div className="flex items-start gap-2.5 p-3 rounded-lg bg-destructive/10 border border-destructive/20 mt-4">
+                  <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
+                  <p className="text-sm text-destructive font-medium">{serverError}</p>
+                </div>
+              )}
+            </div>
+          )}
+
+        </div>
+      </div>
     </div>
   );
 }
 
 // ─── Sub-components ─────────────────────────────────────────────────
-
-function Section({
-  title,
-  icon: Icon,
-  children,
-}: {
-  title: string;
-  icon: React.ComponentType<{ className?: string }>;
-  children: React.ReactNode;
-}) {
-  return (
-    <div className="rounded-2xl bg-card border border-border p-5 sm:p-6">
-      <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-3 flex items-center gap-2">
-        <Icon className="w-3.5 h-3.5" />
-        {title}
-      </h3>
-      {children}
-    </div>
-  );
-}
 
 function Field({
   label,

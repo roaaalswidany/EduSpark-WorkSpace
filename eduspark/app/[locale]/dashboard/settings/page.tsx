@@ -41,20 +41,23 @@ export default async function SettingsPage() {
   if (!user) redirect("/auth/login");
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+      {/* Header */}
       <div>
         <div className="flex items-center gap-2 text-xs font-bold text-primary mb-2">
           <SettingsIcon className="w-3.5 h-3.5" />
           <span className="uppercase tracking-widest">{t("badge")}</span>
         </div>
-        <h1 className="text-2xl font-bold text-foreground">{t("title")}</h1>
-        <p className="text-sm text-muted-foreground mt-1">{t("subtitle")}</p>
+        <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-foreground tracking-tight">
+          {t("title")}
+        </h1>
+        <p className="text-sm text-muted-foreground mt-2">{t("subtitle")}</p>
       </div>
 
       {/* Account Info */}
-      <div className="rounded-2xl bg-card border border-border overflow-hidden">
-        <div className="px-5 py-4 border-b border-border flex items-center gap-2">
-          <User className="w-4 h-4 text-muted-foreground" />
+      <div className="rounded-2xl bg-card border border-border overflow-hidden shadow-sm">
+        <div className="px-5 py-4 border-b border-border flex items-center gap-2 bg-card/50">
+          <User className="w-4 h-4 text-primary" />
           <h2 className="text-sm font-bold text-foreground">{t("accountInfo")}</h2>
         </div>
         <div className="p-5 space-y-4">
@@ -63,7 +66,7 @@ export default async function SettingsPage() {
               <label className="block text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                 {t("name")}
               </label>
-              <p className="text-sm text-foreground">{user.name}</p>
+              <p className="text-sm text-foreground font-medium">{user.name}</p>
             </div>
             <div>
               <label className="block text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">
@@ -86,7 +89,7 @@ export default async function SettingsPage() {
               <label className="block text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">
                 {t("role")}
               </label>
-              <p className="text-sm text-foreground capitalize">
+              <p className="text-sm text-foreground capitalize font-medium">
                 {user.role.toLowerCase()}
               </p>
             </div>
@@ -106,9 +109,9 @@ export default async function SettingsPage() {
       </div>
 
       {/* Appearance */}
-      <div className="rounded-2xl bg-card border border-border overflow-hidden">
-        <div className="px-5 py-4 border-b border-border flex items-center gap-2">
-          <Palette className="w-4 h-4 text-muted-foreground" />
+      <div className="rounded-2xl bg-card border border-border overflow-hidden shadow-sm">
+        <div className="px-5 py-4 border-b border-border flex items-center gap-2 bg-card/50">
+          <Palette className="w-4 h-4 text-primary" />
           <h2 className="text-sm font-bold text-foreground">{t("appearance")}</h2>
         </div>
         <div className="p-5 space-y-3">
@@ -124,9 +127,9 @@ export default async function SettingsPage() {
       <LanguageSettingsSection />
 
       {/* Onboarding Tour */}
-      <div className="rounded-2xl bg-card border border-border overflow-hidden">
-        <div className="px-5 py-4 border-b border-border flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-muted-foreground" />
+      <div className="rounded-2xl bg-card border border-border overflow-hidden shadow-sm">
+        <div className="px-5 py-4 border-b border-border flex items-center gap-2 bg-card/50">
+          <Sparkles className="w-4 h-4 text-primary" />
           <h2 className="text-sm font-bold text-foreground">{t("tour.title")}</h2>
         </div>
         <div className="p-5 space-y-3">
@@ -136,9 +139,9 @@ export default async function SettingsPage() {
       </div>
 
       {/* Change Password */}
-      <div className="rounded-2xl bg-card border border-border overflow-hidden">
-        <div className="px-5 py-4 border-b border-border flex items-center gap-2">
-          <Shield className="w-4 h-4 text-muted-foreground" />
+      <div className="rounded-2xl bg-card border border-border overflow-hidden shadow-sm">
+        <div className="px-5 py-4 border-b border-border flex items-center gap-2 bg-card/50">
+          <Shield className="w-4 h-4 text-primary" />
           <h2 className="text-sm font-bold text-foreground">{t("security")}</h2>
         </div>
         <div className="p-5">

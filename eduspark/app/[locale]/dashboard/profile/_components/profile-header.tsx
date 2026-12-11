@@ -72,7 +72,7 @@ function Avatar({
         alt={name}
         width={size}
         height={size}
-        className="rounded-3xl object-cover ring-2 ring-border"
+        className="rounded-2xl sm:rounded-3xl object-cover ring-4 ring-background shadow-xl"
         style={{ width: size, height: size }}
       />
     );
@@ -80,7 +80,7 @@ function Avatar({
 
   return (
     <div
-      className="rounded-3xl flex items-center justify-center text-white font-black ring-2 ring-border shrink-0"
+      className="rounded-2xl sm:rounded-3xl flex items-center justify-center text-white font-black ring-4 ring-background shadow-xl shrink-0"
       style={{
         width: size,
         height: size,
@@ -132,9 +132,9 @@ export function ProfileHeader({ user, stats }: ProfileHeaderProps) {
   ];
 
   return (
-    <div className="rounded-3xl bg-card border border-border overflow-hidden">
+    <div className="rounded-2xl sm:rounded-3xl bg-card border border-border overflow-hidden shadow-sm">
       {/* Cover band */}
-      <div className="h-28 sm:h-32 bg-linear-to-br from-emerald-500/20 via-emerald-500/10 to-transparent relative">
+      <div className="h-24 sm:h-32 bg-linear-to-br from-emerald-500/20 via-emerald-500/5 to-transparent relative">
         <div
           aria-hidden
           className="absolute inset-0 opacity-40"
@@ -146,34 +146,39 @@ export function ProfileHeader({ user, stats }: ProfileHeaderProps) {
       </div>
 
       {/* Content */}
-      <div className="px-6 sm:px-8 pb-6 sm:pb-8">
-        <div className="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-6 -mt-12 sm:-mt-14">
-          <Avatar name={user.name} image={user.image} size={96} />
+      <div className="px-5 sm:px-8 pb-6 sm:pb-8">
+        {/* Avatar & Identity - Left aligned */}
+        <div className="flex items-end gap-4 sm:gap-6 -mt-12 sm:-mt-16">
+          
+          <div className="shrink-0 relative z-10">
+            <Avatar name={user.name} image={user.image} size={80} />
+          </div>
 
-          <div className="flex-1 min-w-0 pt-2 sm:pt-0 sm:pb-1">
-            <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">
+          <div className="flex-1 min-w-0 pb-1">
+            <h1 className="text-xl sm:text-3xl font-black text-foreground tracking-tight truncate">
               {user.name}
             </h1>
             {user.headline && (
-              <p className="text-sm text-primary mt-1">{user.headline}</p>
+              <p className="text-xs sm:text-sm font-medium text-emerald-600 dark:text-emerald-400 mt-1 truncate">
+                {user.headline}
+              </p>
             )}
-          </div>
-
-          <div className="shrink-0">
-            <span
-              className={cn(
-                "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold border",
-                ROLE_STYLES[user.role]
-              )}
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              {t(`roles.${ROLE_KEYS[user.role]}`)}
-            </span>
+            <div className="mt-2.5">
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-bold border",
+                  ROLE_STYLES[user.role]
+                )}
+              >
+                <ShieldCheck className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+                {t(`roles.${ROLE_KEYS[user.role]}`)}
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Meta row */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5 text-xs text-muted-foreground">
+        {/* Meta row - Left aligned */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mt-5 text-[11px] sm:text-xs text-muted-foreground">
           <div className="flex items-center gap-1.5">
             <Mail className="w-3.5 h-3.5" />
             <span>{user.email}</span>
@@ -190,27 +195,30 @@ export function ProfileHeader({ user, stats }: ProfileHeaderProps) {
               className="flex items-center gap-1.5 hover:text-primary transition-colors"
             >
               <Globe className="w-3.5 h-3.5" />
-              <span className="truncate max-w-50">
+              <span className="truncate max-w-37.5">
                 {user.website.replace(/^https?:\/\//, "")}
               </span>
             </a>
           )}
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-border">
+        {/* Stats - Compact Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mt-6 pt-6 border-t border-border/80">
           {statItems.map((s) => {
             const Icon = s.icon;
             return (
-              <div key={s.label} className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-accent border border-border flex items-center justify-center shrink-0">
-                  <Icon className={cn("w-4 h-4", s.color)} />
+              <div
+                key={s.label}
+                className="flex flex-row items-center gap-2 sm:gap-3 p-2.5 sm:p-3 rounded-xl bg-accent/30 border border-border/60 hover:bg-accent/50 transition-colors"
+              >
+                <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-background border border-border flex items-center justify-center shrink-0 shadow-sm">
+                  <Icon className={cn("w-4 h-4 sm:w-5 sm:h-5", s.color)} />
                 </div>
-                <div>
-                  <p className="text-lg font-black text-foreground tabular-nums leading-none">
+                <div className="text-left">
+                  <p className="text-lg sm:text-xl font-black text-foreground tabular-nums leading-none">
                     {s.value}
                   </p>
-                  <p className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mt-1">
+                  <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-muted-foreground mt-0.5">
                     {s.label}
                   </p>
                 </div>

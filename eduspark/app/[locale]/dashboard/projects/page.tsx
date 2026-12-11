@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { Briefcase, Search } from "lucide-react";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
+import { cn } from "@/lib/utils";
 
 interface PageProps {
   params: Promise<{ locale: string }>;
@@ -26,6 +27,25 @@ const STATUS_KEY_MAP: Record<string, string> = {
   CANCELLED: "cancelled",
   DISPUTED: "disputed",
 };
+
+
+function getStatusStyles(status: string) {
+  switch (status) {
+    case "COMPLETED":
+      return "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20";
+    case "IN_PROGRESS":
+    case "OPEN":
+      return "bg-sky-500/10 text-sky-700 dark:text-sky-400 border-sky-500/20";
+    case "PENDING":
+    case "REVIEW_REQUESTED":
+      return "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20";
+    case "CANCELLED":
+    case "DISPUTED":
+      return "bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20";
+    default:
+      return "bg-accent text-muted-foreground border-border";
+  }
+}
 
 export default async function ProjectsPage() {
   const session = await getServerSession(authOptions);
@@ -76,19 +96,20 @@ export default async function ProjectsPage() {
       </div>
 
       {projects.length === 0 ? (
-        <div className="rounded-2xl bg-card border border-border p-12 sm:p-16 text-center">
-          <div className="w-16 h-16 rounded-2xl bg-info/10 border border-info/20 flex items-center justify-center mx-auto mb-5">
-            <Briefcase className="w-7 h-7 text-info" />
+        <div className="rounded-3xl bg-card border border-border p-12 sm:p-20 text-center shadow-sm">
+          
+          <div className="w-20 h-20 rounded-3xl bg-linear-to-br from-info/20 to-info/5 border border-info/20 flex items-center justify-center mx-auto mb-6 shadow-sm">
+            <Briefcase className="w-9 h-9 text-info" />
           </div>
-          <h2 className="text-lg font-bold text-foreground mb-1.5">
+          <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
             {t("emptyTitle")}
           </h2>
-          <p className="text-sm text-muted-foreground max-w-sm mx-auto mb-6 leading-relaxed">
+          <p className="text-sm sm:text-base text-muted-foreground max-w-md mx-auto mb-8 leading-relaxed">
             {t("emptyDesc")}
           </p>
           <Link
             href="/marketplace"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
+            className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
           >
             <Search className="w-4 h-4" />
             {t("browseServices")}
@@ -102,13 +123,13 @@ export default async function ProjectsPage() {
               <Link
                 key={p.id}
                 href={`/dashboard/projects/${p.id}`}
-                className="group flex items-center gap-4 p-4 rounded-2xl bg-card border border-border hover:border-info/40 transition-all"
+                className="group flex items-center gap-4 p-4 rounded-2xl bg-card border border-border hover:border-info/40 hover:shadow-md transition-all duration-200"
               >
-                <div className="w-11 h-11 rounded-xl bg-info/10 border border-info/20 flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-xl bg-info/10 border border-info/20 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                   <Briefcase className="w-5 h-5 text-info" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-bold text-foreground truncate">
+                  <p className="text-sm font-bold text-foreground truncate group-hover:text-info transition-colors">
                     {p.title}
                   </p>
                   <p className="text-xs text-muted-foreground mt-0.5">
@@ -116,7 +137,13 @@ export default async function ProjectsPage() {
                     {t("milestonesCount", { count: p._count.milestones })}
                   </p>
                 </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full bg-accent text-muted-foreground border border-border shrink-0">
+                
+                <span
+                  className={cn(
+                    "text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border shrink-0",
+                    getStatusStyles(p.status)
+                  )}
+                >
                   {tStatus(STATUS_KEY_MAP[p.status] as any)}
                 </span>
               </Link>

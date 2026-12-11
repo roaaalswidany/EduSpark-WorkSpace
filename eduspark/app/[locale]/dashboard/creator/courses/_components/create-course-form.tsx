@@ -41,7 +41,7 @@ export function CreateCourseForm() {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary text-primary-foreground text-sm font-bold transition-all shadow-lg shadow-emerald-500/20"
+        className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold transition-all shadow-lg shadow-emerald-500/20 active:scale-95"
       >
         <Plus className="w-4 h-4" />
         Create Course
@@ -51,7 +51,7 @@ export function CreateCourseForm() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-      <div className="relative w-full max-w-lg rounded-2xl bg-card border border-border shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-lg rounded-2xl bg-card border border-border shadow-2xl overflow-hidden animate-slide-up">
         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
           <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
             <BookOpen className="w-5 h-5 text-primary" />
@@ -59,7 +59,7 @@ export function CreateCourseForm() {
           </h2>
           <button
             onClick={() => setIsOpen(false)}
-            className="text-muted-foreground hover:text-foreground transition-colors"
+            className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-md hover:bg-accent"
           >
             <X className="w-5 h-5" />
           </button>
@@ -74,7 +74,7 @@ export function CreateCourseForm() {
               onChange={(e) => setTitle(e.target.value)}
               required
               minLength={3}
-              className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
+              className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:border-primary outline-none focus:ring-1 focus:ring-primary transition-all"
               placeholder="e.g. Master React in 30 Days"
             />
           </div>
@@ -87,7 +87,7 @@ export function CreateCourseForm() {
               required
               minLength={10}
               rows={3}
-              className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:border-primary outline-none resize-none"
+              className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:border-primary outline-none focus:ring-1 focus:ring-primary resize-none transition-all"
               placeholder="What will students learn?"
             />
           </div>
@@ -102,7 +102,7 @@ export function CreateCourseForm() {
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 required
-                className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
+                className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:border-primary outline-none focus:ring-1 focus:ring-primary transition-all"
               />
             </div>
             <div>
@@ -110,7 +110,7 @@ export function CreateCourseForm() {
               <select
                 value={level}
                 onChange={(e) => setLevel(e.target.value)}
-                className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:border-primary outline-none"
+                className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:border-primary outline-none focus:ring-1 focus:ring-primary transition-all"
               >
                 <option value="BEGINNER">Beginner</option>
                 <option value="INTERMEDIATE">Intermediate</option>
@@ -119,11 +119,18 @@ export function CreateCourseForm() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-border flex justify-end">
+          <div className="pt-4 border-t border-border flex justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-accent hover:bg-accent/80 text-foreground text-sm font-semibold transition-all"
+            >
+              Cancel
+            </button>
             <button
               type="submit"
               disabled={isPending}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary hover:bg-primary text-primary-foreground text-sm font-bold disabled:opacity-50 transition-all active:scale-95"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold disabled:opacity-50 transition-all active:scale-95"
             >
               {isPending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
               {isPending ? "Creating..." : "Create Course"}
