@@ -1907,5 +1907,18 @@
         "description": "Manage your account, email, and preferences."
       }
     }
-  }
+  },
+  "notFound": {
+  "title": "Page Not Found",
+  "desc": "The page you're looking for doesn't exist or has been moved. Let's get you back on track.",
+  "goHome": "Go Home",
+  "browse": "Browse Courses"
+},
+"errorPage": {
+  "title": "Something went wrong",
+  "desc": "An unexpected error occurred. Don't worry, your data is safe. Please try again or return to the homepage.",
+  "errorId": "Error ID",
+  "tryAgain": "Try Again",
+  "goHome": "Go Home"
+}
 }
