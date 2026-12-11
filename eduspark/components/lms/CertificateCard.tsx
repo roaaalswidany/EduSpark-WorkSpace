@@ -503,13 +503,26 @@ export function CertificateCard({
 
   const verifyUrl = `${resolvedBase}/verify/${certificate.credentialId}`;
 
+  // ✅ Smart Responsive Design:
+  // If variant is "compact", it stays compact everywhere.
+  // If variant is "full", it shows the beautiful FullCard on Desktop (md+)
+  // and automatically switches to the neat CompactCard on Mobile (below md).
+  if (variant === "compact") {
+    return (
+      <div className={cn("w-full", className)}>
+        <CompactCard certificate={certificate} verifyUrl={verifyUrl} />
+      </div>
+    );
+  }
+
   return (
     <div className={cn("w-full", className)}>
-      {variant === "full" ? (
-        <FullCard certificate={certificate} verifyUrl={verifyUrl} />
-      ) : (
+      <div className="block md:hidden">
         <CompactCard certificate={certificate} verifyUrl={verifyUrl} />
-      )}
+      </div>
+      <div className="hidden md:block">
+        <FullCard certificate={certificate} verifyUrl={verifyUrl} />
+      </div>
     </div>
   );
 }
