@@ -22,7 +22,6 @@ type RoleOption = "STUDENT" | "CLIENT";
 const ROLE_OPTIONS = [
   { value: "STUDENT" as const, icon: GraduationCap, labelKey: "student", descKey: "studentDesc" },
   { value: "CLIENT" as const, icon: ShoppingCart, labelKey: "client", descKey: "clientDesc" },
- 
 ] as const;
 
 export default function RegisterPage() {
@@ -57,8 +56,8 @@ export default function RegisterPage() {
     setIsPending(true);
 
     const result = await registerAction({
-  name, email, password, confirmPassword,
-  role,
+      name, email, password, confirmPassword,
+      role,
     } as never);
 
     setIsPending(false);
@@ -94,14 +93,15 @@ export default function RegisterPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-card border border-border p-6 sm:p-8">
+        <div className="rounded-3xl bg-card border border-border p-6 sm:p-8 shadow-sm">
           <form onSubmit={handleSubmit} className="space-y-5">
             {/* Role Selection */}
             <div>
               <label className="block text-sm font-medium text-foreground mb-3">
                 {t("roleSelection.title")}
               </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {ROLE_OPTIONS.map((opt) => {
                   const Icon = opt.icon;
                   const isActive = role === opt.value;
@@ -111,13 +111,13 @@ export default function RegisterPage() {
                       type="button"
                       onClick={() => setRole(opt.value)}
                       disabled={isPending}
-                      className={`flex flex-col items-center gap-1.5 p-3 rounded-lg border text-center transition-all disabled:opacity-50 ${
+                      className={`flex flex-col items-center gap-1.5 p-4 rounded-xl border text-center transition-all disabled:opacity-50 ${
                         isActive
                           ? "bg-primary/10 border-primary text-primary"
                           : "bg-background border-border text-muted-foreground hover:border-primary/40 hover:text-foreground"
                       }`}
                     >
-                      <Icon className="w-5 h-5" />
+                      <Icon className="w-6 h-6 mb-1" />
                       <span className="text-sm font-semibold">
                         {t(`roleSelection.${opt.labelKey}`)}
                       </span>
@@ -187,14 +187,14 @@ export default function RegisterPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   disabled={isPending}
                   placeholder={t("passwordPlaceholder")}
-                  className="w-full h-11 pl-3 pr-11 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
+                  className="w-full h-11 pl-3 pr-11 rtl:pl-11 rtl:pr-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   disabled={isPending}
                   aria-label={showPassword ? t("hidePassword") : t("showPassword")}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors disabled:opacity-50"
+                  className="absolute right-2 rtl:right-auto rtl:left-2 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors disabled:opacity-50"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -239,14 +239,14 @@ export default function RegisterPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   disabled={isPending}
                   placeholder={t("confirmPasswordPlaceholder")}
-                  className="w-full h-11 pl-3 pr-11 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
+                  className="w-full h-11 pl-3 pr-11 rtl:pl-11 rtl:pr-3 rounded-lg bg-background border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary disabled:opacity-50 transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowConfirmPassword((v) => !v)}
                   disabled={isPending}
                   aria-label={showConfirmPassword ? t("hidePassword") : t("showPassword")}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors disabled:opacity-50"
+                  className="absolute right-2 rtl:right-auto rtl:left-2 top-1/2 -translate-y-1/2 flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground hover:text-foreground hover:bg-accent/60 transition-colors disabled:opacity-50"
                 >
                   {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -264,9 +264,9 @@ export default function RegisterPage() {
             <p className="text-xs text-muted-foreground">{t("termsNote")}</p>
 
             {generalError && (
-              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-destructive/5 border border-destructive/20">
+              <div className="flex items-start gap-2.5 p-3 rounded-lg bg-destructive/10 border border-destructive/20">
                 <AlertCircle className="w-4 h-4 text-destructive shrink-0 mt-0.5" />
-                <p className="text-sm text-destructive">{generalError}</p>
+                <p className="text-sm text-destructive font-medium">{generalError}</p>
               </div>
             )}
 
