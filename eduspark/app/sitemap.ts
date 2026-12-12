@@ -13,7 +13,7 @@ const BASE_URL =
     : "http://localhost:3000");
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  // Static routes — always present, never depend on DB
+  // 1️⃣ Static routes — always present, no DB needed
   const staticPaths = ["", "/courses", "/marketplace", "/about", "/privacy", "/terms"];
   const staticRoutes: MetadataRoute.Sitemap = routing.locales.flatMap((locale) =>
     staticPaths.map((path) => ({
@@ -24,7 +24,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   );
 
-  // Dynamic routes — wrap in try/catch so CI/Docker builds without DB don't fail.
+  // 2️⃣ Dynamic routes — try DB, fall back to static-only if unavailable
+  //    (happens in Docker CI without DATABASE_URL; safe for Vercel production)
   try {
     const [courses, services] = await Promise.all([
       db.course.findMany({
@@ -59,9 +60,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [...staticRoutes, ...courseRoutes, ...serviceRoutes];
   } catch (error) {
-    // DB unavailable (e.g., Docker CI without DATABASE_URL) — return static only.
-    // Runtime will regenerate with full data thanks to `revalidate`.
-    console.warn("[sitemap] DB unavailable, returning static routes only.");
+    // DB unavailable at build time (Docker CI, preview environments).
+    // Vercel production will regenerate with full data after the first hour.
+    console.warn(
+      "[sitemap] Database unreachable, returning static routes only. " +
+        "Dynamic routes will appear once DATABASE_URL is available."
+    );
     return staticRoutes;
   }
 }
