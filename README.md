@@ -8,9 +8,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org)
 [![Prisma](https://img.shields.io/badge/Prisma-7.10-2D3748?logo=prisma)](https://www.prisma.io)
 [![next-intl](https://img.shields.io/badge/next--intl-4.x-emerald)](https://next-intl.dev)
-[![Tests](https://img.shields.io/badge/tests-207%20passed-brightgreen)](./eduspark/tests)
+[![Tests](https://img.shields.io/badge/tests-226%20passed%20%C2%B7%207%20skipped-brightgreen)](./eduspark/tests)
 [![Build](https://img.shields.io/badge/build-70%2F70%20pages-brightgreen)](./eduspark)
-[![Accessibility](https://img.shields.io/badge/A11y-100%2F100-brightgreen)](./eduspark)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 **A gated learning + freelance marketplace where proven learners become verified creators.**
@@ -26,7 +25,7 @@
 EduSpark is a **full-stack educational platform** that solves the trust problem in freelance marketplaces:
 
 - **Learn** — Take expert-led courses and earn verifiable certificates
-- **Certify** — Pass a proctored quiz (>=70%) to unlock a unique credential ID
+- **Certify** — Pass the certification quiz (80%+) of an approved course to unlock a unique credential ID
 - **Sell** — Certified learners become verified creators who offer services
 - **Bilingual** — Complete AR/EN support with automatic RTL and Light/Dark themes
 
@@ -100,7 +99,7 @@ EduSpark uses a modern monorepo architecture:
 
 - **Light / Dark / System** themes
 - **Cairo** font for Arabic, **Inter** for English
-- **Accessibility 100/100** (Lighthouse) — WCAG AA compliant
+- **Accessibility** — WCAG AA–oriented: colour contrast, keyboard navigation and ARIA labels (no automated audit report is stored in the repository)
 - **Onboarding Tour** (driver.js)
 - **Loading Skeletons** on all data pages
 - **Confetti celebration** on quiz pass
@@ -132,7 +131,7 @@ EduSpark uses a modern monorepo architecture:
 | **Styling** | Tailwind CSS v4 + CSS variables |
 | **Realtime** | Socket.IO 4 + Redis adapter |
 | **AI** | Google Gemini |
-| **Testing** | Vitest + 207 tests |
+| **Testing** | Vitest + 233 tests (226 passing, 7 skipped) |
 | **Validation** | Zod v4 |
 
 ---
@@ -166,11 +165,11 @@ cd .. && npm run dev
 
 ```bash
 cd eduspark
-npm test              # 207 tests
+npm test              # 233 tests (7 skipped: chat E2E needs a running chat server)
 ```
 
 **Testing philosophy:**
-- **Zero-regression policy** — every refactor keeps 207 tests green
+- **Zero-regression policy** — every refactor keeps the test suite green
 - **Business-logic tests** never modified during i18n/UI changes
 - **Concurrency tests** — deterministic errors, never SERVER_ERROR
 - **Security tests** — role escalation, JWT forging, rate-limit bypasses

@@ -70,6 +70,11 @@ jobs:
       - name: Run test suite
         run: cd eduspark && npx vitest run --reporter=verbose
 
+      - name: Build
+        run: cd eduspark && npm run build
+        env:
+          NODE_ENV: production
+
   # Proves the Dockerfile actually builds and blocks PRs if it doesn't.
   docker-build:
     runs-on: ubuntu-latest

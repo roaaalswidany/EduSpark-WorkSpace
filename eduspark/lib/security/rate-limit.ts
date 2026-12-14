@@ -118,6 +118,9 @@ export const RateLimits = {
   /** Course ratings: 10 per hour per user */
   COURSE_REVIEW: { key: "course-review", limit: 10, windowSec: 3600 },
 
+  /** Global search: 60 per minute per user (or per IP when anonymous) */
+  SEARCH: { key: "search", limit: 60, windowSec: 60 },
+
   /** Course thumbnails: 20 uploads per hour per user */
   THUMBNAIL_UPLOAD: { key: "thumbnail-upload", limit: 20, windowSec: 3600 },
 
