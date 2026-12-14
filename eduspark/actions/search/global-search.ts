@@ -4,6 +4,9 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
 import { CourseStatus, ServiceStatus } from "@prisma/client";
+import { headers } from "next/headers";
+import { checkRateLimit, RateLimits, getClientIdentifier } from "@/lib/security/rate-limit";
+import { getFreshUser } from "@/lib/security/fresh-user";
 
 export type SearchResultType = "course" | "service" | "user";
 
@@ -28,7 +31,16 @@ export async function globalSearchAction(query: string): Promise<SearchResponse>
   if (q.length < 2 || q.length > 100) return EMPTY;
 
   const session = await getServerSession(authOptions);
-  const isAdmin = session?.user?.role === "ADMIN";
+  // Public endpoint that runs ILIKE scans: rate-limit per user, or per IP when anonymous.
+  const limit = await checkRateLimit(
+    RateLimits.SEARCH,
+    getClientIdentifier(await headers(), session?.user?.id)
+  );
+  if (!limit.allowed) return EMPTY;
+
+  // The admin-only user search must not trust a stale JWT role: read it from the database.
+  const actor = session?.user?.id ? await getFreshUser(session.user.id) : null;
+  const isAdmin = !!actor?.isActive && actor.role === "ADMIN";
 
   try {
     const [courses, services, users] = await Promise.all([
