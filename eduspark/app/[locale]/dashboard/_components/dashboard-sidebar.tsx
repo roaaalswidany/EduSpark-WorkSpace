@@ -53,7 +53,7 @@ const SECTIONS: NavSection[] = [
       { labelKey: "dashboard", href: "/dashboard", icon: LayoutDashboard, exact: true },
       { labelKey: "careerPath", href: "/dashboard/career-path", icon: Target, roles: ["STUDENT", "CREATOR"] },
       { labelKey: "achievements", href: "/dashboard/achievements", icon: Trophy, roles: ["STUDENT", "CREATOR"] },
-      { labelKey: "messages", href: "/dashboard/chat", icon: MessageSquare },
+      { labelKey: "messages", href: "/dashboard/chat", icon: MessageSquare, roles: ["STUDENT", "CREATOR", "CLIENT"] },
       { labelKey: "notifications", href: "/dashboard/notifications", icon: Bell },
       { labelKey: "settings", href: "/dashboard/settings", icon: Settings },
     ],
