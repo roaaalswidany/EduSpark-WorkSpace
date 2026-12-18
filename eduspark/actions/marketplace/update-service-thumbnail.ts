@@ -66,12 +66,13 @@ export async function updateServiceThumbnailAction(
     });
     if (!service) return { success: false, error: "NOT_FOUND" };
 
-    const isOwner = service.creatorId === session.user.id;
-    const isAdmin = actor.role === Role.ADMIN;
-    if (!isOwner && !isAdmin) return { success: false, error: "FORBIDDEN" };
-
-    // What the reviewer is looking at must not change under their feet.
-    if (service.status === "PENDING_REVIEW" && !isAdmin) {
+    // Only the service creator can change the thumbnail.
+    // Service editable states: PAUSED (and ACTIVE — thumbnail is not a material change).
+    // PENDING_REVIEW and ARCHIVED are locked. Admin is a reviewer, not an editor.
+    if (service.creatorId !== session.user.id) {
+      return { success: false, error: "FORBIDDEN" };
+    }
+    if (service.status === "PENDING_REVIEW" || service.status === "ARCHIVED") {
       return { success: false, error: "SERVICE_LOCKED" };
     }
 

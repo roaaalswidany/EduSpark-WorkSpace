@@ -89,12 +89,14 @@ describe("editing an approved service", () => {
     expect(await statusOf(service.id)).toBe("ACTIVE");
   });
 
-  it("editing a PAUSED or already pending service never activates or re-queues it by itself", async () => {
+  it("a PAUSED service stays paused after edits; a PENDING_REVIEW service is locked (must withdraw first)", async () => {
     const paused = await setup("PAUSED");
     expect(await paused.edit({ title: "A completely different service title here" })).toMatchObject({ success: true, sentToReview: false });
     expect(await statusOf(paused.service.id)).toBe("PAUSED");
     const pending = await setup("PENDING_REVIEW");
-    expect(await pending.edit({ title: "Another different service title right here" })).toMatchObject({ success: true, sentToReview: false });
+    // Policy: a service under review is locked. The creator must withdraw
+    // (PENDING_REVIEW -> PAUSED) before editing, so the reviewer's view stays stable.
+    expect(await pending.edit({ title: "Another different service title right here" })).toMatchObject({ success: false, error: "CONFLICT" });
     expect(await statusOf(pending.service.id)).toBe("PENDING_REVIEW");
   });
 

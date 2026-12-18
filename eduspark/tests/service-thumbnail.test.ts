@@ -53,7 +53,7 @@ const asCreator = () => actAs({ id: creator.id, role: "CREATOR" });
 describe("updateServiceThumbnailAction (services use the same hardened pipeline as courses)", () => {
   it("stores a valid image under public/, with the DETECTED content type, and saves the public URL", async () => {
     asCreator();
-    // declared as JPEG but the bytes are PNG → the detected type wins
+    // declared as JPEG but the bytes are PNG â†’ the detected type wins
     const res = await updateServiceThumbnailAction(form(serviceId, bytes(PNG), "image/jpeg", "cover.jpg"));
     expect(res.success).toBe(true);
     const put = puts()[0];
@@ -91,12 +91,13 @@ describe("updateServiceThumbnailAction (services use the same hardened pipeline 
     expect(puts()).toHaveLength(0);
   });
 
-  it("is frozen while the service is under review for the owner, but an admin may still change it", async () => {
+  it("is frozen while the service is under review for everyone (owner and admin)", async () => {
     await db.service.update({ where: { id: serviceId }, data: { status: "PENDING_REVIEW" } });
     asCreator();
     expect(await updateServiceThumbnailAction(form(serviceId, bytes(JPEG), "image/jpeg", "a.jpg"))).toMatchObject({ success: false, error: "SERVICE_LOCKED" });
+    // Policy: admin is a reviewer, not an editor. They never bypass the owner check.
     const admin = await createUser("ADMIN"); actAs({ id: admin.id, role: "ADMIN" });
-    expect((await updateServiceThumbnailAction(form(serviceId, bytes(WEBP), "image/webp", "a.webp"))).success).toBe(true);
+    expect(await updateServiceThumbnailAction(form(serviceId, bytes(WEBP), "image/webp", "a.webp"))).toMatchObject({ success: false, error: "FORBIDDEN" });
   });
 
   it("deletes the previous image after a successful replacement (best-effort cleanup)", async () => {
