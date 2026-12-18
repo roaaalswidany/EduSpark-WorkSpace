@@ -37,6 +37,7 @@ export type UpdateStepResult =
         | "FORBIDDEN"
         | "INVALID_INPUT"
         | "INVALID_TRANSITION"
+        | "PREVIOUS_STEP_INCOMPLETE"
         | "CONCURRENT_UPDATE"
         | "SERVER_ERROR";
     };
@@ -61,6 +62,7 @@ export async function updateStepStatusAction(
         select: {
           id: true,
           status: true,
+          order: true,
           path: { select: { userId: true, id: true } },
         },
       });
@@ -81,6 +83,21 @@ export async function updateStepStatusAction(
       const allowed = VALID_TRANSITIONS[step.status] ?? [];
       if (!allowed.includes(status)) {
         throw new Error("INVALID_TRANSITION");
+      }
+
+      // ── Prerequisite gate (Sequential Learning Path) ────────────────
+      // A step can only START (PENDING → IN_PROGRESS) when the previous step
+      // (highest lower order) is COMPLETED. IN_PROGRESS → COMPLETED is always
+      // allowed (the gate already passed when the step started).
+      if (step.status === "PENDING" && status === "IN_PROGRESS") {
+        const prevStep = await tx.careerPathStep.findFirst({
+          where: { pathId: step.path.id, order: { lt: step.order } },
+          orderBy: { order: "desc" },
+          select: { status: true },
+        });
+        if (prevStep && prevStep.status !== "COMPLETED") {
+          throw new Error("PREVIOUS_STEP_INCOMPLETE");
+        }
       }
 
       // Compare-and-set: only ONE concurrent request wins
@@ -144,6 +161,8 @@ export async function updateStepStatusAction(
         return { success: false, error: "FORBIDDEN" };
       if (error.message === "INVALID_TRANSITION")
         return { success: false, error: "INVALID_TRANSITION" };
+      if (error.message === "PREVIOUS_STEP_INCOMPLETE")
+        return { success: false, error: "PREVIOUS_STEP_INCOMPLETE" };
       if (error.message === "CONCURRENT_UPDATE")
         return { success: false, error: "CONCURRENT_UPDATE" };
     }

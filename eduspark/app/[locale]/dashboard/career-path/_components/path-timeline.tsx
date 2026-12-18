@@ -12,6 +12,7 @@ import {
   Play,
   BookOpen,
   Sparkles,
+  Lock,
 } from "lucide-react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -58,7 +59,11 @@ export function PathTimeline({ steps }: PathTimelineProps) {
       setPendingStepId(null);
 
       if (!result.success) {
-        toast.error(t("updateFailed"), { id: toastId });
+        const msg =
+          result.error === "PREVIOUS_STEP_INCOMPLETE"
+            ? t("previousStepIncomplete")
+            : t("updateFailed");
+        toast.error(msg, { id: toastId });
         return;
       }
 
@@ -82,6 +87,12 @@ export function PathTimeline({ steps }: PathTimelineProps) {
           const isPending = pendingStepId === step.id;
           const isCompleted = step.status === "COMPLETED";
           const isInProgress = step.status === "IN_PROGRESS";
+          // Sequential Learning Path: a step is blocked when the previous
+          // step (steps array is sorted by order asc, from the server page)
+          // is not yet COMPLETED.
+          const prevStep = idx > 0 ? steps[idx - 1] : null;
+          const isBlocked =
+            prevStep !== null && prevStep.status !== "COMPLETED";
 
           return (
             <div key={step.id} className="relative flex gap-4">
@@ -179,15 +190,22 @@ export function PathTimeline({ steps }: PathTimelineProps) {
                 {/* Actions */}
                 <div className="flex items-center gap-2">
                   {!isCompleted && !isInProgress && (
-                    <button
-                      type="button"
-                      onClick={() => handleStatusChange(step, "IN_PROGRESS")}
-                      disabled={isPending}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold transition-all active:scale-95 disabled:opacity-50"
-                    >
-                      <Play className="w-3 h-3 fill-current" />
-                      {t("startBtn")}
-                    </button>
+                    isBlocked ? (
+                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent border border-border text-muted-foreground text-xs font-semibold">
+                        <Lock className="w-3 h-3" />
+                        {t("lockedBtn")}
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleStatusChange(step, "IN_PROGRESS")}
+                        disabled={isPending}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold transition-all active:scale-95 disabled:opacity-50"
+                      >
+                        <Play className="w-3 h-3 fill-current" />
+                        {t("startBtn")}
+                      </button>
+                    )
                   )}
                   {isInProgress && (
                     <button
@@ -206,6 +224,11 @@ export function PathTimeline({ steps }: PathTimelineProps) {
                     </span>
                   )}
                 </div>
+                {isBlocked && prevStep && !isCompleted && !isInProgress && (
+                  <p className="text-[10px] text-muted-foreground italic mt-2">
+                    {t("lockedHint")}: {prevStep.title}
+                  </p>
+                )}
               </div>
             </div>
           );

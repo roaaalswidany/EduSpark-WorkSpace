@@ -165,3 +165,98 @@ describe("career path step status — integrity", () => {
     if (!r.success) expect(r.error).toBe("FORBIDDEN");
   });
 });
+
+// ──────────────────────────────────────────────────────────────────────────
+// Prerequisite gating (Sequential Learning Path)
+// ──────────────────────────────────────────────────────────────────────────
+
+describe("career path prerequisite gating (Sequential Learning)", () => {
+  /**
+   * Creates a path with N steps in ascending `order`, all PENDING.
+   * Sets a fresh session for the created user.
+   */
+  async function createMultiStepPath(orders: number[]) {
+    const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const user = await db.user.create({
+      data: {
+        email: `cp-prereq-${stamp}@test.local`,
+        name: "CP Prereq User",
+        role: "STUDENT",
+        isActive: true,
+        emailVerified: new Date(),
+        password: "hashed-irrelevant",
+      },
+    });
+    const path = await db.careerPath.create({
+      data: {
+        userId: user.id,
+        goal: "Sequential Learning Path",
+        level: "BEGINNER",
+        estimatedWeeks: 12,
+        status: "ACTIVE",
+        steps: {
+          create: orders.map((order) => ({
+            title: `Step ${order}`,
+            description: `Description ${order}`,
+            estimatedWeeks: 2,
+            skills: [`skill-${order}`],
+            order,
+            status: "PENDING" as const,
+          })),
+        },
+      },
+      include: { steps: { orderBy: { order: "asc" } } },
+    });
+    vi.mocked(getServerSession).mockResolvedValue({
+      user: { id: user.id, email: "prereq@test.local", role: "STUDENT" },
+    } as never);
+    return { userId: user.id, pathId: path.id, steps: path.steps };
+  }
+
+  it("first step (lowest order) has no prerequisite — it can start immediately", async () => {
+    const { steps } = await createMultiStepPath([1, 2]);
+    const step1 = steps[0];
+    const r = await updateStepStatusAction({ stepId: step1.id, status: "IN_PROGRESS" });
+    expect(r.success).toBe(true);
+  });
+
+  it("step 2 cannot start while step 1 is PENDING", async () => {
+    const { steps } = await createMultiStepPath([1, 2]);
+    const step2 = steps[1];
+    const r = await updateStepStatusAction({ stepId: step2.id, status: "IN_PROGRESS" });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error).toBe("PREVIOUS_STEP_INCOMPLETE");
+    // status must not change
+    const final = await db.careerPathStep.findUnique({ where: { id: step2.id } });
+    expect(final?.status).toBe("PENDING");
+  });
+
+  it("step 2 allowed after step 1 is COMPLETED", async () => {
+    const { steps } = await createMultiStepPath([1, 2]);
+    const step1 = steps[0];
+    const step2 = steps[1];
+
+    // Complete step 1
+    expect((await updateStepStatusAction({ stepId: step1.id, status: "IN_PROGRESS" })).success).toBe(true);
+    expect((await updateStepStatusAction({ stepId: step1.id, status: "COMPLETED" })).success).toBe(true);
+
+    // Now step 2 can start
+    const r = await updateStepStatusAction({ stepId: step2.id, status: "IN_PROGRESS" });
+    expect(r.success).toBe(true);
+  });
+
+  it("step 3 blocked when step 2 is PENDING (even if step 1 is COMPLETED)", async () => {
+    const { steps } = await createMultiStepPath([1, 2, 3]);
+    const step1 = steps[0];
+    const step3 = steps[2];
+
+    // Complete step 1 only
+    await updateStepStatusAction({ stepId: step1.id, status: "IN_PROGRESS" });
+    await updateStepStatusAction({ stepId: step1.id, status: "COMPLETED" });
+
+    // Step 3 is blocked — step 2 is still PENDING
+    const r = await updateStepStatusAction({ stepId: step3.id, status: "IN_PROGRESS" });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error).toBe("PREVIOUS_STEP_INCOMPLETE");
+  });
+});

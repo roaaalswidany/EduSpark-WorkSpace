@@ -81,6 +81,11 @@ export const dictionaries = {
     markCompleteBtn: "Mark Complete",
     completedLabel: "Completed",
     weeksShort: "w",
+
+    // Prerequisite gating (Sequential Learning)
+    lockedBtn: "Locked",
+    lockedHint: "Finish previous step first",
+    previousStepIncomplete: "Complete the previous step first.",
   },
   ar: {
     // Settings
@@ -164,6 +169,11 @@ export const dictionaries = {
     markCompleteBtn: "تحديد كمكتمل",
     completedLabel: "مكتمل",
     weeksShort: "أسبوع",
+
+    // Prerequisite gating (Sequential Learning)
+    lockedBtn: "مقفل",
+    lockedHint: "أكمل الخطوة السابقة أولاً",
+    previousStepIncomplete: "أكمل الخطوة السابقة أولاً.",
   },
 };
 
