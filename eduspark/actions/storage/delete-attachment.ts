@@ -33,7 +33,7 @@ export async function deleteAttachmentAction(
         lesson: {
           select: {
             section: {
-              select: { courseId: true, course: { select: { creatorId: true } } },
+              select: { courseId: true, course: { select: { creatorId: true, status: true } } },
             },
           },
         },
@@ -45,23 +45,30 @@ export async function deleteAttachmentAction(
 
     if (!att) return { success: false, error: "NOT_FOUND" };
 
-    const isUploader = att.uploadedById === session.user.id;
-    const isCourseOwner =
-      att.lesson?.section.course.creatorId === session.user.id;
-    const isAdmin = user.role === Role.ADMIN;
-
-    if (!isUploader && !isCourseOwner && !isAdmin) {
-      return { success: false, error: "FORBIDDEN" };
-    }
-
-    // Audit guard: completed/cancelled project attachments are immutable
-    // (except for admins, who may need to remove content for legal reasons).
-    const projectStatus = att.milestone?.project.status;
-    if (
-      !isAdmin &&
-      (projectStatus === "COMPLETED" || projectStatus === "CANCELLED")
-    ) {
-      return { success: false, error: "FORBIDDEN" };
+    if (att.lesson) {
+      // Lesson attachment: creator only, and only while the course is a draft.
+      // Admin is a reviewer, not an editor.
+      const course = att.lesson.section.course;
+      if (course.creatorId !== session.user.id) {
+        return { success: false, error: "FORBIDDEN" };
+      }
+      if (course.status !== "DRAFT") {
+        return { success: false, error: "COURSE_LOCKED" };
+      }
+    } else {
+      // Milestone / chat attachment: uploader or admin.
+      const isUploader = att.uploadedById === session.user.id;
+      const isAdmin = user.role === Role.ADMIN;
+      if (!isUploader && !isAdmin) {
+        return { success: false, error: "FORBIDDEN" };
+      }
+      const projectStatus = att.milestone?.project.status;
+      if (
+        !isAdmin &&
+        (projectStatus === "COMPLETED" || projectStatus === "CANCELLED")
+      ) {
+        return { success: false, error: "FORBIDDEN" };
+      }
     }
 
     // Delete from S3 first. If it fails, keep the DB record so the object

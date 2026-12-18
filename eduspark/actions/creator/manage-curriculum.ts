@@ -8,7 +8,7 @@ import { db } from "@/lib/db";
 import { Role } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 
-// ─── Helper: Check Creator ──────────────────────────────────────
+// â”€â”€â”€ Helper: Check Creator â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 async function requireCreator(): Promise<{
   id: string;
   role: Role;
@@ -31,11 +31,11 @@ async function requireCourseOwner(courseId: string, userId: string) {
   if (!course) throw new Error("NOT_FOUND");
   if (course.creatorId !== userId) throw new Error("FORBIDDEN");
   // What the reviewer is looking at must not change under their feet.
-  if (course.status === "PENDING_REVIEW") throw new Error("COURSE_LOCKED");
+  if (course.status !== "DRAFT") throw new Error("COURSE_LOCKED");
   return course;
 }
 
-// ─── Sections ──────────────────────────────────────────────────
+// â”€â”€â”€ Sections â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const SectionInput = z.object({
   courseId: z.string().cuid(),
@@ -87,7 +87,7 @@ export async function updateSectionAction(
     });
     if (!existing) return { success: false, error: "NOT_FOUND" };
     if (existing.course.creatorId !== user.id) return { success: false, error: "FORBIDDEN" };
-    if (existing.course.status === "PENDING_REVIEW") return { success: false, error: "COURSE_LOCKED" };
+    if (existing.course.status !== "DRAFT") return { success: false, error: "COURSE_LOCKED" };
 
     await db.section.update({
       where: { id: sectionId },
@@ -115,7 +115,7 @@ export async function deleteSectionAction(sectionId: string): Promise<{ success:
     });
     if (!existing) return { success: false, error: "NOT_FOUND" };
     if (existing.course.creatorId !== user.id) return { success: false, error: "FORBIDDEN" };
-    if (existing.course.status === "PENDING_REVIEW") return { success: false, error: "COURSE_LOCKED" };
+    if (existing.course.status !== "DRAFT") return { success: false, error: "COURSE_LOCKED" };
 
     await db.section.delete({ where: { id: sectionId } });
 
@@ -127,7 +127,7 @@ export async function deleteSectionAction(sectionId: string): Promise<{ success:
   }
 }
 
-// ─── Lessons ───────────────────────────────────────────────────
+// â”€â”€â”€ Lessons â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const LessonInput = z.object({
   sectionId: z.string().cuid(),
@@ -155,7 +155,7 @@ export async function createLessonAction(
     });
     if (!section) return { success: false, error: "NOT_FOUND" };
     if (section.course.creatorId !== user.id) return { success: false, error: "FORBIDDEN" };
-    if (section.course.status === "PENDING_REVIEW") return { success: false, error: "COURSE_LOCKED" };
+    if (section.course.status !== "DRAFT") return { success: false, error: "COURSE_LOCKED" };
 
     const count = await db.lesson.count({ where: { sectionId: data.sectionId } });
     const lesson = await db.lesson.create({
@@ -199,7 +199,7 @@ export async function updateLessonAction(
     });
     if (!existing) return { success: false, error: "NOT_FOUND" };
     if (existing.section.course.creatorId !== user.id) return { success: false, error: "FORBIDDEN" };
-    if (existing.section.course.status === "PENDING_REVIEW") return { success: false, error: "COURSE_LOCKED" };
+    if (existing.section.course.status !== "DRAFT") return { success: false, error: "COURSE_LOCKED" };
 
     await db.lesson.update({
       where: { id: lessonId },
@@ -233,7 +233,7 @@ export async function deleteLessonAction(lessonId: string): Promise<{ success: b
     });
     if (!existing) return { success: false, error: "NOT_FOUND" };
     if (existing.section.course.creatorId !== user.id) return { success: false, error: "FORBIDDEN" };
-    if (existing.section.course.status === "PENDING_REVIEW") return { success: false, error: "COURSE_LOCKED" };
+    if (existing.section.course.status !== "DRAFT") return { success: false, error: "COURSE_LOCKED" };
 
     await db.lesson.delete({ where: { id: lessonId } });
 

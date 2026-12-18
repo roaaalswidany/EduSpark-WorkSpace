@@ -41,8 +41,7 @@ export default async function QuizPage({
     redirect("/unauthorized");
   }
 
-  const isAdmin = session.user.role === "ADMIN";
-  const canEdit = isAdmin || course.status === "DRAFT";
+  const canEdit = course.status === "DRAFT";
   const isLocked = !canEdit;
 
   return (

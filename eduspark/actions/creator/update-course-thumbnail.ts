@@ -68,12 +68,12 @@ export async function updateCourseThumbnailAction(
     });
     if (!course) return { success: false, error: "NOT_FOUND" };
 
-    const isOwner = course.creatorId === session.user.id;
-    const isAdmin = actor.role === Role.ADMIN;
-    if (!isOwner && !isAdmin) return { success: false, error: "FORBIDDEN" };
-
-    // What the reviewer is looking at must not change under their feet.
-    if (course.status === "PENDING_REVIEW" && !isAdmin) {
+    // Only the course creator can change the thumbnail, and only while draft.
+    // Admin is a reviewer, not an editor.
+    if (course.creatorId !== session.user.id) {
+      return { success: false, error: "FORBIDDEN" };
+    }
+    if (course.status !== "DRAFT") {
       return { success: false, error: "COURSE_LOCKED" };
     }
 

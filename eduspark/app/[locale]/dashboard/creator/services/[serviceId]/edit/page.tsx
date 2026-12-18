@@ -17,7 +17,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "serviceForm.editPage" });
-  return { title: `${t("metadataTitle")} — EduSpark` };
+  return { title: `${t("metadataTitle")} أ¢â‚¬â€‌ EduSpark` };
 }
 
 export default async function EditServicePage({ params }: PageProps) {
@@ -52,6 +52,7 @@ export default async function EditServicePage({ params }: PageProps) {
         portfolioLinks: true,
         creatorId: true,
         categoryId: true,
+        status: true,
       },
     }),
     db.certificate.findMany({
@@ -69,6 +70,10 @@ export default async function EditServicePage({ params }: PageProps) {
 
   if (!service) notFound();
   if (service.creatorId !== userId) notFound();
+  // Locked services (under review or archived) cannot be edited.
+  if (service.status === "PENDING_REVIEW" || service.status === "ARCHIVED") {
+    redirect(`/${locale}/dashboard/creator/services`);
+  }
 
   const certifiedCourses: CertifiedCourseOption[] = certificates.map((c) => ({
     courseId: c.course.id,

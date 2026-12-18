@@ -18,7 +18,7 @@ import {
   ALLOWED_MIME_TYPES,
 } from "@/lib/s3-client";
 
-// ─── Schema ──────────────────────────────────────────────────────
+// أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬ Schema أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
 
 const RequestUploadSchema = z.object({
   fileName: z.string().min(1, "File name is required.").max(255),
@@ -51,18 +51,19 @@ export type RequestUploadResult =
         | "INVALID_INPUT"
         | "FORBIDDEN"
         | "CONTEXT_NOT_FOUND"
+        | "COURSE_LOCKED"
         | "RATE_LIMITED"
         | "SERVER_ERROR";
       fieldErrors?: Partial<Record<keyof RequestUploadInput, string[]>>;
     };
 
-// ─── Helpers ─────────────────────────────────────────────────────
+// أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬ Helpers أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
 
 function sanitizeFileName(name: string): string {
   return name.replace(/[^a-zA-Z0-9.\-_]/g, "_").slice(-100);
 }
 
-// ─── Action ──────────────────────────────────────────────────────
+// أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬ Action أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬أ¢â€‌â‚¬
 
 export async function requestUploadAction(
   rawInput: RequestUploadInput
@@ -91,7 +92,7 @@ export async function requestUploadAction(
 
     const { fileName, mimeType, fileSizeBytes, context, contextId } = parsed.data;
 
-    // ── Authorization: check the user can upload to this context ──
+    // أ¢â€‌â‚¬أ¢â€‌â‚¬ Authorization: check the user can upload to this context أ¢â€‌â‚¬أ¢â€‌â‚¬
     if (context === "MILESTONE") {
       const milestone = await db.milestone.findUnique({
         where: { id: contextId },
@@ -124,24 +125,25 @@ export async function requestUploadAction(
 
       if (!participant) return { success: false, error: "FORBIDDEN" };
     } else if (context === "LESSON") {
-      // Only the course creator (or admin) can attach materials to a lesson.
+      // Only the course creator can attach materials, and only while draft.
+      // Admin is a reviewer, not an editor.
       const lesson = await db.lesson.findUnique({
         where: { id: contextId },
         select: {
           section: {
-            select: { course: { select: { creatorId: true } } },
+            select: { course: { select: { creatorId: true, status: true } } },
           },
         },
       });
 
       if (!lesson) return { success: false, error: "CONTEXT_NOT_FOUND" };
 
-      const isOwner = lesson.section.course.creatorId === userId;
-      const isAdmin = actor.role === Role.ADMIN;
-      if (!isOwner && !isAdmin) return { success: false, error: "FORBIDDEN" };
+      const course = lesson.section.course;
+      if (course.creatorId !== userId) return { success: false, error: "FORBIDDEN" };
+      if (course.status !== "DRAFT") return { success: false, error: "COURSE_LOCKED" };
     }
 
-    // ── Unique, hierarchical storage key ──
+    // أ¢â€‌â‚¬أ¢â€‌â‚¬ Unique, hierarchical storage key أ¢â€‌â‚¬أ¢â€‌â‚¬
     const storageKey = `${context.toLowerCase()}/${contextId}/${randomUUID()}-${sanitizeFileName(fileName)}`;
 
     const command = new PutObjectCommand({

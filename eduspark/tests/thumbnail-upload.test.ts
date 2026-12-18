@@ -43,10 +43,13 @@ beforeEach(async () => {
   vi.mocked(s3Client.send).mockClear();
   creator = await createUser("CREATOR");
   courseId = (await createCourseWithQuiz({ creatorId: creator.id })).id;
+  // Base state: the course is DRAFT (the only editable state for the owner).
+  // Tests that need a locked state (PENDING_REVIEW) will override it explicitly.
+  await db.course.update({ where: { id: courseId }, data: { status: "DRAFT" } });
 });
 const asCreator = () => actAs({ id: creator.id, role: "CREATOR" });
 
-describe("sniffImage — trusts the bytes, not the browser", () => {
+describe("sniffImage أ¢â‚¬â€‌ trusts the bytes, not the browser", () => {
   it("recognises PNG, JPEG and WebP", () => {
     expect(sniffImage(bytes(PNG))).toEqual({ mime: "image/png", ext: "png" });
     expect(sniffImage(bytes(JPEG))).toEqual({ mime: "image/jpeg", ext: "jpg" });
@@ -58,7 +61,7 @@ describe("sniffImage — trusts the bytes, not the browser", () => {
       text("<!doctype html><script>alert(1)</script>"),
       text("GIF89a......"),
       text("%PDF-1.7 fake"),
-      bytes([0x52, 0x49, 0x46, 0x46, 1, 2, 3, 4, 0x41, 0x56, 0x49, 0x20, 0, 0]), // RIFF…AVI
+      bytes([0x52, 0x49, 0x46, 0x46, 1, 2, 3, 4, 0x41, 0x56, 0x49, 0x20, 0, 0]), // RIFFأ¢â‚¬آ¦AVI
       bytes([0x89, 0x50]),
     ]) {
       expect(sniffImage(bad)).toBeNull();
@@ -79,7 +82,7 @@ describe("public URL helpers", () => {
 describe("updateCourseThumbnailAction", () => {
   it("stores a valid image under public/, with the DETECTED content type, and saves the public URL", async () => {
     asCreator();
-    // declared as JPEG but the bytes are PNG → the detected type wins
+    // declared as JPEG but the bytes are PNG أ¢â€ â€™ the detected type wins
     const res = await updateCourseThumbnailAction(form(courseId, bytes(PNG), "image/jpeg", "cover.jpg"));
     expect(res.success).toBe(true);
     const put = puts()[0];
@@ -117,12 +120,13 @@ describe("updateCourseThumbnailAction", () => {
     expect(puts()).toHaveLength(0);
   });
 
-  it("is frozen while the course is under review for the owner, but an admin may still change it", async () => {
+  it("is frozen while the course is under review for everyone (owner and admin)", async () => {
     await db.course.update({ where: { id: courseId }, data: { status: "PENDING_REVIEW" } });
     asCreator();
     expect(await updateCourseThumbnailAction(form(courseId, bytes(JPEG), "image/jpeg", "a.jpg"))).toMatchObject({ success: false, error: "COURSE_LOCKED" });
+    // Policy: admin is a reviewer, not an editor. They never bypass the owner check.
     const admin = await createUser("ADMIN"); actAs({ id: admin.id, role: "ADMIN" });
-    expect((await updateCourseThumbnailAction(form(courseId, bytes(WEBP), "image/webp", "a.webp"))).success).toBe(true);
+    expect(await updateCourseThumbnailAction(form(courseId, bytes(WEBP), "image/webp", "a.webp"))).toMatchObject({ success: false, error: "FORBIDDEN" });
   });
 
   it("deletes the previous image after a successful replacement (best-effort cleanup)", async () => {

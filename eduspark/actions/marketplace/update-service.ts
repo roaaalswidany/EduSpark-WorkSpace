@@ -19,13 +19,13 @@ import { RateLimits } from "@/lib/security/rate-limit";
 import { notifyAdmins } from "@/lib/notifications/notify-admins";
 import { auditLog, AuditActions } from "@/lib/security/audit";
 
-// ─── Schema ───────────────────────────────────────────────────────
+// â”€â”€â”€ Schema â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 const UpdateServiceSchema = CreateServiceSchema.extend({
   serviceId: z.string().cuid("Invalid service ID."),
 });
 
-// ─── Result Types ─────────────────────────────────────────────────
+// â”€â”€â”€ Result Types â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export type UpdateServiceResult =
   | { success: true; serviceId: string; slug: string; sentToReview: boolean }
@@ -44,7 +44,7 @@ export type UpdateServiceResult =
       fieldErrors?: Partial<Record<keyof CreateServiceInput, string[]>>;
     };
 
-// ─── Action ───────────────────────────────────────────────────────
+// â”€â”€â”€ Action â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 export async function updateServiceAction(
   rawInput: CreateServiceInput & { serviceId: string }
@@ -112,6 +112,11 @@ export async function updateServiceAction(
       return { success: false, error: "FORBIDDEN" };
     }
 
+    // A service under review must not change under the reviewer's feet.
+    if (existing.status === "PENDING_REVIEW" || existing.status === "ARCHIVED") {
+      return { success: false, error: "CONFLICT" };
+    }
+
     // 4. Certificate ownership gate
     // Admins bypass certificate requirement and keep their chosen category.
     if (role !== Role.ADMIN) {
@@ -127,7 +132,7 @@ export async function updateServiceAction(
 
       if (!certificate) return { success: false, error: "NO_CERTIFICATE" };
 
-      // 🔒 Lock the category to the certificate's course category.
+      // ًں”’ Lock the category to the certificate's course category.
       if (certificate.course.categoryId) {
         effectiveCategoryId = certificate.course.categoryId;
       } else {
@@ -135,7 +140,7 @@ export async function updateServiceAction(
       }
     }
 
-    // 4.5. Security scan — only NEW links (unchanged links were already scanned).
+    // 4.5. Security scan â€” only NEW links (unchanged links were already scanned).
     // Fail-open on errors/timeouts (see create-service.ts for rationale).
     const newLinks = portfolioLinks.filter(
       (l) => l && !existing.portfolioLinks.includes(l)
