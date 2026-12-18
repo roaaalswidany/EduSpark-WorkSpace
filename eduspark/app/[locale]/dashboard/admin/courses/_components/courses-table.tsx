@@ -492,9 +492,9 @@ export function CoursesTable({
               return (
                 <div
                   key={c.id}
-                  className="relative grid grid-cols-1 lg:grid-cols-[2.5fr_1.5fr_1fr_0.7fr_auto] gap-3 lg:gap-4 px-5 py-4 lg:items-center hover:bg-accent/40 transition-colors"
+                  className="relative grid grid-cols-1 lg:grid-cols-[2.5fr_1.5fr_1fr_0.7fr_auto] gap-4 px-5 py-4 lg:items-center hover:bg-accent/40 transition-colors"
                 >
-                  <div className="flex items-center gap-3 min-w-0 pr-12 lg:pr-0">
+                  <div className="flex items-center gap-3 min-w-0 pe-12 lg:pe-0">
                     <CourseThumb title={c.title} thumbnail={c.thumbnail} />
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-foreground truncate">
@@ -507,8 +507,8 @@ export function CoursesTable({
                       </p>
                     </div>
                   </div>
-                  <div className="flex lg:block">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
+                  <div className="flex lg:block items-center gap-2">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground ms-2 self-center shrink-0">
                       {t("mobileLabels.creator")}
                     </span>
                     <Link
@@ -518,8 +518,8 @@ export function CoursesTable({
                       {c.creator.name}
                     </Link>
                   </div>
-                  <div className="flex lg:block gap-3 text-xs text-muted-foreground">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
+                  <div className="flex lg:block items-center gap-2 text-xs text-muted-foreground">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground ms-2 self-center shrink-0">
                       {t("mobileLabels.stats")}
                     </span>
                     <span className="inline-flex items-center gap-1">
@@ -531,8 +531,8 @@ export function CoursesTable({
                       {c._count.sections}
                     </span>
                   </div>
-                  <div className="flex lg:block">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
+                  <div className="flex lg:block items-center gap-2">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground ms-2 self-center shrink-0">
                       {t("mobileLabels.status")}
                     </span>
                     <span

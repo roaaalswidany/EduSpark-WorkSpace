@@ -3,8 +3,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { Menu, X, LogOut } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { signOut } from "next-auth/react";
 import { cn } from "@/lib/utils";
 import type { Role } from "@prisma/client";
@@ -50,6 +51,8 @@ export function DashboardShell({
 }: DashboardShellProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
+  const tTitle = useTranslations("dashboard.pageTitles");
+  const tSidebar = useTranslations("sidebar");
 
   const handleNavigate = () => setSidebarOpen(false);
 
@@ -107,7 +110,7 @@ export function DashboardShell({
               </button>
 
               <h1 className="flex-1 min-w-0 text-sm font-semibold text-foreground truncate">
-                {getPageTitle(pathname)}
+                {tTitle(getPageTitleKey(pathname))}
               </h1>
 
               <div className="flex items-center gap-2 shrink-0">
@@ -119,7 +122,7 @@ export function DashboardShell({
                   className="hidden sm:flex items-center gap-2 px-3 h-9 rounded-lg text-xs font-semibold text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all"
                 >
                   <LogOut className="w-3.5 h-3.5" />
-                  Sign out
+                  {tSidebar("signOut")}
                 </button>
               </div>
             </header>
@@ -135,27 +138,27 @@ export function DashboardShell({
   );
 }
 
-function getPageTitle(pathname: string): string {
-  if (pathname === "/dashboard") return "Dashboard";
-  if (pathname.startsWith("/dashboard/chat")) return "Messages";
-  if (pathname === "/dashboard/profile") return "Profile";
-  if (pathname === "/dashboard/notifications") return "Notifications";
-  if (pathname.startsWith("/dashboard/student/courses/")) return "Course";
-  if (pathname === "/dashboard/student/courses") return "My Courses";
-  if (pathname === "/dashboard/student/certificates") return "Certificates";
-  if (pathname === "/dashboard/creator/services/new") return "New Service";
-  if (pathname.includes("/edit")) return "Edit Service";
-  if (pathname === "/dashboard/creator/services") return "My Services";
-  if (pathname === "/dashboard/creator/orders") return "Incoming Orders";
-  if (pathname === "/dashboard/orders") return "My Orders";
-  if (pathname === "/dashboard/projects") return "Projects";
-  if (pathname.startsWith("/dashboard/projects/")) return "Project";
-  if (pathname === "/dashboard/admin") return "Admin Panel";
+function getPageTitleKey(pathname: string): string {
+  if (pathname === "/dashboard") return "dashboard";
+  if (pathname.startsWith("/dashboard/chat")) return "messages";
+  if (pathname === "/dashboard/profile") return "profile";
+  if (pathname === "/dashboard/notifications") return "notifications";
+  if (pathname.startsWith("/dashboard/student/courses/")) return "course";
+  if (pathname === "/dashboard/student/courses") return "myCourses";
+  if (pathname === "/dashboard/student/certificates") return "certificates";
+  if (pathname === "/dashboard/creator/services/new") return "newService";
+  if (pathname.includes("/edit")) return "editService";
+  if (pathname === "/dashboard/creator/services") return "myServices";
+  if (pathname === "/dashboard/creator/orders") return "incomingOrders";
+  if (pathname === "/dashboard/orders") return "myOrders";
+  if (pathname === "/dashboard/projects") return "projects";
+  if (pathname.startsWith("/dashboard/projects/")) return "project";
+  if (pathname === "/dashboard/admin") return "adminPanel";
   if (pathname.startsWith("/dashboard/admin/")) {
-    if (pathname.endsWith("/users")) return "Admin · Users";
-    if (pathname.endsWith("/courses")) return "Admin · Courses";
-    if (pathname.endsWith("/services")) return "Admin · Services";
-    return "Admin Panel";
+    if (pathname.endsWith("/users")) return "adminUsers";
+    if (pathname.endsWith("/courses")) return "adminCourses";
+    if (pathname.endsWith("/services")) return "adminServices";
+    return "adminPanel";
   }
-  return "Dashboard";
+  return "dashboard";
 }

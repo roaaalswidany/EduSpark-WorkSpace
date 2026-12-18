@@ -47,6 +47,8 @@ if (published < QUIZ_MIN_QUESTIONS_FOR_CERTIFICATION) {
  * a strong quiz approved and then weaken it, or add one after approval.
  * To edit, the creator unpublishes (back to DRAFT) and resubmits for review.
  */
-export function canEditQuiz(courseStatus: string, isAdmin: boolean): boolean {
-  return isAdmin || courseStatus === "DRAFT";
+export function canEditQuiz(courseStatus: string, _isAdmin?: boolean): boolean {
+  // Policy: admin is a reviewer, not an editor. Only DRAFT courses can have their quiz edited.
+  // (The `_isAdmin` param is kept optional for backward compatibility and ignored.)
+  return courseStatus === "DRAFT";
 }

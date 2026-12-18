@@ -234,6 +234,26 @@
       "desc": "Upgrade your account to a Student to start learning, or to a Creator to offer your services.",
       "toStudent": "Upgrade to Student",
       "toCreator": "Upgrade to Creator"
+    },
+    "pageTitles": {
+      "dashboard": "Dashboard",
+      "messages": "Messages",
+      "profile": "Profile",
+      "notifications": "Notifications",
+      "course": "Course",
+      "myCourses": "My Courses",
+      "certificates": "Certificates",
+      "newService": "New Service",
+      "editService": "Edit Service",
+      "myServices": "My Services",
+      "incomingOrders": "Incoming Orders",
+      "myOrders": "My Orders",
+      "projects": "Projects",
+      "project": "Project",
+      "adminPanel": "Admin Panel",
+      "adminUsers": "Admin · Users",
+      "adminCourses": "Admin · Courses",
+      "adminServices": "Admin · Services"
     }
   },
   "settingsPage": {

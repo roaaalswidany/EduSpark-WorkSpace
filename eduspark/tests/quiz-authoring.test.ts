@@ -48,13 +48,24 @@ describe("manual quiz authoring (createQuestionAction)", () => {
     expect(await db.certificate.count({ where: { userId: student.id, courseId: course.id } })).toBe(1);
   });
 
-  it("only the course owner (or an admin) may author; others and anonymous are refused", async () => {
+  it("only the course owner may author; admin is a reviewer, not an editor", async () => {
     const owner = await createUser("CREATOR"); const other = await createUser("CREATOR"); const stu = await createUser(); const admin = await createUser("ADMIN");
     const course = await bareCourse(owner.id);
     for (const u of [other, stu]) { actAs({ id: u.id, role: u.role as never }); expect((await createQuestionAction({ ...q(1), courseId: course.id })).success).toBe(false); }
     actAs(null); expect((await createQuestionAction({ ...q(1), courseId: course.id })).success).toBe(false);
-    actAs({ id: admin.id, role: "ADMIN" }); expect((await createQuestionAction({ ...q(1), courseId: course.id })).success).toBe(true);
-    expect(await db.question.count()).toBe(1);
+    // Admin is a reviewer, not an editor: cannot author questions on another creator's quiz.
+    actAs({ id: admin.id, role: "ADMIN" }); expect((await createQuestionAction({ ...q(1), courseId: course.id })).success).toBe(false);
+    expect(await db.question.count()).toBe(0);
+  });
+
+  it("owner cannot author quiz on a non-DRAFT course (PENDING_REVIEW / PUBLISHED)", async () => {
+    const owner = await createUser("CREATOR"); const course = await bareCourse(owner.id);
+    actAs({ id: owner.id, role: "CREATOR" });
+    for (const status of ["PENDING_REVIEW", "PUBLISHED", "ARCHIVED"] as const) {
+      await db.course.update({ where: { id: course.id }, data: { status } });
+      expect((await createQuestionAction({ ...q(1), courseId: course.id }))).toMatchObject({ success: false, error: "COURSE_LOCKED" });
+    }
+    expect(await db.question.count()).toBe(0);
   });
 
   it("a suspended or demoted owner with a still-valid JWT is refused", async () => {
@@ -109,6 +120,22 @@ describe("AI quiz generation (generateQuizDraftAction) — guards run BEFORE any
     await db.user.update({ where: { id: owner.id }, data: { isActive: false } });
     actAs({ id: owner.id, role: "CREATOR" });
     expect(await generateQuizDraftAction({ courseId: course.id, questionCount: 5, difficulty: "INTERMEDIATE" } as never)).toMatchObject({ success: false, error: "UNAUTHORIZED" });
+  });
+
+  it("admin cannot generate quiz (reviewer, not editor) and owner cannot generate on non-DRAFT", async () => {
+    const owner = await createUser("CREATOR"); const admin = await createUser("ADMIN");
+    const course = await bareCourse(owner.id);
+
+    // Admin cannot generate (not the owner)
+    actAs({ id: admin.id, role: "ADMIN" });
+    expect(await generateQuizDraftAction({ courseId: course.id, questionCount: 5, difficulty: "INTERMEDIATE" } as never))
+      .toMatchObject({ success: false, error: "FORBIDDEN" });
+
+    // Owner cannot generate on PENDING_REVIEW
+    await db.course.update({ where: { id: course.id }, data: { status: "PENDING_REVIEW" } });
+    actAs({ id: owner.id, role: "CREATOR" });
+    expect(await generateQuizDraftAction({ courseId: course.id, questionCount: 5, difficulty: "INTERMEDIATE" } as never))
+      .toMatchObject({ success: false, error: "COURSE_LOCKED" });
   });
 
   it("is rate-limited (10/hour): the 11th call is refused before touching the AI", async () => {

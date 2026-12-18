@@ -29,6 +29,7 @@ export interface AttachmentInfo {
 interface Props {
   lessonId: string;
   attachments: AttachmentInfo[];
+  canEdit?: boolean;
 }
 
 function formatSize(bytes: number) {
@@ -37,7 +38,7 @@ function formatSize(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
-export function LessonAttachments({ lessonId, attachments }: Props) {
+export function LessonAttachments({ lessonId, attachments, canEdit = true }: Props) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isPending, startTransition] = useTransition();
@@ -49,6 +50,7 @@ export function LessonAttachments({ lessonId, attachments }: Props) {
   } | null>(null);
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (!canEdit) return;
     const file = e.target.files?.[0];
     if (!file) return;
     setError(null);
@@ -153,19 +155,21 @@ export function LessonAttachments({ lessonId, attachments }: Props) {
           <Paperclip className="w-3 h-3" />
           Attachments ({attachments.length})
         </div>
-        <button
-          type="button"
-          onClick={() => fileInputRef.current?.click()}
-          disabled={uploading}
-          className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-bold bg-accent hover:bg-muted-foreground/20 text-foreground transition-colors disabled:opacity-50"
-        >
-          {uploading ? (
-            <Loader2 className="w-3 h-3 animate-spin" />
-          ) : (
-            <Upload className="w-3 h-3" />
-          )}
-          {uploading ? "Uploading..." : "Upload"}
-        </button>
+        {canEdit && (
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            disabled={uploading}
+            className="inline-flex items-center gap-1 px-2 py-1 rounded text-[10px] font-bold bg-accent hover:bg-muted-foreground/20 text-foreground transition-colors disabled:opacity-50"
+          >
+            {uploading ? (
+              <Loader2 className="w-3 h-3 animate-spin" />
+            ) : (
+              <Upload className="w-3 h-3" />
+            )}
+            {uploading ? "Uploading..." : "Upload"}
+          </button>
+        )}
         <input
           ref={fileInputRef}
           type="file"
@@ -211,13 +215,15 @@ export function LessonAttachments({ lessonId, attachments }: Props) {
                   <Download className="w-3 h-3" />
                 </button>
               )}
-              <button
-                onClick={() => setDeleteDialog({ id: att.id, fileName: att.fileName })}
-                disabled={isPending}
-                className="w-6 h-6 flex items-center justify-center rounded hover:bg-red-500/10 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors disabled:opacity-50"
-              >
-                <Trash2 className="w-3 h-3" />
-              </button>
+              {canEdit && (
+                <button
+                  onClick={() => setDeleteDialog({ id: att.id, fileName: att.fileName })}
+                  disabled={isPending}
+                  className="w-6 h-6 flex items-center justify-center rounded hover:bg-red-500/10 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors disabled:opacity-50"
+                >
+                  <Trash2 className="w-3 h-3" />
+                </button>
+              )}
             </div>
           ))}
         </div>

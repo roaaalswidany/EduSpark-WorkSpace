@@ -67,6 +67,7 @@ export type GenerateQuizResult =
         | "FORBIDDEN"
         | "INVALID_INPUT"
         | "COURSE_NOT_FOUND"
+        | "COURSE_LOCKED"
         | "GEMINI_NOT_CONFIGURED"
         | "LLM_RESPONSE_INVALID"
         | "RATE_LIMITED"
@@ -133,6 +134,7 @@ export async function generateQuizDraftAction(
         title: true,
         description: true,
         creatorId: true,
+        status: true,
         sections: { select: { lessons: { select: { title: true } } } },
         quiz: { select: { id: true } },
       },
@@ -140,9 +142,13 @@ export async function generateQuizDraftAction(
 
     if (!course) return { success: false, error: "COURSE_NOT_FOUND" };
 
-    // Only the course creator (or admin) can generate quiz drafts
-    if (course.creatorId !== userId && role !== Role.ADMIN) {
+    // Policy: admin is a reviewer, not an editor. Only the course owner may generate the quiz.
+    if (course.creatorId !== userId) {
       return { success: false, error: "FORBIDDEN" };
+    }
+    // The quiz is the certification promise: only DRAFT courses can have it edited.
+    if (course.status !== "DRAFT") {
+      return { success: false, error: "COURSE_LOCKED" };
     }
 
     const client = getClient();

@@ -185,7 +185,7 @@ describe("course review gate — the admin decision", () => {
 });
 
 describe("course review gate — what is frozen, and why it matters", () => {
-  it("the quiz is frozen once the course leaves DRAFT (creator), but the admin can still edit", async () => {
+  it("the quiz is frozen once the course leaves DRAFT — for both the creator and the admin", async () => {
     const creator = await createUser("CREATOR"); const admin = await createUser("ADMIN");
     const course = await draftCourse(creator.id);
     asCreator(creator);
@@ -196,7 +196,7 @@ describe("course review gate — what is frozen, and why it matters", () => {
     asCreator(creator);
     expect(await createQuestionAction(q(course.id, 7))).toMatchObject({ success: false, error: "COURSE_LOCKED" });
     asAdmin(admin);
-    expect((await createQuestionAction(q(course.id, 8))).success).toBe(true);        // admin: allowed
+    expect(await createQuestionAction(q(course.id, 8))).toMatchObject({ success: false, error: "FORBIDDEN" });  // admin is a reviewer, not an editor
     asCreator(creator);
     await updateCourseStatusAction({ courseId: course.id, status: "DRAFT" });         // unpublish → editable again
     expect((await createQuestionAction(q(course.id, 9))).success).toBe(true);

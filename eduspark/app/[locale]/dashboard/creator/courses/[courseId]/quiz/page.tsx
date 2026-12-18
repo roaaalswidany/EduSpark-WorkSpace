@@ -41,7 +41,9 @@ export default async function QuizPage({
     redirect("/unauthorized");
   }
 
-  const canEdit = course.status === "DRAFT";
+  const isOwner = course.creatorId === session.user.id;
+  // Policy: admin is a reviewer, not an editor. Only the owner can edit, and only while DRAFT.
+  const canEdit = isOwner && course.status === "DRAFT";
   const isLocked = !canEdit;
 
   return (

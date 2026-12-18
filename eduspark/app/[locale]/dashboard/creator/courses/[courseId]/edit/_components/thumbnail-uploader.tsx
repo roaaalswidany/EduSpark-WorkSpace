@@ -8,6 +8,7 @@ import { updateCourseThumbnailAction } from "@/actions/creator/update-course-thu
 interface ThumbnailUploaderProps {
   courseId: string;
   currentThumbnail: string | null;
+  canEdit?: boolean;
 }
 
 const MAX_SIZE = 2 * 1024 * 1024;
@@ -15,12 +16,14 @@ const MAX_SIZE = 2 * 1024 * 1024;
 export function ThumbnailUploader({
   courseId,
   currentThumbnail,
+  canEdit = true,
 }: ThumbnailUploaderProps) {
   const [preview, setPreview] = useState<string | null>(currentThumbnail);
   const [isPending, startTransition] = useTransition();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = (file: File) => {
+    if (!canEdit) return;
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
       toast.error("Only PNG, JPG, or WebP images are allowed.");
       return;
@@ -70,7 +73,7 @@ export function ThumbnailUploader({
       {/* Image Preview */}
       <div 
         className="relative w-full sm:w-40 aspect-video rounded-lg overflow-hidden bg-background border border-border shrink-0 group cursor-pointer"
-        onClick={() => !isPending && inputRef.current?.click()}
+        onClick={() => canEdit && !isPending && inputRef.current?.click()}
       >
         {preview ? (
           <>
@@ -117,19 +120,21 @@ export function ThumbnailUploader({
             </p>
           </div>
           
-          <button
-            type="button"
-            onClick={() => inputRef.current?.click()}
-            disabled={isPending}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent hover:bg-muted-foreground/20 border border-border text-foreground text-xs font-semibold disabled:opacity-50 transition-all"
-          >
-            {isPending ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Upload className="w-3.5 h-3.5" />
-            )}
-            {preview ? "Replace" : "Upload"}
-          </button>
+          {canEdit && (
+            <button
+              type="button"
+              onClick={() => inputRef.current?.click()}
+              disabled={isPending}
+              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent hover:bg-muted-foreground/20 border border-border text-foreground text-xs font-semibold disabled:opacity-50 transition-all"
+            >
+              {isPending ? (
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Upload className="w-3.5 h-3.5" />
+              )}
+              {preview ? "Replace" : "Upload"}
+            </button>
+          )}
         </div>
       </div>
 

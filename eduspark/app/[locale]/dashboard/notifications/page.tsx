@@ -76,12 +76,12 @@ export default async function NotificationsPage({ searchParams }: PageProps) {
           <p className="text-sm text-muted-foreground mt-2">
             {t("count", { count: total })}
             {unreadCount > 0 && (
-              <span className="ml-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">
+              <span className="ms-2 inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary border border-primary/20">
                 {t("unread", { count: unreadCount })}
               </span>
             )}
             {totalPages > 1 && (
-              <span className="text-xs text-muted-foreground ml-2">
+              <span className="inline-block text-xs text-muted-foreground ms-2">
                 · {t("pageOf", { page, total: totalPages })}
               </span>
             )}
