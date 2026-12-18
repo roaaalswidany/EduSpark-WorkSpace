@@ -915,7 +915,8 @@
         "noTimeLimit": "لا يوجد حد زمني — خذ وقتك",
         "feedbackAfterPass": "تُفتح المراجعة التفصيلية للإجابات بعد النجاح",
         "certificateEarned": "لقد حصلت بالفعل على شهادة هذا الكورس",
-        "certificateOnPass": "النجاح يمنحك شهادة موثقة"
+        "certificateOnPass": "النجاح يمنحك شهادة موثقة",
+        "shuffleAndCopyProtection": "تُرتَّب الأسئلة والخيارات عشوائياً في كل محاولة. النسخ واللصق معطّلان."
       },
       "retakeQuiz": "إعادة الاختبار",
       "startQuiz": "ابدأ الاختبار"
