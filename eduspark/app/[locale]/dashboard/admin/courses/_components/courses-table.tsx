@@ -94,13 +94,16 @@ function CourseThumb({
   thumbnail: string | null;
   size?: number;
 }) {
-  if (thumbnail) {
+  const [failed, setFailed] = useState(false);
+
+  if (thumbnail && !failed) {
     return (
       <Image
         src={thumbnail}
         alt={title}
         width={size}
         height={size}
+        onError={() => setFailed(true)}
         className="rounded-xl object-cover ring-2 ring-border shrink-0"
         style={{ width: size, height: size }}
       />
