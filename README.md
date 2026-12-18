@@ -8,8 +8,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript)](https://www.typescriptlang.org)
 [![Prisma](https://img.shields.io/badge/Prisma-7.10-2D3748?logo=prisma)](https://www.prisma.io)
 [![next-intl](https://img.shields.io/badge/next--intl-4.x-emerald)](https://next-intl.dev)
-[![Tests](https://img.shields.io/badge/tests-226%20passed%20%C2%B7%207%20skipped-brightgreen)](./eduspark/tests)
-[![Build](https://img.shields.io/badge/build-70%2F70%20pages-brightgreen)](./eduspark)
+[![Tests](https://img.shields.io/badge/tests-243%20passed%20%C2%B7%207%20skipped-brightgreen)](./eduspark/tests)
+[![Build](https://img.shields.io/badge/build-72%2F72%20pages-brightgreen)](./eduspark)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 
 **A gated learning + freelance marketplace where proven learners become verified creators.**
@@ -129,9 +129,10 @@ EduSpark uses a modern monorepo architecture:
 | **Auth** | NextAuth v5 (JWT) |
 | **i18n** | next-intl v4 |
 | **Styling** | Tailwind CSS v4 + CSS variables |
+| **Theme** | `@wrksz/themes` 2.1.2 (React 19 native) |
 | **Realtime** | Socket.IO 4 + Redis adapter |
 | **AI** | Google Gemini |
-| **Testing** | Vitest + 233 tests (226 passing, 7 skipped) |
+| **Testing** | Vitest + 250 tests (243 passing, 7 skipped) |
 | **Validation** | Zod v4 |
 
 ---
@@ -165,7 +166,7 @@ cd .. && npm run dev
 
 ```bash
 cd eduspark
-npm test              # 233 tests (7 skipped: chat E2E needs a running chat server)
+npm test              # 250 tests (243 passing, 7 skipped: chat E2E needs a running chat server)
 ```
 
 **Testing philosophy:**
