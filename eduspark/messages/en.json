@@ -915,7 +915,8 @@
         "noTimeLimit": "There is no time limit — take your time",
         "feedbackAfterPass": "Detailed answer feedback is unlocked once you pass",
         "certificateEarned": "You've already earned your certificate for this course",
-        "certificateOnPass": "Passing grants you a verified certificate"
+        "certificateOnPass": "Passing grants you a verified certificate",
+        "shuffleAndCopyProtection": "Questions and options are shuffled on every attempt. Copying and pasting are disabled."
       },
       "retakeQuiz": "Retake Quiz",
       "startQuiz": "Start Quiz"

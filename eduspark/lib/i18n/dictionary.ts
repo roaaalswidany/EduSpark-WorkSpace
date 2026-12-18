@@ -81,6 +81,17 @@ export const dictionaries = {
     markCompleteBtn: "Mark Complete",
     completedLabel: "Completed",
     weeksShort: "w",
+
+    // Prerequisite gating (Sequential Learning)
+    lockedBtn: "Locked",
+    lockedHint: "Finish previous step first",
+    previousStepIncomplete: "Complete the previous step first.",
+
+    // Course completion gate
+    enrollNowBtn: "Enroll in Course",
+    continueCourseBtn: "Continue Course",
+    courseNotEnrolled: "Enroll in the course first.",
+    courseNotCompleted: "Complete the course first.",
   },
   ar: {
     // Settings
@@ -164,6 +175,17 @@ export const dictionaries = {
     markCompleteBtn: "تحديد كمكتمل",
     completedLabel: "مكتمل",
     weeksShort: "أسبوع",
+
+    // Prerequisite gating (Sequential Learning)
+    lockedBtn: "مقفل",
+    lockedHint: "أكمل الخطوة السابقة أولاً",
+    previousStepIncomplete: "أكمل الخطوة السابقة أولاً.",
+
+    // Course completion gate
+    enrollNowBtn: "سجّل في الكورس",
+    continueCourseBtn: "أكمل الكورس",
+    courseNotEnrolled: "سجّل في الكورس أولاً.",
+    courseNotCompleted: "أكمل الكورس أولاً.",
   },
 };
 

@@ -104,6 +104,20 @@ function formatTime(seconds: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
+/**
+ * Fisher-Yates shuffle — returns a new array.
+ * Anti-collusion: questions and options are shuffled per attempt.
+ * The server grades by option TEXT (not position), so shuffling is display-only.
+ */
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
 // ─── Main Component ────────────────────────────────────────────────
 
 export function QuizView({
@@ -127,7 +141,12 @@ export function QuizView({
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const hasAutoSubmittedRef = useRef(false);
 
-  const currentQuestion = quiz.questions[currentIndex];
+  // Per-attempt shuffled list (populated by startQuiz). Server grades by
+  // option TEXT, not position, so shuffling is purely a display concern.
+  const [shuffledQuestions, setShuffledQuestions] = useState<QuizQuestion[]>([]);
+
+  const currentQuestion =
+    shuffledQuestions[currentIndex] ?? quiz.questions[currentIndex];
   const isFirst = currentIndex === 0;
   const isLast = currentIndex === quiz.questions.length - 1;
   const selectedForCurrent = currentQuestion
@@ -254,6 +273,12 @@ export function QuizView({
     setError(null);
     setTimeRemaining(quiz.timeLimit);
     hasAutoSubmittedRef.current = false;
+    // Shuffle questions + options ONCE per attempt (anti-collusion).
+    const qs = shuffle([...quiz.questions]).map((q) => ({
+      ...q,
+      options: shuffle([...q.options]),
+    }));
+    setShuffledQuestions(qs);
   }
 
   function retakeQuiz() {
@@ -436,7 +461,14 @@ export function QuizView({
     const timerWarning = timeRemaining !== null && timeRemaining <= 60;
 
     return (
-      <div className="min-h-screen bg-background text-foreground flex flex-col">
+      <div
+        className="min-h-screen bg-background text-foreground flex flex-col select-none"
+        onCopy={(e) => e.preventDefault()}
+        onCut={(e) => e.preventDefault()}
+        onPaste={(e) => e.preventDefault()}
+        onContextMenu={(e) => e.preventDefault()}
+        onDragStart={(e) => e.preventDefault()}
+      >
         <div className="border-b border-border bg-background/80 backdrop-blur-md sticky top-0 z-30">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 h-14 flex items-center gap-3">
             <div className="flex-1 min-w-0">
@@ -571,7 +603,7 @@ export function QuizView({
             </button>
 
             <div className="flex-1 flex items-center justify-center gap-1.5">
-              {quiz.questions.map((q, i) => {
+              {(shuffledQuestions.length > 0 ? shuffledQuestions : quiz.questions).map((q, i) => {
                 const answered = !!answers[q.id];
                 const isCurrent = i === currentIndex;
                 return (

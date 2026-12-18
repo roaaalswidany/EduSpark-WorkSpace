@@ -37,6 +37,9 @@ export type UpdateStepResult =
         | "FORBIDDEN"
         | "INVALID_INPUT"
         | "INVALID_TRANSITION"
+        | "PREVIOUS_STEP_INCOMPLETE"
+        | "COURSE_NOT_ENROLLED"
+        | "COURSE_NOT_COMPLETED"
         | "CONCURRENT_UPDATE"
         | "SERVER_ERROR";
     };
@@ -61,6 +64,8 @@ export async function updateStepStatusAction(
         select: {
           id: true,
           status: true,
+          order: true,
+          courseId: true,
           path: { select: { userId: true, id: true } },
         },
       });
@@ -81,6 +86,40 @@ export async function updateStepStatusAction(
       const allowed = VALID_TRANSITIONS[step.status] ?? [];
       if (!allowed.includes(status)) {
         throw new Error("INVALID_TRANSITION");
+      }
+
+      // ── Prerequisite gate (Sequential Learning Path) ────────────────
+      // A step can only START (PENDING → IN_PROGRESS) when the previous step
+      // (highest lower order) is COMPLETED. IN_PROGRESS → COMPLETED is always
+      // allowed (the gate already passed when the step started).
+      if (step.status === "PENDING" && status === "IN_PROGRESS") {
+        const prevStep = await tx.careerPathStep.findFirst({
+          where: { pathId: step.path.id, order: { lt: step.order } },
+          orderBy: { order: "desc" },
+          select: { status: true },
+        });
+        if (prevStep && prevStep.status !== "COMPLETED") {
+          throw new Error("PREVIOUS_STEP_INCOMPLETE");
+        }
+      }
+
+      // ── Course completion gate (when step links to a course) ────────
+      //  - IN_PROGRESS requires enrollment in the linked course
+      //  - COMPLETED requires the course to be passed (all lessons done)
+      // Steps without a courseId are free-pass (unchanged).
+      if (step.courseId) {
+        const enrollment = await tx.enrollment.findUnique({
+          where: { userId_courseId: { userId, courseId: step.courseId } },
+          select: { isPassed: true },
+        });
+
+        if (status === "IN_PROGRESS" && !enrollment) {
+          throw new Error("COURSE_NOT_ENROLLED");
+        }
+        if (status === "COMPLETED") {
+          if (!enrollment) throw new Error("COURSE_NOT_ENROLLED");
+          if (!enrollment.isPassed) throw new Error("COURSE_NOT_COMPLETED");
+        }
       }
 
       // Compare-and-set: only ONE concurrent request wins
@@ -144,6 +183,12 @@ export async function updateStepStatusAction(
         return { success: false, error: "FORBIDDEN" };
       if (error.message === "INVALID_TRANSITION")
         return { success: false, error: "INVALID_TRANSITION" };
+      if (error.message === "PREVIOUS_STEP_INCOMPLETE")
+        return { success: false, error: "PREVIOUS_STEP_INCOMPLETE" };
+      if (error.message === "COURSE_NOT_ENROLLED")
+        return { success: false, error: "COURSE_NOT_ENROLLED" };
+      if (error.message === "COURSE_NOT_COMPLETED")
+        return { success: false, error: "COURSE_NOT_COMPLETED" };
       if (error.message === "CONCURRENT_UPDATE")
         return { success: false, error: "CONCURRENT_UPDATE" };
     }

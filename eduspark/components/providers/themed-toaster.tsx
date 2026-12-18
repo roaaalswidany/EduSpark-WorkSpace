@@ -1,10 +1,10 @@
 "use client";
 
 import { Toaster as SonnerToaster } from "sonner";
-import { useTheme } from "next-themes";
+import { useTheme } from "@wrksz/themes/client";
 
 /**
- * Client wrapper for sonner's <Toaster> that follows next-themes'
+ * Client wrapper for sonner's <Toaster> that follows @wrksz/themes'
  * resolved theme (class-based), instead of always using prefers-color-scheme.
  */
 export function ThemedToaster() {

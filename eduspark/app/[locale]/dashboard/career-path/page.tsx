@@ -29,6 +29,20 @@ export default async function CareerPathPage() {
     },
   });
 
+  // Fetch enrollment info for every course linked to a step (single query).
+  const courseIds = activePath?.steps
+    .map((s) => s.courseId)
+    .filter((id): id is string => id !== null) ?? [];
+
+  const enrollments = courseIds.length > 0
+    ? await db.enrollment.findMany({
+        where: { userId, courseId: { in: courseIds } },
+        select: { courseId: true, isPassed: true },
+      })
+    : [];
+
+  const enrollmentMap = new Map(enrollments.map((e) => [e.courseId, e]));
+
   // Serialize for client component
   const serializedPath = activePath
     ? {
@@ -49,6 +63,14 @@ export default async function CareerPathPage() {
           status: s.status,
           completedAt: s.completedAt?.toISOString() ?? null,
           course: s.course,
+          // Course completion gate: pass enrollment state so the UI can show
+          // "Enroll in Course" or "Continue in Course" when relevant.
+          courseEnrollment: s.courseId
+            ? {
+                isEnrolled: enrollmentMap.has(s.courseId),
+                isPassed: enrollmentMap.get(s.courseId)?.isPassed ?? false,
+              }
+            : null,
         })),
       }
     : null;
