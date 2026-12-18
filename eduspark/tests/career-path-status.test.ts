@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { db } from "@/lib/db";
 import { updateStepStatusAction } from "@/actions/career-path/update-step-status";
 import { getServerSession } from "next-auth";
+import { enroll } from "./helpers/factories";
 
 // ✅ Mock كامل — يشمل getServerSession + default
 vi.mock("next-auth", () => ({
@@ -258,5 +259,160 @@ describe("career path prerequisite gating (Sequential Learning)", () => {
     const r = await updateStepStatusAction({ stepId: step3.id, status: "IN_PROGRESS" });
     expect(r.success).toBe(false);
     if (!r.success) expect(r.error).toBe("PREVIOUS_STEP_INCOMPLETE");
+  });
+});
+
+// ──────────────────────────────────────────────────────────────────────────
+// Course completion gate (when a step links to a course)
+// ──────────────────────────────────────────────────────────────────────────
+
+describe("career path course completion gate", () => {
+  async function createPathWithLinkedCourse(opts: {
+    isEnrolled: boolean;
+    isPassed: boolean;
+  }) {
+    const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const user = await db.user.create({
+      data: {
+        email: `cp-course-${stamp}@test.local`,
+        name: "CP Course User",
+        role: "STUDENT",
+        isActive: true,
+        emailVerified: new Date(),
+        password: "hashed-irrelevant",
+      },
+    });
+
+    const course = await db.course.create({
+      data: {
+        title: "Linked Course",
+        slug: `linked-course-${stamp}`,
+        description: "d",
+        price: 0,
+        status: "PUBLISHED",
+        creatorId: user.id,
+      },
+    });
+
+    if (opts.isEnrolled) {
+      await enroll(user.id, course.id, { isPassed: opts.isPassed });
+    }
+
+    const path = await db.careerPath.create({
+      data: {
+        userId: user.id,
+        goal: "Course-linked path",
+        level: "BEGINNER",
+        estimatedWeeks: 4,
+        status: "ACTIVE",
+        steps: {
+          create: {
+            title: "Linked Step",
+            description: "d",
+            estimatedWeeks: 2,
+            skills: ["skill"],
+            order: 1,
+            status: "PENDING",
+            courseId: course.id,
+          },
+        },
+      },
+      include: { steps: true },
+    });
+
+    vi.mocked(getServerSession).mockResolvedValue({
+      user: { id: user.id, email: "c@test.local", role: "STUDENT" },
+    } as never);
+
+    return {
+      userId: user.id,
+      courseId: course.id,
+      pathId: path.id,
+      stepId: path.steps[0].id,
+    };
+  }
+
+  it("cannot start a course-linked step without enrollment (COURSE_NOT_ENROLLED)", async () => {
+    const { stepId } = await createPathWithLinkedCourse({
+      isEnrolled: false,
+      isPassed: false,
+    });
+    const r = await updateStepStatusAction({ stepId, status: "IN_PROGRESS" });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error).toBe("COURSE_NOT_ENROLLED");
+
+    const final = await db.careerPathStep.findUnique({ where: { id: stepId } });
+    expect(final?.status).toBe("PENDING");
+  });
+
+  it("can start after enrollment, but cannot complete until the course is passed", async () => {
+    const { stepId } = await createPathWithLinkedCourse({
+      isEnrolled: true,
+      isPassed: false,
+    });
+
+    // Start is allowed — user is enrolled
+    expect((await updateStepStatusAction({ stepId, status: "IN_PROGRESS" })).success).toBe(true);
+
+    // Complete is refused — course not passed yet
+    const r = await updateStepStatusAction({ stepId, status: "COMPLETED" });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error).toBe("COURSE_NOT_COMPLETED");
+
+    const final = await db.careerPathStep.findUnique({ where: { id: stepId } });
+    expect(final?.status).toBe("IN_PROGRESS");
+  });
+
+  it("can start and complete after the course is passed", async () => {
+    const { stepId } = await createPathWithLinkedCourse({
+      isEnrolled: true,
+      isPassed: true,
+    });
+    expect((await updateStepStatusAction({ stepId, status: "IN_PROGRESS" })).success).toBe(true);
+    expect((await updateStepStatusAction({ stepId, status: "COMPLETED" })).success).toBe(true);
+
+    const final = await db.careerPathStep.findUnique({ where: { id: stepId } });
+    expect(final?.status).toBe("COMPLETED");
+  });
+
+  it("steps without a courseId are not affected by the course gate", async () => {
+    // Regression guard — existing flow (no courseId) must keep working.
+    const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+    const user = await db.user.create({
+      data: {
+        email: `cp-free-${stamp}@test.local`,
+        name: "CP Free User",
+        role: "STUDENT",
+        isActive: true,
+        emailVerified: new Date(),
+        password: "hashed-irrelevant",
+      },
+    });
+    const path = await db.careerPath.create({
+      data: {
+        userId: user.id,
+        goal: "Free path",
+        level: "BEGINNER",
+        estimatedWeeks: 4,
+        status: "ACTIVE",
+        steps: {
+          create: {
+            title: "Free Step",
+            description: "d",
+            estimatedWeeks: 2,
+            skills: ["skill"],
+            order: 1,
+            status: "PENDING",
+          },
+        },
+      },
+      include: { steps: true },
+    });
+    vi.mocked(getServerSession).mockResolvedValue({
+      user: { id: user.id, email: "f@test.local", role: "STUDENT" },
+    } as never);
+    const stepId = path.steps[0].id;
+    expect((await updateStepStatusAction({ stepId, status: "IN_PROGRESS" })).success).toBe(true);
+    expect((await updateStepStatusAction({ stepId, status: "COMPLETED" })).success).toBe(true);
   });
 });

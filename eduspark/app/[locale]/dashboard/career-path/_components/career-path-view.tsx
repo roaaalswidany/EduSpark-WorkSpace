@@ -29,6 +29,7 @@ interface SerializedPath {
       slug: string;
       level: string;
     } | null;
+    courseEnrollment: { isEnrolled: boolean; isPassed: boolean } | null;
   }>;
 }
 

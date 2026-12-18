@@ -38,6 +38,8 @@ export type UpdateStepResult =
         | "INVALID_INPUT"
         | "INVALID_TRANSITION"
         | "PREVIOUS_STEP_INCOMPLETE"
+        | "COURSE_NOT_ENROLLED"
+        | "COURSE_NOT_COMPLETED"
         | "CONCURRENT_UPDATE"
         | "SERVER_ERROR";
     };
@@ -63,6 +65,7 @@ export async function updateStepStatusAction(
           id: true,
           status: true,
           order: true,
+          courseId: true,
           path: { select: { userId: true, id: true } },
         },
       });
@@ -97,6 +100,25 @@ export async function updateStepStatusAction(
         });
         if (prevStep && prevStep.status !== "COMPLETED") {
           throw new Error("PREVIOUS_STEP_INCOMPLETE");
+        }
+      }
+
+      // ── Course completion gate (when step links to a course) ────────
+      //  - IN_PROGRESS requires enrollment in the linked course
+      //  - COMPLETED requires the course to be passed (all lessons done)
+      // Steps without a courseId are free-pass (unchanged).
+      if (step.courseId) {
+        const enrollment = await tx.enrollment.findUnique({
+          where: { userId_courseId: { userId, courseId: step.courseId } },
+          select: { isPassed: true },
+        });
+
+        if (status === "IN_PROGRESS" && !enrollment) {
+          throw new Error("COURSE_NOT_ENROLLED");
+        }
+        if (status === "COMPLETED") {
+          if (!enrollment) throw new Error("COURSE_NOT_ENROLLED");
+          if (!enrollment.isPassed) throw new Error("COURSE_NOT_COMPLETED");
         }
       }
 
@@ -163,6 +185,10 @@ export async function updateStepStatusAction(
         return { success: false, error: "INVALID_TRANSITION" };
       if (error.message === "PREVIOUS_STEP_INCOMPLETE")
         return { success: false, error: "PREVIOUS_STEP_INCOMPLETE" };
+      if (error.message === "COURSE_NOT_ENROLLED")
+        return { success: false, error: "COURSE_NOT_ENROLLED" };
+      if (error.message === "COURSE_NOT_COMPLETED")
+        return { success: false, error: "COURSE_NOT_COMPLETED" };
       if (error.message === "CONCURRENT_UPDATE")
         return { success: false, error: "CONCURRENT_UPDATE" };
     }

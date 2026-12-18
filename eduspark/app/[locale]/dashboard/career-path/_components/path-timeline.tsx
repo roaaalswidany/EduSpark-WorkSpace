@@ -34,6 +34,7 @@ interface Step {
     slug: string;
     level: string;
   } | null;
+  courseEnrollment: { isEnrolled: boolean; isPassed: boolean } | null;
 }
 
 interface PathTimelineProps {
@@ -62,7 +63,11 @@ export function PathTimeline({ steps }: PathTimelineProps) {
         const msg =
           result.error === "PREVIOUS_STEP_INCOMPLETE"
             ? t("previousStepIncomplete")
-            : t("updateFailed");
+          : result.error === "COURSE_NOT_ENROLLED"
+            ? t("courseNotEnrolled")
+          : result.error === "COURSE_NOT_COMPLETED"
+            ? t("courseNotCompleted")
+          : t("updateFailed");
         toast.error(msg, { id: toastId });
         return;
       }
@@ -93,6 +98,18 @@ export function PathTimeline({ steps }: PathTimelineProps) {
           const prevStep = idx > 0 ? steps[idx - 1] : null;
           const isBlocked =
             prevStep !== null && prevStep.status !== "COMPLETED";
+
+          // Course completion gate (when the step links to a course):
+          //  - Not enrolled → "Enroll in Course" (link to the course page)
+          //  - Enrolled but course not passed → "Continue in Course"
+          //  - Enrolled + passed → normal Start / Mark Complete flow
+          // Steps without a course are free-pass (unchanged).
+          const hasCourse = step.course !== null;
+          const isEnrolled = step.courseEnrollment?.isEnrolled ?? false;
+          const isCoursePassed = step.courseEnrollment?.isPassed ?? false;
+          const needsEnroll = hasCourse && !isEnrolled;
+          const needsCourseCompletion =
+            hasCourse && isEnrolled && !isCoursePassed;
 
           return (
             <div key={step.id} className="relative flex gap-4">
@@ -195,6 +212,14 @@ export function PathTimeline({ steps }: PathTimelineProps) {
                         <Lock className="w-3 h-3" />
                         {t("lockedBtn")}
                       </div>
+                    ) : needsEnroll && step.course ? (
+                      <Link
+                        href={`/courses/${step.course.slug}`}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-700 dark:text-sky-400 text-xs font-semibold transition-all"
+                      >
+                        <BookOpen className="w-3 h-3" />
+                        {t("enrollNowBtn")}
+                      </Link>
                     ) : (
                       <button
                         type="button"
@@ -208,15 +233,33 @@ export function PathTimeline({ steps }: PathTimelineProps) {
                     )
                   )}
                   {isInProgress && (
-                    <button
-                      type="button"
-                      onClick={() => handleStatusChange(step, "COMPLETED")}
-                      disabled={isPending}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all active:scale-95 disabled:opacity-50"
-                    >
-                      <CheckCircle2 className="w-3 h-3" />
-                      {t("markCompleteBtn")}
-                    </button>
+                    needsEnroll && step.course ? (
+                      <Link
+                        href={`/courses/${step.course.slug}`}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 text-sky-700 dark:text-sky-400 text-xs font-semibold transition-all"
+                      >
+                        <BookOpen className="w-3 h-3" />
+                        {t("enrollNowBtn")}
+                      </Link>
+                    ) : needsCourseCompletion && step.course ? (
+                      <Link
+                        href={`/courses/${step.course.slug}`}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-semibold transition-all"
+                      >
+                        <BookOpen className="w-3 h-3" />
+                        {t("continueCourseBtn")}
+                      </Link>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleStatusChange(step, "COMPLETED")}
+                        disabled={isPending}
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-all active:scale-95 disabled:opacity-50"
+                      >
+                        <CheckCircle2 className="w-3 h-3" />
+                        {t("markCompleteBtn")}
+                      </button>
+                    )
                   )}
                   {isCompleted && (
                     <span className="text-[10px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
