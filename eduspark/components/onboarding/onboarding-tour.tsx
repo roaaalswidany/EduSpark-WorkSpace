@@ -3,13 +3,18 @@
 import { useCallback, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
 
-const STORAGE_KEY = "eduspark_onboarding_v2";
+const STORAGE_KEY_PREFIX = "eduspark_onboarding_v2";
 const RESTART_EVENT = "eduspark:restart-tour";
 
-export function restartOnboardingTour() {
+function storageKeyFor(userId: string): string {
+  return `${STORAGE_KEY_PREFIX}:${userId}`;
+}
+
+export function restartOnboardingTour(userId: string) {
   if (typeof window === "undefined") return;
-  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(storageKeyFor(userId));
   window.dispatchEvent(new CustomEvent(RESTART_EVENT));
 }
 
@@ -17,6 +22,8 @@ export function OnboardingTour() {
   const t = useTranslations("onboarding");
   const locale = useLocale();
   const pathname = usePathname();
+  const { data: session, status } = useSession();
+  const userId = session?.user?.id;
 
   const runTour = useCallback(async () => {
     const { driver } = await import("driver.js");
@@ -32,7 +39,7 @@ export function OnboardingTour() {
       doneBtnText: t("done"),
       progressText: isRTL ? "{{current}} من {{total}}" : "{{current}} of {{total}}",
       onDestroyed: () => {
-        localStorage.setItem(STORAGE_KEY, "done");
+        if (userId) localStorage.setItem(storageKeyFor(userId), "done");
       },
       steps: [
         {
@@ -75,19 +82,21 @@ export function OnboardingTour() {
     });
 
     driverObj.drive();
-  }, [t, locale]);
+  }, [t, locale, userId]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (status === "loading") return;
+    if (!userId) return;
     if (!pathname.includes("/dashboard")) return;
-    if (localStorage.getItem(STORAGE_KEY) === "done") return;
+    if (localStorage.getItem(storageKeyFor(userId)) === "done") return;
 
     const timer = setTimeout(() => {
       runTour();
     }, 1200);
 
     return () => clearTimeout(timer);
-  }, [pathname, runTour]);
+  }, [pathname, runTour, userId, status]);
 
   useEffect(() => {
     const handler = () => {
