@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
+import { Loader2 } from "lucide-react"; 
 import { LoginForm } from "./login-form";
 
 export async function generateMetadata({
@@ -13,15 +14,11 @@ export async function generateMetadata({
 }
 
 export default async function LoginPage() {
-  const t = await getTranslations("auth.signIn");
-
   return (
     <Suspense
       fallback={
         <div className="min-h-screen flex items-center justify-center bg-background">
-          <div className="text-muted-foreground text-sm">
-            {t("submittingButton")}
-          </div>
+          <Loader2 className="w-8 h-8 text-primary animate-spin" />
         </div>
       }
     >
