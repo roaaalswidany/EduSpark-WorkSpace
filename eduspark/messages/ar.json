@@ -234,6 +234,26 @@
       "desc": "قم بترقية حسابك لطالب لتبدأ التعلم، أو لمنشئ لتقدم خدماتك.",
       "toStudent": "ترقية لطالب",
       "toCreator": "ترقية لمنشئ"
+    },
+    "pageTitles": {
+      "dashboard": "لوحة التحكم",
+      "messages": "الرسائل",
+      "profile": "الملف الشخصي",
+      "notifications": "الإشعارات",
+      "course": "الكورس",
+      "myCourses": "كورساتي",
+      "certificates": "الشهادات",
+      "newService": "خدمة جديدة",
+      "editService": "تعديل الخدمة",
+      "myServices": "خدماتي",
+      "incomingOrders": "الطلبات الواردة",
+      "myOrders": "طلباتي",
+      "projects": "المشاريع",
+      "project": "المشروع",
+      "adminPanel": "لوحة الإدارة",
+      "adminUsers": "الإدارة · المستخدمون",
+      "adminCourses": "الإدارة · الكورسات",
+      "adminServices": "الإدارة · الخدمات"
     }
   },
   "settingsPage": {
@@ -1363,7 +1383,7 @@
           "status": "الحالة:"
         },
         "uncategorized": "غير مصنف",
-        "deliveryShort": "{days}ي",
+        "deliveryShort": "{days, plural, one {يوم} other {{days} أيام}}",
         "statuses": {
           "pendingReview": "قيد المراجعة",
           "active": "نشطة",
@@ -1436,7 +1456,7 @@
           "subtitle": "راجع جميع التفاصيل قبل اتخاذ القرار.",
           "statusLabel": "الحالة",
           "by": "بواسطة",
-          "deliveryDays": "{count, plural, =1 {تسليم خلال يوم} =2 {تسليم خلال يومين} few {تسليم خلال # أيام} many {تسليم خلال # يوماً} other {تسليم خلال # يوم}}",
+          "deliveryDays": "{count, plural, one {يوم} other {{count} أيام}}",
           "revisions": "{count, plural, =0 {لا توجد مراجعات} =1 {مراجعة واحدة} =2 {مراجعتان} few {# مراجعات} many {# مراجعة} other {# مراجعة}}",
           "orders": "{count, plural, =0 {لا توجد طلبات} =1 {طلب واحد} =2 {طلبان} few {# طلبات} many {# طلباً} other {# طلب}}",
           "description": "الوصف",

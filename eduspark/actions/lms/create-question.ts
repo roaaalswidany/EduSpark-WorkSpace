@@ -61,7 +61,8 @@ export async function createQuestionAction(rawInput: CreateQuestionInput) {
     });
 
     if (!course) return { success: false, error: "COURSE_NOT_FOUND" };
-    if (course.creatorId !== userId && role !== Role.ADMIN) {
+    // Policy: admin is a reviewer, not an editor. Only the course owner may author the quiz.
+    if (course.creatorId !== userId) {
       return { success: false, error: "FORBIDDEN" };
     }
 

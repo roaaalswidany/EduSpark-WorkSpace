@@ -111,13 +111,16 @@ function ServiceThumb({
   thumbnail: string | null;
   size?: number;
 }) {
-  if (thumbnail) {
+  const [failed, setFailed] = useState(false);
+
+  if (thumbnail && !failed) {
     return (
       <Image
         src={thumbnail}
         alt={title}
         width={size}
         height={size}
+        onError={() => setFailed(true)}
         className="rounded-xl object-cover ring-2 ring-border shrink-0"
         style={{ width: size, height: size }}
       />
@@ -151,9 +154,10 @@ function ServiceDetailsModal({
   onArchive: () => void;
 }) {
   const t = useTranslations("admin.services.table.modal");
+  const tStatus = useTranslations("admin.services.table.statuses");
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-70 flex items-center justify-center p-4">
       <div
         className="absolute inset-0 bg-black/70 backdrop-blur-sm animate-fade-in"
         onClick={onClose}
@@ -195,7 +199,7 @@ function ServiceDetailsModal({
                     STATUS_BADGE[service.status]
                   )}
                 >
-                  {t(`../statuses.${STATUS_KEYS[service.status]}`)}
+                  {tStatus(STATUS_KEYS[service.status])}
                 </span>
                 <h1 className="text-xl font-bold text-foreground">
                   {service.title}
@@ -702,9 +706,9 @@ export function ServicesTable({
               return (
                 <div
                   key={s.id}
-                  className="relative grid grid-cols-1 lg:grid-cols-[2.5fr_1.5fr_1fr_0.7fr_auto] gap-3 lg:gap-4 px-5 py-4 lg:items-center hover:bg-accent/40 transition-colors"
+                  className="relative grid grid-cols-1 lg:grid-cols-[2.5fr_1.5fr_1fr_0.7fr_auto] gap-4 px-5 py-4 lg:items-center hover:bg-accent/40 transition-colors"
                 >
-                  <div className="flex items-center gap-3 min-w-0 pr-12 lg:pr-0">
+                  <div className="flex items-center gap-3 min-w-0 pe-12 lg:pe-0">
                     <ServiceThumb id={s.id} title={s.title} thumbnail={s.thumbnail} />
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-foreground truncate">
@@ -721,20 +725,22 @@ export function ServicesTable({
                     </div>
                   </div>
 
-                  <div className="flex lg:block">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
+                  <div className="flex lg:block items-center gap-2">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground ms-2 self-center shrink-0">
                       {t("mobileLabels.creator")}
                     </span>
-                    <Link
-                      href={`/profile/${s.creator.id}`}
-                      className="text-xs text-muted-foreground hover:text-primary transition-colors"
-                    >
-                      {s.creator.name}
-                    </Link>
+                    <bdi className="inline-block min-w-0">
+                      <Link
+                        href={`/profile/${s.creator.id}`}
+                        className="text-xs text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        {s.creator.name}
+                      </Link>
+                    </bdi>
                   </div>
 
-                  <div className="flex lg:block gap-3 text-xs text-muted-foreground">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
+                  <div className="flex lg:block items-center gap-2 text-xs text-muted-foreground">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground ms-2 self-center shrink-0">
                       {t("mobileLabels.stats")}
                     </span>
                     <span className="inline-flex items-center gap-1">
@@ -747,8 +753,8 @@ export function ServicesTable({
                     </span>
                   </div>
 
-                  <div className="flex lg:block">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
+                  <div className="flex lg:block items-center gap-2">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground ms-2 self-center shrink-0">
                       {t("mobileLabels.status")}
                     </span>
                     <span
@@ -939,14 +945,14 @@ export function ServicesTable({
       {archiveDialog && (
         <>
           <div
-            className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm"
+            className="fixed inset-0 z-60 bg-black/70 backdrop-blur-sm"
             onClick={() => {
               setArchiveDialog(null);
               setReasonInput("");
               setReasonError(null);
             }}
           />
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
+          <div className="fixed inset-0 z-70 flex items-center justify-center p-4 pointer-events-none">
             <div className="w-full max-w-md rounded-2xl bg-card border border-border shadow-2xl p-5 space-y-4 pointer-events-auto">
               <div>
                 <div className="flex items-center gap-2 mb-1">

@@ -428,9 +428,9 @@ export function UsersTable({
               return (
                 <div
                   key={u.id}
-                  className="relative grid grid-cols-1 lg:grid-cols-[1.5fr_0.8fr_1.7fr_0.6fr_auto] gap-3 lg:gap-4 px-5 py-4 lg:items-center hover:bg-accent/40 transition-colors"
+                  className="relative grid grid-cols-1 lg:grid-cols-[1.5fr_0.8fr_1.7fr_0.6fr_auto] gap-4 px-5 py-4 lg:items-center hover:bg-accent/40 transition-colors"
                 >
-                  <div className="flex items-center gap-3 min-w-0 pr-12 lg:pr-0">
+                  <div className="flex items-center gap-3 min-w-0 pe-12 lg:pe-0">
                     <Avatar name={u.name} size={36} />
                     <div className="min-w-0">
                       <p className="text-sm font-semibold text-foreground truncate flex items-center gap-2">
@@ -447,8 +447,8 @@ export function UsersTable({
                     </div>
                   </div>
 
-                  <div className="flex lg:block min-w-0">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center">
+                  <div className="flex lg:block items-center gap-2 min-w-0">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground ms-2 self-center shrink-0">
                       {t("mobileLabels.role")}
                     </span>
                     <span
@@ -462,8 +462,8 @@ export function UsersTable({
                     </span>
                   </div>
 
-                  <div className="flex lg:block gap-3 text-xs text-muted-foreground min-w-0">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center shrink-0">
+                  <div className="flex lg:block items-center gap-2 text-xs text-muted-foreground min-w-0">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground ms-2 self-center shrink-0">
                       {t("mobileLabels.activity")}
                     </span>
                     <span className="truncate">
@@ -472,8 +472,8 @@ export function UsersTable({
                     </span>
                   </div>
 
-                  <div className="flex lg:block min-w-0">
-                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground mr-2 self-center shrink-0">
+                  <div className="flex lg:block items-center gap-2 min-w-0">
+                    <span className="lg:hidden text-[10px] font-bold uppercase tracking-widest text-muted-foreground ms-2 self-center shrink-0">
                       {t("mobileLabels.status")}
                     </span>
                     {u.isActive ? (

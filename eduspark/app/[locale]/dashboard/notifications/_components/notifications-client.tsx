@@ -111,7 +111,7 @@ export function NotificationsClient({
       )}
 
       {/* Notification List */}
-      <div className="space-y-2">
+      <div className="space-y-3">
         {notifications.map((n) => {
           const read = isActuallyRead(n);
           const isDeleting = deletingId === n.id;
@@ -133,13 +133,15 @@ export function NotificationsClient({
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start gap-2 justify-between">
-                    <p className="text-sm font-semibold text-foreground truncate">
-                      {n.title}
-                    </p>
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       {!read && (
-                        <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-label="Unread" />
                       )}
+                      <p className="text-sm font-semibold text-foreground truncate">
+                        {n.title}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2 shrink-0">
                       <button
                         onClick={(e) => handleDelete(n.id, e)}
                         disabled={isDeleting || isPending}
@@ -154,10 +156,10 @@ export function NotificationsClient({
                       </button>
                     </div>
                   </div>
-                  <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
+                  <p className="text-xs text-muted-foreground mt-1.5 line-clamp-2">
                     {n.body}
                   </p>
-                  <p className="text-[10px] text-muted-foreground mt-2">
+                  <p className="text-[10px] text-muted-foreground mt-2.5">
                     {new Date(n.createdAt).toLocaleString(dateLocale, {
                       month: "short",
                       day: "numeric",
@@ -175,7 +177,7 @@ export function NotificationsClient({
       {/* Modal */}
       {selected && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+          className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
           onClick={() => setSelectedId(null)}
         >
           <div

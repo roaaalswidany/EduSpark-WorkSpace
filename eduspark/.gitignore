@@ -8,3 +8,6 @@ backups/
 *.dump
 *.sql.gz
 restore-check.log
+
+# PM2 local config (machine-specific)
+ecosystem.config.cjs

@@ -84,6 +84,10 @@ export function CurriculumEditor({ course, sections }: Props) {
 
   const totalLessons = sections.reduce((s, sec) => s + sec.lessons.length, 0);
 
+  // Editing is only allowed while DRAFT (mirrors the server-side policy).
+  // Admin is a reviewer, not an editor.
+  const canEdit = course.status === "DRAFT";
+
   // Creators cannot publish: DRAFT → PENDING_REVIEW (admin decides) · PENDING_REVIEW/PUBLISHED → DRAFT.
   const handleStatusAction = () => {
     const newStatus =
@@ -217,6 +221,7 @@ export function CurriculumEditor({ course, sections }: Props) {
       <ThumbnailUploader
         courseId={course.id}
         currentThumbnail={course.thumbnail}
+        canEdit={canEdit}
       />
 
       {course.status === "PENDING_REVIEW" && (
@@ -262,8 +267,8 @@ export function CurriculumEditor({ course, sections }: Props) {
         </div>
       </div>
 
-      {/* Add Section */}
-      {showAddSection ? (
+      {/* Add Section — only editable (DRAFT) */}
+      {canEdit && (showAddSection ? (
         <AddSectionForm
           courseId={course.id}
           onClose={() => setShowAddSection(false)}
@@ -281,7 +286,7 @@ export function CurriculumEditor({ course, sections }: Props) {
           <Plus className="w-4 h-4" />
           Add Section
         </button>
-      )}
+      ))}
 
       {/* Sections List */}
       {sections.length === 0 ? (
@@ -304,6 +309,7 @@ export function CurriculumEditor({ course, sections }: Props) {
               section={section}
               index={idx}
               courseId={course.id}
+              canEdit={canEdit}
             />
           ))}
         </div>
@@ -391,10 +397,12 @@ function SectionCard({
   section,
   index,
   courseId,
+  canEdit,
 }: {
   section: Section;
   index: number;
   courseId: string;
+  canEdit: boolean;
 }) {
   const router = useRouter();
   const [expanded, setExpanded] = useState(true);
@@ -499,21 +507,25 @@ function SectionCard({
             <span className="text-[10px] text-muted-foreground shrink-0">
               {section.lessons.length} lesson{section.lessons.length !== 1 ? "s" : ""}
             </span>
-            <button
-              type="button"
-              onClick={() => setEditing(true)}
-              className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-accent text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors shrink-0"
-            >
-              <Pencil className="w-3.5 h-3.5" />
-            </button>
-            <button
-              type="button"
-              onClick={handleDelete}
-              disabled={isPending}
-              className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors shrink-0 disabled:opacity-50"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-            </button>
+            {canEdit && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setEditing(true)}
+                  className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-accent text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors shrink-0"
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDelete}
+                  disabled={isPending}
+                  className="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-red-500/10 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors shrink-0 disabled:opacity-50"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              </>
+            )}
           </>
         )}
       </div>
@@ -533,10 +545,11 @@ function SectionCard({
               lesson={lesson}
               sectionId={section.id}
               index={lidx}
+              canEdit={canEdit}
             />
           ))}
 
-          {showAddLesson ? (
+          {canEdit && (showAddLesson ? (
             <LessonForm
               sectionId={section.id}
               onClose={() => setShowAddLesson(false)}
@@ -554,7 +567,7 @@ function SectionCard({
               <Plus className="w-3.5 h-3.5" />
               Add Lesson
             </button>
-          )}
+          ))}
         </div>
       )}
     </div>
@@ -567,10 +580,12 @@ function LessonRow({
   lesson,
   sectionId,
   index,
+  canEdit,
 }: {
   lesson: Lesson;
   sectionId: string;
   index: number;
+  canEdit: boolean;
 }) {
   const router = useRouter();
   const [editing, setEditing] = useState(false);
@@ -637,30 +652,32 @@ function LessonRow({
             )}
           </div>
         </div>
-        <div className="flex items-center gap-1 shrink-0">
-          <button
-            onClick={() => setEditing(true)}
-            className="w-7 h-7 flex items-center justify-center rounded hover:bg-accent text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-          >
-            <Pencil className="w-3 h-3" />
-          </button>
-          <button
-            onClick={handleDelete}
-            disabled={isPending}
-            className="w-7 h-7 flex items-center justify-center rounded hover:bg-red-500/10 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors disabled:opacity-50"
-          >
-            {isPending ? (
-              <Loader2 className="w-3 h-3 animate-spin" />
-            ) : (
-              <Trash2 className="w-3 h-3" />
-            )}
-          </button>
-        </div>
+        {canEdit && (
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              onClick={() => setEditing(true)}
+              className="w-7 h-7 flex items-center justify-center rounded hover:bg-accent text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+            >
+              <Pencil className="w-3 h-3" />
+            </button>
+            <button
+              onClick={handleDelete}
+              disabled={isPending}
+              className="w-7 h-7 flex items-center justify-center rounded hover:bg-red-500/10 text-muted-foreground hover:text-red-600 dark:hover:text-red-400 transition-colors disabled:opacity-50"
+            >
+              {isPending ? (
+                <Loader2 className="w-3 h-3 animate-spin" />
+              ) : (
+                <Trash2 className="w-3 h-3" />
+              )}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Attachments — outside the flex row */}
       <div className="pl-8">
-        <LessonAttachments lessonId={lesson.id} attachments={lesson.attachments} />
+        <LessonAttachments lessonId={lesson.id} attachments={lesson.attachments} canEdit={canEdit} />
       </div>
     </div>
   );
