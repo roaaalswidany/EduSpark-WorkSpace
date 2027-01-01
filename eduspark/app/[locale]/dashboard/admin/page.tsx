@@ -5,7 +5,7 @@ import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
-import { Role, CourseStatus, ServiceStatus } from "@prisma/client";
+import { Role, CourseStatus, ServiceStatus, ProjectStatus } from "@prisma/client";
 import {
   Users, BookOpen, ShoppingBag, DollarSign, Bell,
   Clock, AlertCircle, Activity, ArrowRight,
@@ -49,9 +49,12 @@ export default async function AdminDashboardPage() {
     db.user.count({ where: { isActive: true } }),
     db.course.count(),
     db.service.count(),
-    db.order.aggregate({
-      where: { status: "COMPLETED" },
-      _sum: { totalAmount: true },
+    db.project.aggregate({
+      where: {
+        status: ProjectStatus.COMPLETED,
+        serviceId: { not: null },
+      },
+      _sum: { budget: true },
     }),
     db.course.findMany({
       where: { status: CourseStatus.PENDING_REVIEW },
@@ -93,8 +96,8 @@ export default async function AdminDashboardPage() {
     }),
   ]);
 
-  const revenue = revenueSum._sum.totalAmount
-    ? Number(revenueSum._sum.totalAmount)
+  const revenue = revenueSum._sum.budget
+    ? Number(revenueSum._sum.budget)
     : 0;
   const pendingTotal = pendingCourses.length + pendingServices.length;
 
