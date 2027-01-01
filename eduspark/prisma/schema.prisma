@@ -622,6 +622,7 @@ model Project {
   clientId    String
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
+  completedAt DateTime?
 
   client    User       @relation("ClientProjects", fields: [clientId], references: [id], onDelete: Cascade)
   proposals Proposal[]

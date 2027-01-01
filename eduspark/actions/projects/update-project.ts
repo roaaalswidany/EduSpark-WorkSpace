@@ -499,7 +499,7 @@ export async function approveProjectCompletionAction(
         where: { id: projectId, status: ProjectStatus.REVIEW_REQUESTED },
         data: {
           status: ProjectStatus.COMPLETED,
-          deadline: now,
+          completedAt: now,
         },
       });
       if (completed.count !== 1) {
