@@ -9,7 +9,7 @@ const globalForRateLimit = globalThis as unknown as {
 };
 
 // Fail-open in dev (don't block local work), fail-closed in prod (safer).
-const FAIL_CLOSED = process.env.RATE_LIMIT_FAIL_CLOSED === "true";
+const FAIL_CLOSED = process.env.NODE_ENV === "production" || process.env.RATE_LIMIT_FAIL_CLOSED === "true";
 
 function failClosedResult(config: RateLimitConfig): RateLimitResult {
   return {
@@ -82,7 +82,7 @@ export const RateLimits = {
   /** Login attempts per IP: strict in production, relaxed in dev */
   AUTH_LOGIN_IP: {
     key: "auth-login-ip",
-    limit: IS_PROD ? 5 : 100,
+    limit: IS_PROD ? 30 : 100,
     windowSec: 900,
   },
 
