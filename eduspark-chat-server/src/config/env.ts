@@ -7,9 +7,9 @@ const EnvSchema = z.object({
 
   PORT: z.coerce.number().int().min(1024).max(65535).default(3001),
 
-  JWT_SECRET: z
+  CHAT_JWT_SECRET: z
     .string()
-    .min(32, "JWT_SECRET must be at least 32 characters"),
+    .min(32, "CHAT_JWT_SECRET must be at least 32 characters"),
 
   DATABASE_URL: z.string().url("DATABASE_URL must be a valid PostgreSQL URL"),
 
@@ -22,7 +22,7 @@ const EnvSchema = z.object({
     .url()
     .default("http://localhost:3000"),
 
-  // ─── Internal API (server-to-server from Next.js) ─────────────────────────
+  // â”€â”€â”€ Internal API (server-to-server from Next.js) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   INTERNAL_API_SECRET: z
     .string()
     .min(16, "INTERNAL_API_SECRET must be at least 16 characters"),
@@ -39,7 +39,7 @@ function validateEnv() {
   const result = EnvSchema.safeParse(process.env);
 
   if (!result.success) {
-    console.error("❌ Invalid environment configuration:");
+    console.error("â‌Œ Invalid environment configuration:");
     result.error.issues.forEach((issue) => {
       console.error(`   ${issue.path.join(".")}: ${issue.message}`);
     });

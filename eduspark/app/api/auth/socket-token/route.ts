@@ -21,7 +21,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       );
     }
 
-    // Re-sign as a standard JWS (HS256) — 3 parts — that the chat server
+    // Re-sign as a standard JWS (HS256) â€” 3 parts â€” that the chat server
     // can verify with jsonwebtoken using the same secret.
     // F-07: verify the account is still active (stale JWT protection)
     const userId = (token.id ?? token.sub) as string | undefined;
@@ -39,10 +39,16 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       );
     }
 
-    const secret = process.env.NEXTAUTH_SECRET;
+    // F-09: sign chat tokens with CHAT_JWT_SECRET (isolated from NEXTAUTH_SECRET).
+    // Fallback to NEXTAUTH_SECRET only in dev/test — production requires explicit config.
+    const secret =
+      process.env.CHAT_JWT_SECRET ??
+      (process.env.NODE_ENV !== "production"
+        ? process.env.NEXTAUTH_SECRET
+        : undefined);
     if (!secret) {
       return NextResponse.json(
-        { error: "Server misconfiguration: NEXTAUTH_SECRET missing." },
+        { error: "Server misconfiguration: CHAT_JWT_SECRET missing." },
         { status: 500 }
       );
     }
