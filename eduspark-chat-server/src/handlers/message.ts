@@ -176,9 +176,33 @@ export function registerMessageHandlers(
       };
 
       // ⚠️ IMPORTANT: event name is "message_new" (matches ChatBox listener)
-      io.to(roomId).emit("message_new", broadcastPayload);
+      // F-03: persist FIRST — no phantom messages if DB is down
+      try {
+        await persistMessageToDatabase({
+          messageId,
+          content: trimmedContent,
+          senderId: user.id,
+          chatRoomId: chatRoom.id,
+          createdAt,
+        });
+      } catch (error) {
+        logger.error("Failed to persist message", {
+          messageId,
+          userId: user.id,
+          roomId,
+          error: error instanceof Error ? error.message : "unknown",
+        });
+        return callback({
+          ok: false,
+          error: {
+            code: "SERVER_ERROR",
+            message: "Message could not be saved.",
+          },
+        });
+      }
 
-      // ── Ack to sender (immediate) ───────────────────────────────────────
+      // Persist succeeded → broadcast + ACK + confirm
+      io.to(roomId).emit("message_new", broadcastPayload);
       callback({
         ok: true,
         data: {
@@ -187,38 +211,11 @@ export function registerMessageHandlers(
           createdAt: createdAt.toISOString(),
         },
       });
-
-      // ── Persist async ───────────────────────────────────────────────────
-      persistMessageToDatabase({
+      socket.emit("message_saved", {
         messageId,
-        content: trimmedContent,
-        senderId: user.id,
-        chatRoomId: chatRoom.id,
-        createdAt,
-      })
-        .then(() => {
-          socket.emit("message_saved", {
-            messageId,
-            tempId,
-            createdAt: createdAt.toISOString(),
-          });
-        })
-        .catch((error) => {
-          logger.error("Failed to persist message", {
-            messageId,
-            userId: user.id,
-            roomId,
-            error: error instanceof Error ? error.message : "unknown",
-          });
-
-          socket.emit("message_error", {
-            tempId,
-            error: {
-              code: "SERVER_ERROR",
-              message: "Message could not be saved.",
-            },
-          });
-        });
+        tempId,
+        createdAt: createdAt.toISOString(),
+      });
 
       logger.info("Message broadcast", {
         messageId,
