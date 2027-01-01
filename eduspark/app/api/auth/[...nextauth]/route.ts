@@ -101,15 +101,39 @@ export const authOptions: AuthOptions = {
           },
         });
 
-        if (!user) {
+        // ── Timing-safe compare: run bcrypt even when user is missing ──
+        // If the user does not exist, we still run bcrypt against a dummy
+        // hash so the response time is indistinguishable from a real
+        // (wrong) password. Prevents user enumeration via timing.
+        const DUMMY_BCRYPT_HASH =
+          "$2b$12$cFflldpwzQ2VAou9.XWky.kB4XaTjS5STy67IWYF4pZnTtqlKYzwC";
+        const hashToCompare = user?.password ?? DUMMY_BCRYPT_HASH;
+        const passwordMatch = await bcrypt.compare(password, hashToCompare);
+
+        // ── Unified error: NO_ACCOUNT / INVALID_PASSWORD / OAUTH_ACCOUNT ──
+        // Never reveal whether the email exists or which auth method was
+        // used. All three collapse to a single user-facing error.
+        if (!user || !user.password || !passwordMatch) {
           void auditLog({
             action: AuditActions.AUTH_LOGIN_FAILED,
-            metadata: { email: normalizedEmail, reason: "NO_ACCOUNT" },
+            userId: user?.id,
+            metadata: {
+              email: normalizedEmail,
+              reason: !user
+                ? "NO_ACCOUNT"
+                : !user.password
+                ? "OAUTH_ACCOUNT"
+                : "INVALID_PASSWORD",
+            },
             severity: "WARNING",
           });
-          throw new Error("NO_ACCOUNT");
+          throw new Error("INVALID_CREDENTIALS");
         }
 
+        // ── Only after password verification: check account state ──
+        // An attacker who does not know the password always sees
+        // INVALID_CREDENTIALS, so ACCOUNT_DISABLED no longer leaks that
+        // the account exists.
         if (!user.isActive) {
           void auditLog({
             action: AuditActions.AUTH_LOGIN_FAILED,
@@ -118,23 +142,6 @@ export const authOptions: AuthOptions = {
             severity: "WARNING",
           });
           throw new Error("ACCOUNT_DISABLED");
-        }
-
-        if (!user.password) {
-          throw new Error("OAUTH_ACCOUNT");
-        }
-
-        // ── 4. Verify password ────────────────────────────────────
-        const passwordMatch = await bcrypt.compare(password, user.password);
-
-        if (!passwordMatch) {
-          void auditLog({
-            action: AuditActions.AUTH_LOGIN_FAILED,
-            userId: user.id,
-            metadata: { email: normalizedEmail, reason: "INVALID_PASSWORD" },
-            severity: "WARNING",
-          });
-          throw new Error("INVALID_PASSWORD");
         }
 
         return {
