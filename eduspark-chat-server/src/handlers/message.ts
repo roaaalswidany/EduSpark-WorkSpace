@@ -13,25 +13,14 @@ import type {
 } from "../types/socket.types";
 import { prisma } from "../lib/prisma";
 import { logger } from "../lib/logger";
-import { env } from "../config/env";
+import type { RateLimiter } from "../lib/rate-limit";
 
 const MAX_MESSAGE_LENGTH = 4000;
-const RATE_LIMIT_WINDOW_MS = 60_000;
-const RATE_LIMIT_MAX_MESSAGES = env.MAX_MESSAGES_PER_MINUTE;
-
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-
-// Evict expired windows so the map cannot grow without bound.
-setInterval(() => {
-  const now = Date.now();
-  for (const [key, entry] of rateLimitMap) {
-    if (now > entry.resetAt) rateLimitMap.delete(key);
-  }
-}, RATE_LIMIT_WINDOW_MS).unref();
 
 export function registerMessageHandlers(
   socket: TypedSocket,
-  io: TypedServer
+  io: TypedServer,
+  rateLimiter: RateLimiter
 ): void {
   const user = socket.data.user;
 
@@ -98,7 +87,7 @@ export function registerMessageHandlers(
         });
       }
 
-      const rateLimitResult = checkRateLimit(user.id);
+      const rateLimitResult = await rateLimiter.check(user.id);
       if (!rateLimitResult.allowed) {
         return callback({
           ok: false,
@@ -276,30 +265,3 @@ async function persistMessageToDatabase(
   });
 }
 
-interface RateLimitResult {
-  allowed: boolean;
-  retryAfterSeconds?: number;
-}
-
-function checkRateLimit(userId: string): RateLimitResult {
-  const now = Date.now();
-  const existing = rateLimitMap.get(userId);
-
-  if (!existing || now > existing.resetAt) {
-    rateLimitMap.set(userId, {
-      count: 1,
-      resetAt: now + RATE_LIMIT_WINDOW_MS,
-    });
-    return { allowed: true };
-  }
-
-  if (existing.count >= RATE_LIMIT_MAX_MESSAGES) {
-    return {
-      allowed: false,
-      retryAfterSeconds: Math.ceil((existing.resetAt - now) / 1000),
-    };
-  }
-
-  existing.count++;
-  return { allowed: true };
-}

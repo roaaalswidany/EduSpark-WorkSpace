@@ -25,6 +25,7 @@ import { socketAuthMiddleware } from "./middleware/socket-auth";
 import { registerConnectionHandlers, getConnectedUsersCount, getTotalConnectionsCount } from "./handlers/connection";
 import { registerRoomHandlers } from "./handlers/room";
 import { registerMessageHandlers } from "./handlers/message";
+import { createRedisRateLimiter } from "./lib/rate-limit";
 import type {
   ClientToServerEvents,
   ServerToClientEvents,
@@ -139,6 +140,13 @@ async function bootstrap(): Promise<void> {
   const { pubClient, subClient } = await initRedisClients();
 
   io.adapter(createAdapter(pubClient, subClient));
+
+  // F-11: Redis-backed rate limiter (shared across instances)
+  const rateLimiter = createRedisRateLimiter(pubClient, {
+    maxMessages: env.MAX_MESSAGES_PER_MINUTE,
+    windowSec: 60,
+  });
+  logger.info("✅ Rate limiter ready (Redis-backed, shared across instances)");
   logger.info("✅ Redis adapter configured for horizontal scaling");
 
   // ── الخطوة 3: تسجيل Middleware المصادقة ──────────────────────────────────
@@ -155,7 +163,7 @@ async function bootstrap(): Promise<void> {
     // تسجيل كل معالجات الأحداث للـ socket الجديد
     registerConnectionHandlers(socket, io);
     registerRoomHandlers(socket, io);
-    registerMessageHandlers(socket, io);
+    registerMessageHandlers(socket, io, rateLimiter);
   });
 
   // ── الخطوة 5: الاستماع على المنفذ ────────────────────────────────────────
