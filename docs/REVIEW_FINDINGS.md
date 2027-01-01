@@ -1,10 +1,10 @@
-﻿# EduSpark — Code Review Findings
+# EduSpark — Code Review Findings
 
 **Date:** 2026-01-01  
 **Scope:** Full workspace review (EduSpark GP1)  
 **Reviews:** ChatGPT, Gemini, Claude (3 independent)  
 **Decision:** All 12 findings FIX_NOW (startup-grade)  
-**Status:** In Progress
+**Status:** ✅ ALL 12 FIXED — merged into `main` at commit `3560663` (2027-01-01)
 
 ---
 
@@ -19,22 +19,42 @@ Each finding:
 
 ---
 
-## Summary
+## Summary — ALL 12 FIXED ✅
 
-| ID | P | Finding | File | Batch | Status |
-|----|---|---------|------|-------|--------|
-| F-01 | P0 | update-project missing getFreshUser | actions/projects/update-project.ts | C | Pending |
-| F-02 | P0 | deadline overwritten | actions/projects/update-project.ts (L502) | B | Pending |
-| F-03 | P0 | Broadcast-before-Persist | chat-server/src/handlers/message.ts (L179-215) | D | Pending |
-| F-04 | P0 | Dashboard reads empty Order | dashboard/admin/page.tsx, dashboard/page.tsx | B | Pending |
-| F-05 | P1 | AUTH_LOGIN_IP too strict (5) | lib/security/rate-limit.ts (L85) | A | Pending |
-| F-06 | P1 | Redis fail-open in prod | lib/security/rate-limit.ts (L12) | A | Pending |
-| F-07 | P1 | socket-token/socket-auth missing isActive | api/auth/socket-token/route.ts, chat-server/src/middleware/socket-auth.ts | C | Pending |
-| F-08 | P1 | CI missing chat server | .github/workflows/test.yml | A | Pending |
-| F-09 | P2 | JWT_SECRET shared with NextAuth | api/auth/socket-token/route.ts | D | Pending |
-| F-10 | P2 | User Enumeration | api/auth/[...nextauth]/route.ts (L110-137) | B | Pending |
-| F-11 | P2 | Chat rate limiter local (Map) | chat-server/src/handlers/message.ts | E | Pending |
-| F-12 | P2 | Presence misleading | chat-server/src/handlers/room.ts | D | Pending |
+| ID | P | Finding | Commit | PR | Status |
+|----|---|---------|--------|-----|--------|
+| F-01 | P0 | update-project missing getFreshUser | `63f2ad0` | #46 | ✅ Done |
+| F-02 | P0 | deadline → completedAt | `782def1` | #45 | ✅ Done |
+| F-03 | P0 | Broadcast-before-Persist | `6fc5319` | #47 | ✅ Done |
+| F-04 | P0 | Dashboard reads empty Order | `1de382b` | #45 | ✅ Done |
+| F-05 | P1 | AUTH_LOGIN_IP 5→30 | `65463be` | #44 | ✅ Done |
+| F-06 | P1 | Redis fail-closed in prod | `65463be` | #44 | ✅ Done |
+| F-07 | P1 | socket-token/socket-auth missing isActive | `6169ae6` | #46 | ✅ Done |
+| F-08 | P1 | CI missing chat server | `bea7825` | #44 | ✅ Done |
+| F-09 | P2 | JWT_SECRET shared with NextAuth | `d479b77` | #47 | ✅ Done |
+| F-10 | P2 | User Enumeration | `8d9d7b4` | #45 | ✅ Done |
+| F-11 | P2 | Chat rate limiter local (Map) | `b238b68` | #48 | ✅ Done |
+| F-12 | P2 | Presence misleading | `65408b0` | #47 | ✅ Done |
+
+**Merged into `main` at commit `3560663` (2027-01-01).**
+
+### Verification
+
+- **Tests:** 243 passed · 7 skipped (after every batch)
+- **Typecheck (eduspark):** 0 errors
+- **Typecheck + Build (chat-server):** 0 errors · 32.7kb bundle
+- **CI:** all 5 PRs green (GitHub Actions)
+- **Regressions:** 0
+
+### Batch → PR map
+
+| Batch | PR | Findings |
+|-------|-----|----------|
+| A | #44 | F-05 · F-06 · F-08 |
+| B | #45 | F-02 · F-04 · F-10 |
+| C | #46 | F-01 · F-07 |
+| D | #47 | F-03 · F-09 · F-12 |
+| E | #48 | F-11 |
 
 ---
 
