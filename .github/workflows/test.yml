@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -74,6 +74,12 @@ jobs:
         run: cd eduspark && npm run build
         env:
           NODE_ENV: production
+
+      - name: Chat server type check
+        run: npm --prefix eduspark-chat-server run typecheck
+
+      - name: Chat server build
+        run: npm --prefix eduspark-chat-server run build
 
   # Proves the Dockerfile actually builds and blocks PRs if it doesn't.
   docker-build:
