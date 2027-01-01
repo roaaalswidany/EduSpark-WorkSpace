@@ -6,7 +6,7 @@ import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { limitByUser } from "@/lib/security/action-guard";
 import { RateLimits } from "@/lib/security/rate-limit";
 import { s3Client, UPLOAD_BUCKET } from "@/lib/s3-client";
@@ -33,7 +33,7 @@ export async function getAttachmentDownloadUrlAction(
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
 
     // Authoritative state from DB (JWT can be stale after suspension)
-    const actor = await getFreshUser(session.user.id);
+    const actor = await requireFreshSession(session.user.id, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "FORBIDDEN" };
 
     // Rate limit: 120 per 10 minutes per user

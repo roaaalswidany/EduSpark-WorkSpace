@@ -6,7 +6,7 @@ import { db } from "@/lib/db";
 import { CourseStatus, ServiceStatus } from "@prisma/client";
 import { headers } from "next/headers";
 import { checkRateLimit, RateLimits, getClientIdentifier } from "@/lib/security/rate-limit";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 
 export type SearchResultType = "course" | "service" | "user";
 
@@ -39,7 +39,7 @@ export async function globalSearchAction(query: string): Promise<SearchResponse>
   if (!limit.allowed) return EMPTY;
 
   // The admin-only user search must not trust a stale JWT role: read it from the database.
-  const actor = session?.user?.id ? await getFreshUser(session.user.id) : null;
+  const actor = session?.user?.id ? await requireFreshSession(session.user.id, session.user.tokenVersion) : null;
   const isAdmin = !!actor?.isActive && actor.role === "ADMIN";
 
   try {
