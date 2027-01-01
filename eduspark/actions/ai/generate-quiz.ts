@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { GoogleGenAI } from "@google/genai";
 import { getServerSession } from "next-auth";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { limitByUser } from "@/lib/security/action-guard";
 import { RateLimits } from "@/lib/security/rate-limit";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
@@ -114,7 +114,7 @@ export async function generateQuizDraftAction(
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
     const userId = session.user.id;
 
-    const actor = await getFreshUser(userId);
+    const actor = await requireFreshSession(userId, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "UNAUTHORIZED" };
     const role = actor.role;
 
