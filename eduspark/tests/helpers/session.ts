@@ -6,6 +6,7 @@ export type TestSessionUser = {
   role: "STUDENT" | "CLIENT" | "CREATOR" | "ADMIN";
   name?: string;
   email?: string;
+  tokenVersion?: number;
 };
 
 /** Make getServerSession() return this user for the next calls. */
@@ -18,6 +19,7 @@ export function actAs(user: TestSessionUser | null) {
             role: user.role,
             name: user.name ?? "Test User",
             email: user.email ?? `${user.id}@test.local`,
+            tokenVersion: user.tokenVersion ?? 0,
           },
         }
       : null

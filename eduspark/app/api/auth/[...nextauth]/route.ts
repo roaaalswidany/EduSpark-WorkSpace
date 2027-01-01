@@ -98,6 +98,7 @@ export const authOptions: AuthOptions = {
             role: true,
             isActive: true,
             emailVerified: true,
+            tokenVersion: true,
           },
         });
 
@@ -150,6 +151,7 @@ export const authOptions: AuthOptions = {
           email: user.email,
           image: user.image ?? null,
           role: user.role,
+          tokenVersion: user.tokenVersion,
         };
       },
     }),
@@ -163,6 +165,7 @@ export const authOptions: AuthOptions = {
         token.name = user.name;
         token.email = user.email;
         token.picture = user.image ?? null;
+        token.tokenVersion = user.tokenVersion;
       }
 
       // SECURITY: with NextAuth v4 the `session` argument of this callback is
@@ -191,6 +194,7 @@ export const authOptions: AuthOptions = {
         session.user.name = token.name ?? "";
         session.user.email = token.email ?? "";
         session.user.image = token.picture as string | null | undefined;
+        session.user.tokenVersion = token.tokenVersion ?? 0;
       }
 
       return session;
