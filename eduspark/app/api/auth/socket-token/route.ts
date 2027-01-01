@@ -1,6 +1,7 @@
 import { getToken } from "next-auth/jwt";
 import { NextRequest, NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
+import { getFreshUser } from "@/lib/security/fresh-user";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,22 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
     // Re-sign as a standard JWS (HS256) — 3 parts — that the chat server
     // can verify with jsonwebtoken using the same secret.
+    // F-07: verify the account is still active (stale JWT protection)
+    const userId = (token.id ?? token.sub) as string | undefined;
+    if (!userId) {
+      return NextResponse.json(
+        { error: "Missing user id in session." },
+        { status: 401 }
+      );
+    }
+    const fresh = await getFreshUser(userId);
+    if (!fresh?.isActive) {
+      return NextResponse.json(
+        { error: "Account has been disabled." },
+        { status: 403 }
+      );
+    }
+
     const secret = process.env.NEXTAUTH_SECRET;
     if (!secret) {
       return NextResponse.json(

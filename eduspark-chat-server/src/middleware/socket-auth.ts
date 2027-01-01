@@ -11,6 +11,7 @@ import {
   extractTokenFromHandshake,
 } from "../lib/jwt";
 import { logger } from "../lib/logger";
+import { prisma } from "../lib/prisma";
 import type { SocketData } from "../types/socket.types";
 
 type MiddlewareNext = (err?: Error) => void;
@@ -33,10 +34,10 @@ type UnauthenticatedSocket = Socket<
  * 4. ربط بيانات المستخدم الموثَّق بكائن الـ socket
  * 5. السماح بالاتصال أو رفضه بخطأ مُفصَّل
  */
-export function socketAuthMiddleware(
+export async function socketAuthMiddleware(
   socket: UnauthenticatedSocket,
   next: MiddlewareNext
-): void {
+): Promise<void> {
   const remoteAddress =
     socket.handshake.headers["x-forwarded-for"]?.toString() ??
     socket.handshake.address;
@@ -104,6 +105,46 @@ export function socketAuthMiddleware(
 
   // ── الخطوة 3: ربط بيانات المستخدم بكائن الـ socket ─────────────────────────
   const { payload } = verificationResult;
+
+  // F-07: verify account is still active in DB (stale JWT protection)
+  let dbUser: { isActive: boolean } | null = null;
+  try {
+    dbUser = await prisma.user.findUnique({
+      where: { id: payload.sub },
+      select: { isActive: true },
+    });
+  } catch (err) {
+    logger.error("Socket auth: DB lookup failed", {
+      socketId: socket.id,
+      userId: payload.sub,
+      error: err instanceof Error ? err.message : String(err),
+      requestId,
+    });
+    return next(
+      new Error(
+        JSON.stringify({
+          code: "SERVER_ERROR",
+          message: "Authentication temporarily unavailable.",
+        })
+      )
+    );
+  }
+
+  if (!dbUser || !dbUser.isActive) {
+    logger.warn("Socket rejected: account disabled", {
+      socketId: socket.id,
+      userId: payload.sub,
+      requestId,
+    });
+    return next(
+      new Error(
+        JSON.stringify({
+          code: "ACCOUNT_DISABLED",
+          message: "This account has been disabled.",
+        })
+      )
+    );
+  }
 
   // نستخدم type assertion هنا لأننا نعلم أننا في مرحلة تهيئة البيانات
   (socket as Socket<Record<string, never>, Record<string, never>, Record<string, never>, SocketData>).data = {
