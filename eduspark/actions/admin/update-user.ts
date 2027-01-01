@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { db } from "@/lib/db";
 import { Role } from "@prisma/client";
 import { revalidatePath } from "next/cache";
@@ -42,7 +43,8 @@ export async function updateUserAction(
   try {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
-    const actor = await getFreshUser(session.user.id);
+    // F-13: fresh isActive + tokenVersion match
+    const actor = await requireFreshSession(session.user.id, session.user.tokenVersion);
     if (!actor?.isActive || actor.role !== "ADMIN") {
       return { success: false, error: "FORBIDDEN" };
     }
@@ -80,7 +82,11 @@ export async function updateUserAction(
 
       await db.user.update({
         where: { id: userId },
-        data: { isActive: willBeActive },
+      data: {
+        isActive: willBeActive,
+        // F-13: increment tokenVersion on suspension so existing sessions are revoked
+        ...(willBeActive ? {} : { tokenVersion: { increment: 1 } }),
+      },
       });
 
       void auditLog({

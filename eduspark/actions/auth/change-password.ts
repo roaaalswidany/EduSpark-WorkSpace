@@ -5,6 +5,7 @@ import bcrypt from "bcryptjs";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 
 const Schema = z
   .object({
@@ -39,6 +40,10 @@ export async function changePasswordAction(input: z.infer<typeof Schema>) {
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
 
+    // F-13: verify the session has not been revoked (password change / ban)
+    const fresh = await requireFreshSession(session.user.id, session.user.tokenVersion);
+    if (!fresh) return { success: false, error: "UNAUTHORIZED" };
+
     const parsed = Schema.safeParse(input);
     if (!parsed.success) {
       return {
@@ -72,7 +77,7 @@ export async function changePasswordAction(input: z.infer<typeof Schema>) {
     const hashed = await bcrypt.hash(newPassword, 10);
     await db.user.update({
       where: { id: session.user.id },
-      data: { password: hashed },
+      data: { password: hashed, tokenVersion: { increment: 1 } },
     });
 
     return { success: true };
