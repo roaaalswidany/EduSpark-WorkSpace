@@ -5,7 +5,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
 import { ChatRoomType, CourseStatus, EnrollmentStatus, Prisma, Role } from "@prisma/client";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { revalidatePath } from "next/cache";
 
 // ─── Schema ───────────────────────────────────────────────────────────────────
@@ -46,7 +46,7 @@ export async function enrollInCourseAction(
       return { success: false, error: "ADMIN_CANNOT_PARTICIPATE" };
     }
 
-    const actor = await getFreshUser(userId);
+    const actor = await requireFreshSession(userId, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "UNAUTHORIZED" };
 
     // 2. Validate

@@ -6,7 +6,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
 import { revalidatePath } from "next/cache";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { limitByUser } from "@/lib/security/action-guard";
 import { RateLimits } from "@/lib/security/rate-limit";
 import { COURSE_REVIEW_MIN_PROGRESS } from "@/lib/lms/review-policy";
@@ -43,7 +43,7 @@ export async function createCourseReviewAction(
     const userId = session.user.id;
 
     // A suspended account must not be able to rate (the JWT can outlive the suspension).
-    const actor = await getFreshUser(userId);
+    const actor = await requireFreshSession(userId, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "FORBIDDEN" };
 
     const retryAfter = await limitByUser(RateLimits.COURSE_REVIEW, userId);

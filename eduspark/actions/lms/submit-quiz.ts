@@ -15,7 +15,7 @@ import {
   QUIZ_MIN_QUESTIONS_FOR_CERTIFICATION,
 } from "@/lib/lms/quiz-policy";
 import { limitByUser } from "@/lib/security/action-guard";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { emailVerificationOk } from "@/lib/auth/email-policy";
 import { RateLimits } from "@/lib/security/rate-limit";
 
@@ -106,7 +106,7 @@ export async function submitQuizAction(
 
     const userId = session.user.id;
 
-    const actor = await getFreshUser(userId);
+    const actor = await requireFreshSession(userId, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "UNAUTHORIZED" };
     if (!emailVerificationOk(actor)) return { success: false, error: "EMAIL_NOT_VERIFIED" };
 

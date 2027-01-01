@@ -7,7 +7,7 @@ import { db } from "@/lib/db";
 import { ProjectStatus, MilestoneStatus } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { isHttpsUrl } from "@/lib/security/safe-url";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { checkRateLimit, RateLimits } from "@/lib/security/rate-limit";
 
 // ─── Shared Result Type ───────────────────────────────────────────────────────
@@ -69,8 +69,8 @@ export async function startMilestoneAction(
     const { id: userId } = session.user;
 
     // F-01: fresh isActive + rate limit (protects against stale JWT)
-    const fresh = await getFreshUser(userId);
-    if (!fresh?.isActive) return { success: false, error: "FORBIDDEN" };
+    const fresh = await requireFreshSession(userId, session.user.tokenVersion);
+    if (!fresh) return { success: false, error: "FORBIDDEN" };
     const rl = await checkRateLimit(RateLimits.ACTION_SENSITIVE, userId);
     if (!rl.allowed) return { success: false, error: "RATE_LIMITED" };
 
@@ -187,8 +187,8 @@ export async function requestMilestoneReviewAction(
     const { id: userId } = session.user;
 
     // F-01: fresh isActive + rate limit (protects against stale JWT)
-    const fresh = await getFreshUser(userId);
-    if (!fresh?.isActive) return { success: false, error: "FORBIDDEN" };
+    const fresh = await requireFreshSession(userId, session.user.tokenVersion);
+    if (!fresh) return { success: false, error: "FORBIDDEN" };
     const rl = await checkRateLimit(RateLimits.ACTION_SENSITIVE, userId);
     if (!rl.allowed) return { success: false, error: "RATE_LIMITED" };
 
@@ -343,8 +343,8 @@ export async function requestMilestoneRevisionAction(
     const { id: userId } = session.user;
 
     // F-01: fresh isActive + rate limit (protects against stale JWT)
-    const fresh = await getFreshUser(userId);
-    if (!fresh?.isActive) return { success: false, error: "FORBIDDEN" };
+    const fresh = await requireFreshSession(userId, session.user.tokenVersion);
+    if (!fresh) return { success: false, error: "FORBIDDEN" };
     const rl = await checkRateLimit(RateLimits.ACTION_SENSITIVE, userId);
     if (!rl.allowed) return { success: false, error: "RATE_LIMITED" };
 
@@ -462,8 +462,8 @@ export async function approveProjectCompletionAction(
     const { id: userId } = session.user;
 
     // F-01: fresh isActive + rate limit (protects against stale JWT)
-    const fresh = await getFreshUser(userId);
-    if (!fresh?.isActive) return { success: false, error: "FORBIDDEN" };
+    const fresh = await requireFreshSession(userId, session.user.tokenVersion);
+    if (!fresh) return { success: false, error: "FORBIDDEN" };
     const rl = await checkRateLimit(RateLimits.ACTION_SENSITIVE, userId);
     if (!rl.allowed) return { success: false, error: "RATE_LIMITED" };
 

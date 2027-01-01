@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { db } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { cacheInvalidatePattern } from "@/lib/cache";
@@ -51,7 +51,7 @@ export async function reviewServiceAction(
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
 
     // Authoritative role from the DB — a forged/stale JWT role must not be enough.
-    const actor = await getFreshUser(session.user.id);
+    const actor = await requireFreshSession(session.user.id, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "UNAUTHORIZED" };
     if (actor.role !== "ADMIN") return { success: false, error: "FORBIDDEN" };
 

@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { db } from "@/lib/db";
 import { Role } from "@prisma/client";
 import { revalidatePath } from "next/cache";
@@ -31,7 +31,7 @@ export async function updateCourseStatusAction(
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
 
-    const user = await getFreshUser(session.user.id);
+    const user = await requireFreshSession(session.user.id, session.user.tokenVersion);
     if (!user?.isActive) return { success: false, error: "UNAUTHORIZED" };
     if (user.role !== Role.CREATOR && user.role !== Role.ADMIN) {
       return { success: false, error: "FORBIDDEN" };

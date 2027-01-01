@@ -5,7 +5,7 @@ import { DeleteObjectCommand } from "@aws-sdk/client-s3";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { Role } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { s3Client, UPLOAD_BUCKET } from "@/lib/s3-client";
@@ -19,7 +19,7 @@ export async function deleteAttachmentAction(
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
 
-    const user = await getFreshUser(session.user.id);
+    const user = await requireFreshSession(session.user.id, session.user.tokenVersion);
     if (!user?.isActive) return { success: false, error: "UNAUTHORIZED" };
 
     const { attachmentId } = Schema.parse(raw);

@@ -3,7 +3,7 @@
 import { z } from "zod";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { db } from "@/lib/db";
 import { Role } from "@prisma/client";
 import { revalidatePath } from "next/cache";
@@ -42,7 +42,7 @@ export async function reviewAiQuestionAction(
 
     if (!question) return { success: false, error: "NOT_FOUND" };
 
-    const actor = await getFreshUser(session.user.id);
+    const actor = await requireFreshSession(session.user.id, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "UNAUTHORIZED" };
     const isAdmin = actor.role === Role.ADMIN;
 

@@ -107,11 +107,11 @@ export async function socketAuthMiddleware(
   const { payload } = verificationResult;
 
   // F-07: verify account is still active in DB (stale JWT protection)
-  let dbUser: { isActive: boolean } | null = null;
+  let dbUser: { isActive: boolean; tokenVersion: number } | null = null;
   try {
     dbUser = await prisma.user.findUnique({
       where: { id: payload.sub },
-      select: { isActive: true },
+      select: { isActive: true, tokenVersion: true },
     });
   } catch (err) {
     logger.error("Socket auth: DB lookup failed", {
@@ -141,6 +141,23 @@ export async function socketAuthMiddleware(
         JSON.stringify({
           code: "ACCOUNT_DISABLED",
           message: "This account has been disabled.",
+        })
+      )
+    );
+  }
+
+  // F-13: verify session has not been revoked (password change / ban)
+  if ((payload.tokenVersion ?? 0) !== dbUser.tokenVersion) {
+    logger.warn("Socket rejected: session revoked", {
+      socketId: socket.id,
+      userId: payload.sub,
+      requestId,
+    });
+    return next(
+      new Error(
+        JSON.stringify({
+          code: "SESSION_REVOKED",
+          message: "Your session has been revoked. Please sign in again.",
         })
       )
     );
