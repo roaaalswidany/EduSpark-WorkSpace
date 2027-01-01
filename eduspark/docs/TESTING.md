@@ -7,7 +7,7 @@ EduSpark implements a comprehensive automated testing suite using **Vitest v3.2.
 - **Total Test Files:** 30 (29 executed, 1 skipped) — static count
 - **Total Tests:** 214 — static count (207 expected to pass + 7 skipped)
 - **Skipped:** 7 (Chat E2E tests - require an active Socket.io server and `CHAT_E2E_URL`)
-- **Last measured full run:** 2026-11-11 — 30 files, 214 tests (207 passed, 7 skipped, 0 failed), 139.93 s.
+- **Last measured full run:** 2027-01-01 — 34 files, 250 tests (243 passed, 7 skipped, 0 failed), 186 s.
 - **Test Database:** PostgreSQL (isolated `eduspark_test` database)
 - **Rate Limiting:** Enabled via Redis (isolated `db 1`)
 

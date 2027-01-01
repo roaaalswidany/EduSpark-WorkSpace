@@ -86,7 +86,7 @@ EduSpark uses a modern monorepo architecture:
 
 ![EduSpark ERD](./eduspark/docs/ERD.png)
 
-22 migrations · 15+ models (User, Course, Service, Order, Project, Certificate, Review, ...)
+23 migrations · 15+ models (User, Course, Service, Order, Project, Certificate, Review, ...)
 
 ### Internationalization
 
