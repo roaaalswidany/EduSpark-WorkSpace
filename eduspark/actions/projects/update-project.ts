@@ -7,6 +7,8 @@ import { db } from "@/lib/db";
 import { ProjectStatus, MilestoneStatus } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { isHttpsUrl } from "@/lib/security/safe-url";
+import { getFreshUser } from "@/lib/security/fresh-user";
+import { checkRateLimit, RateLimits } from "@/lib/security/rate-limit";
 
 // ─── Shared Result Type ───────────────────────────────────────────────────────
 
@@ -20,6 +22,7 @@ export type ProjectActionResult =
         | "FORBIDDEN"
         | "INVALID_TRANSITION"
         | "INVALID_INPUT"
+        | "RATE_LIMITED"
         | "SERVER_ERROR";
       message?: string;
     };
@@ -64,6 +67,12 @@ export async function startMilestoneAction(
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
     const { id: userId } = session.user;
+
+    // F-01: fresh isActive + rate limit (protects against stale JWT)
+    const fresh = await getFreshUser(userId);
+    if (!fresh?.isActive) return { success: false, error: "FORBIDDEN" };
+    const rl = await checkRateLimit(RateLimits.ACTION_SENSITIVE, userId);
+    if (!rl.allowed) return { success: false, error: "RATE_LIMITED" };
 
     let projectId: string;
 
@@ -176,6 +185,12 @@ export async function requestMilestoneReviewAction(
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
     const { id: userId } = session.user;
+
+    // F-01: fresh isActive + rate limit (protects against stale JWT)
+    const fresh = await getFreshUser(userId);
+    if (!fresh?.isActive) return { success: false, error: "FORBIDDEN" };
+    const rl = await checkRateLimit(RateLimits.ACTION_SENSITIVE, userId);
+    if (!rl.allowed) return { success: false, error: "RATE_LIMITED" };
 
     const meta = SubmissionSchema.safeParse({
       submissionNote: rawSubmissionNote,
@@ -327,6 +342,12 @@ export async function requestMilestoneRevisionAction(
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
     const { id: userId } = session.user;
 
+    // F-01: fresh isActive + rate limit (protects against stale JWT)
+    const fresh = await getFreshUser(userId);
+    if (!fresh?.isActive) return { success: false, error: "FORBIDDEN" };
+    const rl = await checkRateLimit(RateLimits.ACTION_SENSITIVE, userId);
+    if (!rl.allowed) return { success: false, error: "RATE_LIMITED" };
+
     const parsed = RevisionSchema.safeParse({ milestoneId, note });
     if (!parsed.success) {
       return {
@@ -440,6 +461,12 @@ export async function approveProjectCompletionAction(
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
     const { id: userId } = session.user;
 
+    // F-01: fresh isActive + rate limit (protects against stale JWT)
+    const fresh = await getFreshUser(userId);
+    if (!fresh?.isActive) return { success: false, error: "FORBIDDEN" };
+    const rl = await checkRateLimit(RateLimits.ACTION_SENSITIVE, userId);
+    if (!rl.allowed) return { success: false, error: "RATE_LIMITED" };
+
     await db.$transaction(async (tx) => {
       const project = await tx.project.findUnique({
         where: { id: projectId },
@@ -543,3 +570,4 @@ export async function approveProjectCompletionAction(
     return { success: false, error: "SERVER_ERROR" };
   }
 }
+
