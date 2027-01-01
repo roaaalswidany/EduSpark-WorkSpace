@@ -6,7 +6,7 @@ import { randomUUID } from "crypto";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { limitByUser } from "@/lib/security/action-guard";
 import { RateLimits } from "@/lib/security/rate-limit";
 import { s3Client } from "@/lib/s3-client";
@@ -46,7 +46,7 @@ export async function updateServiceThumbnailAction(
     const session = await getServerSession(authOptions);
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
 
-    const actor = await getFreshUser(session.user.id);
+    const actor = await requireFreshSession(session.user.id, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "FORBIDDEN" };
 
     const retryAfter = await limitByUser(RateLimits.THUMBNAIL_UPLOAD, session.user.id);

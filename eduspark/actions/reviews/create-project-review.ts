@@ -6,7 +6,7 @@ import { getServerSession } from "next-auth";
 import { revalidatePath } from "next/cache";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { emailVerificationOk } from "@/lib/auth/email-policy";
 import { limitByUser } from "@/lib/security/action-guard";
 import { RateLimits } from "@/lib/security/rate-limit";
@@ -44,7 +44,7 @@ export async function createProjectReviewAction(
     if (!session?.user?.id) return { success: false, error: "UNAUTHORIZED" };
     const userId = session.user.id;
 
-    const actor = await getFreshUser(userId);
+    const actor = await requireFreshSession(userId, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "UNAUTHORIZED" };
     if (!emailVerificationOk(actor)) return { success: false, error: "EMAIL_NOT_VERIFIED" };
 

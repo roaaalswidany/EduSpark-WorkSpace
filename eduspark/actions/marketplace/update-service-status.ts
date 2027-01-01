@@ -8,7 +8,7 @@ import { ServiceStatus } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { cacheInvalidatePattern } from "@/lib/cache";
 import { CacheKeys } from "@/lib/cache-keys";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { auditLog, AuditActions } from "@/lib/security/audit";
 import { notifyAdmins } from "@/lib/notifications/notify-admins";
 import { creatorMayMoveService } from "@/lib/marketplace/service-status";
@@ -45,7 +45,7 @@ export async function updateServiceStatusAction(
     const userId = session.user.id;
 
     // The JWT can outlive a suspension: read the real account state.
-    const actor = await getFreshUser(userId);
+    const actor = await requireFreshSession(userId, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "FORBIDDEN" };
 
     const parsed = UpdateStatusSchema.safeParse(input);

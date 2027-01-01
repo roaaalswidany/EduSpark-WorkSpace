@@ -2,7 +2,7 @@
 
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { emailVerificationOk } from "@/lib/auth/email-policy";
 import { db } from "@/lib/db";
 import { Role, ServiceStatus } from "@prisma/client";
@@ -57,7 +57,7 @@ export async function createServiceAction(
 
     const userId = session.user.id;
     // Authoritative role from DB (JWT role may be stale after upgrade/suspension)
-    const fresh = await getFreshUser(userId);
+    const fresh = await requireFreshSession(userId, session.user.tokenVersion);
     const role = fresh?.isActive ? fresh.role : undefined;
     if (fresh?.isActive && !emailVerificationOk(fresh)) {
       return { success: false, error: "EMAIL_NOT_VERIFIED" };
