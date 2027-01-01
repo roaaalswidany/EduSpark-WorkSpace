@@ -4,7 +4,7 @@
 **Scope:** Full workspace review (EduSpark GP1)  
 **Reviews:** ChatGPT, Gemini, Claude (3 independent)  
 **Decision:** All 12 findings FIX_NOW (startup-grade)  
-**Status:** ✅ ALL 12 FIXED — merged into `main` at commit `3560663` (2027-01-01)
+**Status:** ✅ 13/13 findings fixed — 12 via PRs #44-#51 (2027-01-01), F-13 via PR #52 (2027-01-02)
 
 ---
 
@@ -19,7 +19,7 @@ Each finding:
 
 ---
 
-## Summary — ALL 12 FIXED ✅
+## Summary — ALL 13 FIXED ✅
 
 | ID | P | Finding | Commit | PR | Status |
 |----|---|---------|--------|-----|--------|
@@ -35,8 +35,9 @@ Each finding:
 | F-10 | P2 | User Enumeration | `8d9d7b4` | #45 | ✅ Done |
 | F-11 | P2 | Chat rate limiter local (Map) | `b238b68` | #48 | ✅ Done |
 | F-12 | P2 | Presence misleading | `65408b0` | #47 | ✅ Done |
+| **F-13** | **P1** | **Session revocation via tokenVersion** | `55c4286` (10 commits) | **#52** | **✅ Done** |
 
-**Merged into `main` at commit `3560663` (2027-01-01).**
+**12 findings merged at `3560663` (2027-01-01). F-13 merged via PR #52 (2027-01-02).**
 
 ### Verification
 
@@ -55,6 +56,7 @@ Each finding:
 | C | #46 | F-01 · F-07 |
 | D | #47 | F-03 · F-09 · F-12 |
 | E | #48 | F-11 |
+| F | #52 | F-13 |
 
 ---
 
@@ -224,3 +226,30 @@ One commit per fix:
 - git commit -m "fix(F-XX): short description"
 - git push -u origin fix/F-XX-short-name
 - Merge to main (or PR)
+
+---
+
+## F-13 — Session revocation via tokenVersion (2027-01-02)
+
+**Priority:** P1 · **PR:** #52 · **Commits:** 10 on ``feat/f-13-session-revocation``
+
+### Problem
+After an admin ban or password change, ``getFreshUser`` rejects *new* actions — but the existing JWT stays valid until natural expiry (up to 30 days). A stolen JWT continues to work.
+
+### Fix
+``User.tokenVersion Int @default(0)`` — increments on password change and admin ban. ``requireFreshSession(userId, sessionTokenVersion)`` returns the fresh user only if ``isActive && tokenVersion matches``.
+
+### Scope
+- Schema + migration ``20270101204417_add_user_token_version``
+- Types: ``Session.user.tokenVersion`` (via next-auth augmentation)
+- Auth: ``authorize`` + ``jwt`` + ``session`` callbacks
+- Increments: ``change-password.ts``, ``admin/update-user.ts`` (ban)
+- Enforced in 25 server actions + socket auth (chat-server)
+- Socket: ``socket-token/route.ts`` emits ``tokenVersion``; ``socket-auth.ts`` rejects with ``SESSION_REVOKED``
+
+### Special cases
+- ``order-service.ts`` — 3 error codes preserved: ``STALE_SESSION`` (missing user) / ``ACCOUNT_DISABLED`` (banned) / ``STALE_SESSION`` (revoked, new)
+- ``global-search.ts`` — conditional (anonymous search unaffected)
+
+### Verification
+243 tests pass · 0 typecheck errors · chat-server build clean · no new deps

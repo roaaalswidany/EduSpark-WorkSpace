@@ -161,3 +161,14 @@ Following an independent code review (3 reviewers: ChatGPT, Gemini, Claude), **1
 **Impact:** §3 Marketplace · §4 Project Workflow · §5 Real-time — updated per findings. §6 Gamification · §7 Financial — unchanged.
 
 **Verification:** 243 tests passed · 7 skipped · 0 regressions · CI green.
+
+### Round 2 — Session Revocation (F-13, 2027-01-02)
+
+Additional finding (not part of the original 12): JWT sessions could not be revoked after a password change or admin ban. Fixed via `tokenVersion`:
+
+- `User.tokenVersion Int @default(0)` (migration `20270101204417_add_user_token_version`)
+- Increments on password change and admin ban
+- Verified in 25+ server actions + socket auth (chat-server)
+- New helper: `requireFreshSession(userId, sessionTokenVersion)`
+
+**Impact:** §3-§6 write actions now enforce revocation. Read actions unchanged. See `docs/REVIEW_FINDINGS.md` F-13 for details.
