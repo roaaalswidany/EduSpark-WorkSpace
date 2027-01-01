@@ -32,6 +32,7 @@ export function LoginForm() {
     const messages: Record<string, string> = {
       NO_ACCOUNT: t("errorInvalid"),
       INVALID_PASSWORD: t("errorInvalid"),
+      INVALID_CREDENTIALS: t("errorInvalid"),  // unified error (F-10)
       ACCOUNT_DISABLED: t("errorAccountDisabled"),
       OAUTH_ACCOUNT: t("errorOauth"),
       INVALID_INPUT: t("errorInvalid"),

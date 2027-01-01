@@ -62,7 +62,12 @@ export default async function DashboardPage() {
     db.project.count({
       where: { OR: [{ clientId: userId }, { creatorId: userId }] },
     }),
-    db.order.count({ where: { buyerId: userId } }),
+    db.project.count({
+      where: {
+        clientId: userId,
+        serviceId: { not: null },
+      },
+    }),
     role === "ADMIN" ? db.user.count() : Promise.resolve(0),
     role === "ADMIN" ? db.course.count() : Promise.resolve(0),
     role === "ADMIN" ? db.service.count() : Promise.resolve(0),
