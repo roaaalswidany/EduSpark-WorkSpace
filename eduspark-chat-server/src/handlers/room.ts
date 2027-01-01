@@ -13,6 +13,7 @@ import type {
 } from "../types/socket.types";
 import { prisma } from "../lib/prisma";
 import { logger } from "../lib/logger";
+import { presenceStore } from "../state/presence";
 
 const RECENT_MESSAGES_LIMIT = 50;
 
@@ -140,13 +141,10 @@ export function registerRoomHandlers(
       }));
 
       // ── 5. Users list ───────────────────────────────────────────
-      const users: OnlineUserInfo[] = room.participants.map((p) => ({
-        userId: p.user.id,
-        name: p.user.name,
-        image: p.user.image,
-        role: p.user.role,
-        connectedAt: new Date().toISOString(),
-      }));
+      // F-12: only actually-online participants (no phantom "everyone is online")
+      const users: OnlineUserInfo[] = room.participants
+        .map((p) => presenceStore.getUserInfo(p.user.id))
+        .filter((u): u is OnlineUserInfo => u !== undefined);
 
       const membersCount =
         io.sockets.adapter.rooms.get(fullRoomId)?.size ?? 1;
