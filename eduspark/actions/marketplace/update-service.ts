@@ -5,7 +5,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route";
 import { db } from "@/lib/db";
 import { Role } from "@prisma/client";
-import { getFreshUser } from "@/lib/security/fresh-user";
+import { requireFreshSession } from "@/lib/security/fresh-user";
 import { revalidatePath } from "next/cache";
 import { cacheInvalidatePattern } from "@/lib/cache";
 import { CacheKeys } from "@/lib/cache-keys";
@@ -56,7 +56,7 @@ export async function updateServiceAction(
 
     const userId = session.user.id;
     // Authoritative role (JWT may be stale): decides whether the certificate gate is bypassed.
-    const actor = await getFreshUser(userId);
+    const actor = await requireFreshSession(userId, session.user.tokenVersion);
     if (!actor?.isActive) return { success: false, error: "UNAUTHORIZED" };
     const role = actor.role;
 

@@ -91,6 +91,11 @@ export async function orderServiceAction(
 
     // A suspended account must not place orders (JWT may still be valid).
     if (!client.isActive) return { success: false, error: "ACCOUNT_DISABLED" };
+
+    // F-13: verify session has not been revoked (password change / ban)
+    if ((session.user.tokenVersion ?? 0) !== client.tokenVersion) {
+      return { success: false, error: "STALE_SESSION" };
+    }
     if (!emailVerificationOk(client)) return { success: false, error: "EMAIL_NOT_VERIFIED" };
 
     const retryAfter = await limitByUser(RateLimits.ORDER_CREATE, clientId);
