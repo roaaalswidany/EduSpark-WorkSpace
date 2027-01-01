@@ -18,6 +18,7 @@ export interface DecodedNextAuthToken {
   name: string;
   role: Role;
   picture: string | null;
+  tokenVersion?: number;  // F-13: session revocation
   iat: number;
   exp: number;
   jti?: string;

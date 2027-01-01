@@ -39,6 +39,14 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       );
     }
 
+    // F-13: verify session has not been revoked (password change / ban)
+    if ((token.tokenVersion ?? 0) !== fresh.tokenVersion) {
+      return NextResponse.json(
+        { error: "Session has been revoked. Please sign in again." },
+        { status: 403 }
+      );
+    }
+
     // F-09: sign chat tokens with CHAT_JWT_SECRET (isolated from NEXTAUTH_SECRET).
     // Fallback to NEXTAUTH_SECRET only in dev/test — production requires explicit config.
     const secret =
@@ -61,6 +69,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     email: token.email,
     role: token.role,
     picture: token.picture,
+    tokenVersion: fresh.tokenVersion,  // F-13
   },
   secret,
   { algorithm: "HS256", expiresIn: "1h" }
